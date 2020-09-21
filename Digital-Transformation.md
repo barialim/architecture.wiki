@@ -51,4 +51,26 @@ A few examples of digital disruption include:
 - The subscription business model introduced by companies like Amazon, Hulu, and Netflix. 
 which caused a **disruption** within the media and entertainment insdustries by changing how content is accessed by customers and monitized (_refers to the process of turning a non-revenue-generating item into cash_) by advertisers.   
 
+### What is Digitalization? 
+Digitalization is the use of **digital technologies** to change business model and provide new revenue and value-producing opportunities; it is the process of moving to a digital business. 
 
+### What's next after Digital Transformation? 
+AI continues to drive DT to the next level as time goes by. With all the data available, AI can effectively analyze patterns in large volumes of data. 
+Machine Learning & AI are **two technologies** that work together. 
+
+### Why do we need transformation?
+In a world of unprecedented disruption and market turbulence, transformation today revolves around the need to generate new value—to unlock new opportunities, to drive new growth, to deliver new efficiencies. All transformations require you to rethink how your enterprise creates value today and in the future.
+
+### What are the advantages of digitalization?
+**8 advantages of digitalization of business:**
+– Digital presence
+– New contact channels with customers
+– The customer at the heart of the Universe
+– Better decision-making
+– It improves efficiency and productivity
+– It encourages innovation
+– It makes communication and teamwork easier
+– It improves working conditions.
+
+### What are digital capabilities?
+**Digital capability** is the term we use to describe the skills and attitudes that individuals and organisations need if they are to thrive in today's world. At an individual level we define digital capabilities as those which equip someone to live, learn and work in a **digital** society
