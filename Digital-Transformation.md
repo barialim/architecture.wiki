@@ -46,6 +46,9 @@ There are 3 essential components of a DT:
 - Optimize your operations
 - Transform your products.
 
-
+### What is digital disruption example? 
+A few examples of digital disruption include: 
+- The subscription business model introduced by companies like Amazon, Hulu, and Netflix. 
+which caused a **disruption** within the media and entertainment insdustries by changing how content is accessed by customers and monitized (_refers to the process of turning a non-revenue-generating item into cash_) by advertisers.   
 
 
