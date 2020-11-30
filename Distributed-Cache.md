@@ -21,7 +21,7 @@ Before even deciding on the caching layer, we need to ask ourselves the followin
 ### Caching benefits 
 
 - **Decrease network costs**: content can be cached at various points in the network path between the content creator and content origin. When content is cached close to the consumer, request will not cause much additional activity beyond the cache. 
-- **Improve responsiveness: - caching enables content to be retrieved faster because an entire network round trip is not necessary. Caches maintained close to the user, like the browser cache, can make this retrieval nearly instantaneous.
+- **Improve responsiveness**: - caching enables content to be retrieved faster because an entire network round trip is not necessary. Caches maintained close to the user, like the browser cache, can make this retrieval nearly instantaneous.
 - **Availability of content during network interruptions**: With certain policies, caching can be used to serve content to end users even when it may be unavailable for short periods of time from the origin servers.
 
 ### Caching Strategy 
