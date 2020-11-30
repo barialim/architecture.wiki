@@ -25,11 +25,20 @@ Before even deciding on the caching layer, we need to ask ourselves the followin
 - **Availability of content during network interruptions**: With certain policies, caching can be used to serve content to end users even when it may be unavailable for short periods of time from the origin servers.
 
 ### Caching Strategy 
+
+- **Cache-aside**: This is most commonly used caching strategy, where the cache sits on the side and the application directly talks to both the cache and the database.
+[Cache-aside](https://github.com/barialim/architecture/blob/master/cache-aside.png)
+
+
+
 - **Read Through / Lazy Loading**: Load data into the cache only when necessary. If application needs data for some key **x**, search in the cache first. If data is present, return the data, otherwise, retrieve the data from data source, put it into the cache & then return.
+[Read-through](https://github.com/barialim/architecture/blob/master/read-through.png)
 
 - **Write Through**: In this write strategy, data is first written to the cache and then to the database. The cache sits in-line with the database and writes always go through the cache to the main database.
+[Write-through](https://github.com/barialim/architecture/blob/master/write-through.png)
+
+- **Write-back**: Here, the application writes data to the cache which acknowledges immediately and after some delay, it writes the data back to the database, both operations occurs as a single-transaction. 
+[Write-back](https://github.com/barialim/architecture/blob/master/write-back.png)
+
 - **Write-Around**: Here, data is written directly to the database and only the data that is read makes it way into the cache.
-
-Here, the application writes data to the cache which acknowledges immediately and after some delay, it writes the data back to the database, both operations occurs as a single-transaction. 
-
-- **Write Behind Caching**: In this strategy, the application writes data directly to the caching system. Then after a certain configured interval, the written data is asynchronously synced to the underlying data source. So here the caching service has to maintain a queue of ‘write’ operations so that they can be synced in order of insertion.
+[Write-around](https://github.com/barialim/architecture/blob/master/write-around)
