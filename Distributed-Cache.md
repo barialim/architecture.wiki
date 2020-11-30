@@ -1,5 +1,7 @@
 ### What is distributed cache? 
 
+When caches stored in the local server, they are often stored in hardware such as RAM (Random-access memory) to take advantage of faster write/access time. It is entirely possible to store and retrieve disk data, which has a significantly slower response time compared to memory, but you may gain the benefit of having a lot more space than memory. Generally, caches are meant to be short-term memory storage meaning it strives to have a small and “limited” space which usually keeps track of most recently accessed items (LRU).
+
 When cache is called distributed cache, it means that each object is replicated among multiple independent machines/ cache nodes. 
  
 ### Caching Prerequisite 
@@ -41,3 +43,15 @@ Before even deciding on the caching layer, we need to ask ourselves the followin
 
 - **Write-Around**: Here, data is written directly to the database and only the data that is read makes it way into the cache.
 ![Write-around](https://github.com/barialim/architecture/blob/master/write-around)
+
+### Cache Eviction Policies 
+The idea here is, given a limit on the number of items to cache, how to choose the thing to evict that gives the best result.
+The following are a couple of practiced eviction policies. However, from my experience, it is best to come up with a strategy for your application.
+
+- **Least Frequently Used (LFU)**: This cache algorithm uses a **counter** to keep track of how often an entry is accessed. With the **LFU** cache algorithm, the entry with the lowest count is removed first. **This method isn't used that often**, as it does not account for an item that had an initially high access rate and then was not accessed for a long time.
+
+- **Least Recently Used (LRU)**: This cache algorithm keeps recently used items near the top of cache. Whenever a new item is accessed, the LRU places it at the top of the cache. When the cache limit has been reached, items that have been accessed less recently will be removed starting from the bottom of the cache. This can be an expensive algorithm to use, as it needs to keep **"age bits"** that show exactly when the item was accessed. In addition, when a LRU cache algorithm deletes an item, the **"age bit"** changes on all the other items.
+
+- **Most Recently Used (MRU)**: This cache algorithm removes the most recently used items first. A MRU algorithm is good in situations in which the older an item is, the more likely it is to be accessed.
+
+- **Random Replacement (RR)**: Randomly selects a candidate item and discards it to make space when necessary (**Not very useful**)
