@@ -2,6 +2,7 @@
 
 #### Overview 
 We often think about what can happen if we loss a Server, a router, an application or its component. So we've to think about Redundancy and Fault Tolerance.
+
 Redundancy and FT are very similar ideas to keep things up and running. 
  
 #### What is Disaster Recovery? 
