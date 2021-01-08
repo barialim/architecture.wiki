@@ -24,7 +24,7 @@ RT in the context of DR is the time it takes to recover the environment in a dif
 > RT with just DR configuration is typically **high**. 
 
 #### Redundancy
-
+- Geo-Redundancy 
 #### Fault Tolerance 
 
 #### High Availability 
