@@ -25,9 +25,18 @@ We often think about what can happen if we loss a Server, a router, an applicati
 >   - Different types of Clustering: 
 >     - **Active/Active clustering** - all nodes in a cluster constantly communicating with each other. And behind it, you may've a storage that they share. If one node goes down, the traffic is seamlessly served by the next available node in the cluster.  
 >     ![Active-passive-clustring](https://github.com/barialim/architecture/blob/master/clustering-act-act.png)
->     - **Active/Passive clustering** - is a little bit different where you've one node that is always active, and one node that is always passive. The passive system is sitting there doing nothing, waiting for the problem to occur by communicating with each other. If node 2 notices that node 1 has disappeared; the Active node is no longer there, node 2 automatically makes itself available to the world to start serving the traffic. 
+>     - **Active/Passive clustering** - is a little bit different where you've one node that is always active, and one node that is always passive. The passive system is sitting there doing nothing, waiting for the problem to occur by communicating with each other. If node 2 notices that node 1 has disappeared; the Active node is no longer there, node 2 automatically makes itself available to the world to start serving the traffic.  
 >     ![Active-passive-clustring](https://github.com/barialim/architecture/blob/master/clustering-act-pas.png)
 >
+> - **Cold spare**
+>   - an additional spare server you bought keeping it in the store, and you might have 10 servers sitting in the rack, and any of those 10 servers fail, you can go to the store and pull one of the cold spare from there, put it in the rack and configure it to be used. 
+>
+> - **Warm spare** 
+>   - You may want to have a warm spare, which you might have even already have it in the rack. You occasionally have it turned on, update it with the latest software, update it with your configurations. That way if you do have a problem, you simply flip the switch, turn it on. Now that warm spare is ready to go, you don't have to load additional **configuration or software** to function. 
+>
+> - **Hot spare**
+>   - It's always ON running, and always updated. In many cases, it is designed to automatically take over should there be a problem. So if you do have a problem with the system, you can immediately move to the Hot spare, and it has an exact duplicate, exact updated system that everybody can start using. 
+>  
 > - **Load Balancing**
 >   - Shared load across components
 >   - We'll often see systems load balancing these things. Its very important if you've multiple multiple systems in place, you want to have all of them running all the time so that you're balancing the load between them. And if you lose one, everybody will flip over to the other. 
