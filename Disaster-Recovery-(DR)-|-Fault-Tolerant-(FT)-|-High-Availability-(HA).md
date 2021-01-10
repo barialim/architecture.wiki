@@ -22,7 +22,9 @@ We often think about what can happen if we loss a Server, a router, an applicati
 > - **Clustering**
 >   - A logical collective servers(downtime is futile)
 >   - If you want to be sure of that resources running on a server available, **you MAY** want to consider clustering a number of servers together. That way if you loose a Motherboard, or if you've system piece of software in a system fail, then you can have these extra systems in your cluster to keep everything up and running. And since all of these cluster machines talking to each other, they know if there's an outage, and they'll be able to take those resources, and make sure that everybody is able to run all of the systems that they need to run.
->   - Different types of Clustering: Active/Active clustering - all nodes in a cluster constantly communicating with each other. 
+>   - Different types of Clustering: 
+>     - **Active/Active clustering** - all nodes in a cluster constantly communicating with each other. And behind it, you may've a storage that they share. If one node goes down, the traffic can be seamlessly served by the next node.  
+>     - **Active/Passive clustering** - is a little bit different where you've one node that is always active, and one node that is always passive. 
 >
 > - **Load Balancing**
 >   - Shared load across components
