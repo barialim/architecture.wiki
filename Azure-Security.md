@@ -44,7 +44,11 @@ Key Service Characteristics
 - Manage Identities are Service Principles of special type 
 - Finally this was known as **MSI** (Managed Service Identity)
 
+Let's take a previous example of connecting 2 services together using Azure AD Managed Identity
 
+#### Using Managed Identity 
+![Service:Service AuthN using AAD Managed Identity](https://github.com/barialim/architecture/blob/master/authN-using-AAD-MI.png)
+ 
 
 
 
