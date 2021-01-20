@@ -1,4 +1,12 @@
-### Managed Identity
+# Table of Content
+- [Managed Identity](#managed-identity)
+  * [Using Keys for Service:Service AuthN](#using-keys-for-service-service-authn)
+  * [Using Azure AD for Service:Service AuthN](#using-azure-ad-for-service-service-authn)
+  - [Using Azure AD Managed Identity](#using-azure-ad-managed-identity)
+    * [Key Service Characteristics](#key-service-characteristics)
+    * [Managed Identity Endpoint](#managed-identity-endpoint)
+
+## Managed Identity
 Manage Identities is a great **feature of Azure AD**. 
 
 A common challenge for developers is the management of secrets and credentials to secure communication between different services. 
@@ -9,7 +17,7 @@ On Azure, Managed Identities eliminate the need for developers having to manage 
 
 To better understand Managed Identities, let's understand some classical scenarios on how we would perform AuthN in most Azure Services.
 
-#### Using Keys for Service:Service AuthN
+### Using Keys for Service:Service AuthN
 ![Service:Service AuthN using Keys](https://github.com/barialim/architecture/blob/master/authN-using-keys.png)
 1. Two Service communicating with each other; Service A (client) sending key to Service B (server)
 2. Service B validating the key; checks permission and authZ this key
@@ -21,7 +29,7 @@ To better understand Managed Identities, let's understand some classical scenari
 
 Pretty simple, but as you can imagine this imposes some challenges (see above **Managing Keys**) and highest security risks. Because usually those keys are usually stored in your service configuration files, and while you can move the keys out of your configuration file into an external service like `Azure Key Vault` which off course you should do, but again that would leave you with a challenge of how you can _securely_ connect to Key Vault without maintaining any keys; any credentials within your source code/configuration file. This brings use to the second case **using Azure AD** for Service:Service AuthN. 
 
-#### Using Azure AD for Service:Service AuthN
+### Using Azure AD for Service:Service AuthN
 ![Service:Service AuthN using AAD](https://github.com/barialim/architecture/blob/master/authN-using-AAD.png)
 
 1. Service A sends identity credentials to Azure AD in order to connect to Service B
@@ -35,23 +43,34 @@ This provide much better security compare to using Keys bcoz Azure AD has bunch 
 
 To solve this we can use Azure AD Managed Identity. 
 
-### Azure AD Managed Identity
+### Using Azure AD Managed Identity 
 
-Key Service Characteristics
+#### Key Service Characteristics
 - Credentials are moved out of  App code/or service 
 - Identity is created and tied with resource (VM) lifecycle, and as soon as we delete this VM, that identity will also be deleted
-- As easy as One click in Portal/powershell command to set up with **no additional cost** incurred 
+- As easy as One click in Portal or single command in powershell to set up with **no additional cost** incurred 
 - Manage Identities are Service Principles of special type 
 - Finally this was known as **MSI** (Managed Service Identity)
 
-Let's take a previous example of connecting 2 services together using Azure AD Managed Identity
+Let's take the previous example of connecting 2 services together using Azure AD Managed Identity this time
 
-#### Using Managed Identity 
 ![Service:Service AuthN using AAD Managed Identity](https://github.com/barialim/architecture/blob/master/authN-using-AAD-MI.png)
- 
 
+This time we'll have an Application (`replace Service A`) on a Azure VM connecting to a Key Vault (`replace Service B`) service. 
 
+In this case, the application will still continue to grab a token from Azure AD. When you enable _Managed Identity_, a locally running internal endpoint will be registered (**_Managed Identity Endpoint_**). 
 
+#### Managed Identity Endpoint
+MI Endpoint is a small web service running on that VM that is only accessible from within that VM. So only your locally running code can access this web service to request token from it`
 
+1. Your application (service) sends a request to this Endpoint to request a token from it with **NO Credentials** to this endpoint  
+2. MI Endpoint service will use internally stored credentials on that VM to connect to Azure AD to grab a token from it
+3. AD returns the token to MI Endpoint service 
+4. MI Endpoint will then pass the token to your Application 
+5. Application makes a request to Key Vault service along with a token 
+6 & 7. Key Vault service will then validate this token against Azure AD
+8. In the case of Key Vault, additional Token verification is done like **_Access Policy Verification_** are done
+9. Once everything is `OK`, a **_Secret_** or anything you've requested will be returned to Application
 
+As you can imagine we can imagine we've solved the issue of **NO Credentials being stored in our code**, because that request our Application send to MI Endpoint has NO credentials in it. 
 
