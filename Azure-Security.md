@@ -7,7 +7,7 @@
     * [Managed Identity Endpoint](#managed-identity-endpoint)
 
 ## Managed Identity
-Manage Identities is a great **feature of Azure AD**. 
+Manage Identities is a great **feature of Azure AD**. Make sure you review the [availability status](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-managed-identities) of managed identities for your resource/service and [known issues](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/known-issues) before you begin.
 
 A common challenge for developers is the management of secrets and credentials to secure communication between different services. 
 
@@ -72,5 +72,24 @@ MI Endpoint is a small web service running on that VM that is only accessible fr
 8. In the case of Key Vault, additional Token verification is done like **_Access Policy Verification_** are done
 9. Once everything is `OK`, a **_Secret_** or anything you've requested will be returned to Application
 
-As you can imagine we can imagine we've solved the issue of **NO Credentials being stored in our code**, because that request our Application send to MI Endpoint has NO credentials in it. 
+As you can imagine we can imagine we've solved the issue as in our Code we've **NO Credentials** anywhere, because that request our Application send to MI Endpoint has NO credentials in it. 
 
+Additionally one thing to note that, when you register a Managed Identity; the name of that identity will be the same as that service/resource in Azure. So in the case of this Azure VM, the name of Managed Identity will be the same as your VM name. 
+
+Last but least, the Managed Identity life-cycle is tied to the resource (in this case VM). So if you're going to delete this VM, the identity & service Principal (Object ID) with Azure AD will also be deleted. 
+
+#### Service Support by Managed Identity
+When exactly to Use it? 
+
+- Virtual Machines 
+- App Service 
+- API Management 
+- Container Instances  
+- Container Registry Task 
+- Event Hubs 
+- Functions 
+- Service Bus
+- K8s 
+- Logic Apps 
+- Data Factory 
+- [More...](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-managed-identities)
