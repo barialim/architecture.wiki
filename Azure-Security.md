@@ -1,4 +1,6 @@
 # Table of Content
+- [Hybrid Identity](#hybrid-identity)
+
 - [Managed Identity](#managed-identity)
   * [Using Keys for Service:Service AuthN](#using-keys-for-service-service-authn)
   * [Using Azure AD for Service:Service AuthN](#using-azure-ad-for-service-service-authn)
@@ -6,6 +8,8 @@
     * [Key Service Characteristics](#key-service-characteristics)
     * [Managed Identity Endpoint](#managed-identity-endpoint)
     * [Service Support by Managed Identity](#service-support-by-managed-identity)
+
+## Hybrid Identity
 
 ## Managed Identity
 Manage Identities is a great **feature of Azure AD**. Make sure you review the [availability status](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-managed-identities) of managed identities for your resource/service and [known issues](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/known-issues) before you begin.
