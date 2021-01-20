@@ -42,7 +42,7 @@ Key Service Characteristics
 - Identity is created and tied with resource (VM) lifecycle, and as soon as we delete this VM, that identity will also be deleted
 - As easy as One click in Portal/powershell command to set up with **no additional cost** incurred 
 - Manage Identities are Service Principles of special type 
-- Finally this was known as *MSI* (Managed Service Identity)
+- Finally this was known as **MSI** (Managed Service Identity)
 
 
 
