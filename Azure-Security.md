@@ -8,6 +8,8 @@
     * [Key Service Characteristics](#key-service-characteristics)
     * [Managed Identity Endpoint](#managed-identity-endpoint)
     * [Service Support by Managed Identity](#service-support-by-managed-identity)
+    * [Type of Managed Identity](#type-of-managed-identity)
+    * [When do I use Managed Identities?](#when-do-i-use-managed-identities?)
 
 ## Hybrid Identity
 
@@ -98,3 +100,16 @@ When exactly to Use it?
 - Logic Apps 
 - Data Factory 
 - [More...](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-managed-identities)
+
+#### Type of Managed Identity
+They are the same in the way they work.
+
+The **only difference** is that if you enable _**System-Assigned Managed**_ Identity for an Azure resource, the Managed Identity gets _automatically created and assigned to that Azure resource_, and will also get deleted when you delete the resource.
+
+**User-Assigned** Managed Identity is created manually and likewise manually assigned to an Azure resource. The lifecycle of a User-Assigned Managed Identity _**is NOT tied **_to the lifecycle of the Azure resource to which it is assigned. 
+
+That means it the Azure resource gets deleted, the User-Assigned Managed Identity will not be deleted from Azure.
+
+#### When do I use Managed Identities? 
+![When can I use Managed Identities](https://github.com/barialim/architecture/blob/master/azure-managed-identities-examples.png)
+
