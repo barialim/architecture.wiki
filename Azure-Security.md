@@ -10,11 +10,16 @@
     * [Service Support by Managed Identity](#service-support-by-managed-identity)
     * [Type of Managed Identity](#type-of-managed-identity)
     * [When do I use Managed Identities](#when-do-i-use-managed-identities)
+  - [Alternative AuthN services](#alternative-authn-services)
+    * [Service Principal](#service-principal)
+- [Terminology](#terminology)
 
 ## Hybrid Identity
 
 ## Managed Identity
 Manage Identities is a great **feature of Azure AD**. Make sure you review the [availability status](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-managed-identities) of managed identities for your resource/service and [known issues](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/known-issues) before you begin.
+
+Managed Identity is tied to an Azure Resource and _**is Not User specific**_. 
 
 A common challenge for developers is the management of secrets and credentials to secure communication between different services. 
 
@@ -113,3 +118,18 @@ That means it the Azure resource gets deleted, the User-Assigned Managed Identit
 #### When do I use Managed Identities
 ![When can I use Managed Identities](https://github.com/barialim/architecture/blob/master/azure-managed-identities-examples.png)
 
+### Alternative AuthN services
+There are alternative Authentication services to access Azure resources. Here're some of those: 
+1. Service Principal
+
+2. Shared Signature
+
+3. Account Key/ Access Key / Master Key 
+
+`Note: For most of the scenarios, above is the order of precedence. In some cases Service Principal takes precedence, for scenarios like for the same Azure resource we need to give different permission for different users. Because Managed Identity will be tied to resource, can’t control in the way of user specific.`
+
+#### Service Principal 
+Managed Identity manages the creation & automatic renewal of a service principal on your behalf. 
+
+## Terminology
+* x
