@@ -13,6 +13,7 @@
   - [Alternative AuthN services](#alternative-authn-services)
     * [Service Principal](#service-principal)
 - [Encryption](#encryption)
+  * [End to End Encryption (E2EE)](#end-to-end-encryption-(e2ee))
   * [At REST](#at-rest)
   * [In Transit](#in-transit)
   * [Customer Managed Keys](#customer-managed-keys)
@@ -137,11 +138,20 @@ Managed Identity manages the creation & automatic renewal of a service principal
 
 ## Encryption 
 
+### End to End Encryption (E2EE)
+When you use E2EE to send an email/message to someone, NO ONE monitoring the network can see the content of your message 
+ * Not hacker
+ * Not the Government 
+ * Not even the Company (e.g. WhatsApp) 
+that facility the message. 
+
 ### At REST
 
 ### In Transit
+Is also known as, encryption in flight. 
 
 ### Customer Managed Keys
+Is also known as key management with Azure Key Vault. 
 
 ## Terminology
 * x
