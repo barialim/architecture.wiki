@@ -1,4 +1,10 @@
-## What is Azure Networking? 
+# Table of Content
+- [Overview](#overview)
+
+- [Terminology](#terminology)
+  * [Bandwidth Throttling](#bandwidth-throttling)
+
+## Overview 
 
 ## Terminology 
 * **Bandwidth Throttling**: is when your internet provider deliberately slowing down your internet possibly after customer reaches its monthly data limit.  
