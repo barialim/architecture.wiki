@@ -39,7 +39,7 @@ To better understand Managed Identities, let's understand some classical scenari
 
 `Storing: those in your App code`
 
-Pretty simple, but as you can imagine this imposes some challenges (see above **Managing Keys**) and highest security risks. Because usually those keys are usually stored in your service configuration files, and while you can move the keys out of your configuration file into an external service like `Azure Key Vault` which off course you should do, but again that would leave you with a challenge of how you can _securely_ connect to Key Vault without maintaining any keys; any credentials within your source code/configuration file. This brings use to the second case **using Azure AD** for Service:Service AuthN. 
+Pretty simple, but as you can imagine this imposes some challenges (see above **Managing Keys**) and highest security risks. Because usually those keys are stored in your service configuration files, and while you can move the keys out of your configuration file into an external service like `Azure Key Vault` which off course you should do, but again that would leave you with a challenge of how you can _securely_ connect to Key Vault without maintaining any keys; any credentials within your source code/configuration file. This brings use to the second case **using Azure AD** for Service:Service AuthN. 
 
 ### Using Azure AD for Service:Service AuthN
 ![Service:Service AuthN using AAD](https://github.com/barialim/architecture/blob/master/authN-using-AAD.png)
