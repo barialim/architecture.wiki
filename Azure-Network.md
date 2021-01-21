@@ -1,8 +1,6 @@
 # Table of Content
 - [Overview](#overview)
-
 - [Terminology](#terminology)
-  * [Bandwidth Throttling](#bandwidth-throttling)
 
 ## Overview 
 
