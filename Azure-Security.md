@@ -25,7 +25,7 @@ A common challenge for developers is the management of secrets and credentials t
 
 Managed Identity can be used to perform secure authentication to any Cloud service while **maintaining NO Credentials** in your source code. 
 
-On Azure, Managed Identities eliminate the need for developers having to manage credentials _**by providing an identity for the Azure Resource in Azure AD **_and using it to obtain Azure AD tokens. 
+On Azure, Managed Identities eliminate the need for developers having to manage credentials **_by providing an identity for the Azure Resource in Azure AD_** and using it to obtain Azure AD tokens. 
 
 To better understand Managed Identities, let's understand some classical scenarios on how we would perform AuthN in most Azure Services.
 
