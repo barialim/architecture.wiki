@@ -9,7 +9,7 @@
     * [Managed Identity Endpoint](#managed-identity-endpoint)
     * [Service Support by Managed Identity](#service-support-by-managed-identity)
     * [Type of Managed Identity](#type-of-managed-identity)
-    * [When do I use Managed Identities?](#when-do-i-use-managed-identities?)
+    * [When do I use Managed Identities](#when-do-i-use-managed-identities)
 
 ## Hybrid Identity
 
@@ -110,6 +110,6 @@ The **only difference** is that if you enable _**System-Assigned Managed**_ Iden
 
 That means it the Azure resource gets deleted, the User-Assigned Managed Identity will not be deleted from Azure.
 
-#### When do I use Managed Identities? 
+#### When do I use Managed Identities
 ![When can I use Managed Identities](https://github.com/barialim/architecture/blob/master/azure-managed-identities-examples.png)
 
