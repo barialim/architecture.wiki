@@ -12,6 +12,10 @@
     * [When do I use Managed Identities](#when-do-i-use-managed-identities)
   - [Alternative AuthN services](#alternative-authn-services)
     * [Service Principal](#service-principal)
+- [Encryption](#encryption)
+  * [At REST](#at-rest)
+  * [In Transit](#in-transit)
+  * [Customer Managed Keys](#customer-managed-keys)
 - [Terminology](#terminology)
 
 ## Hybrid Identity
@@ -131,5 +135,14 @@ There are alternative Authentication services to access Azure resources. Here're
 #### Service Principal 
 Managed Identity manages the creation & automatic renewal of a service principal on your behalf. 
 
+## Encryption 
+
+### At REST
+
+### In Transit
+
+### Customer Managed Keys
+
+### 
 ## Terminology
 * x
