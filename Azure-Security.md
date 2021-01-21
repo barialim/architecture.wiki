@@ -143,6 +143,5 @@ Managed Identity manages the creation & automatic renewal of a service principal
 
 ### Customer Managed Keys
 
-### 
 ## Terminology
 * x
