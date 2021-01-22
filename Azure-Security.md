@@ -169,5 +169,7 @@ A good example of this is WhatsApp messaging app, where when you send a message 
 ### Customer Managed Keys
 Is also known as key management with Azure Key Vault. 
 
+TODO: https://stonefly.com/blog/data-encryption-essential-for-data-storage
+
 ## Terminology
 * x
