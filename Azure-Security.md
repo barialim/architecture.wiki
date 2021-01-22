@@ -137,9 +137,15 @@ There are alternative Authentication services to access Azure resources. Here're
 Managed Identity manages the creation & automatic renewal of a service principal on your behalf. 
 
 ## Encryption 
+Encryption is a method by which a plaintext or any time of data is encoded. The encoded data can only be decoded by the person who has the decryption key.
+
+`The encrypted data is referred to as the cipher text, while unencrypted data is called plain text.` 
+
 Data can be compromised both in-transit and at-rest and this data requires protection in both cases.
 
 Hence, encryption plays a major role in protecting data, and there are various different approaches to protect this data both in-transit and at-rest. 
+
+As mentioned above, one of the most effective data protection methods for both data in-transit and data at rest is data encryption.
 
 ### In Transit 
 In transit data is when it's moving from one system to another. 
@@ -148,7 +154,7 @@ Is also known as, encryption in flight.
 
 For protecting data in transit, organizations often choose to encrypt sensitive data prior to moving and/or use encrypted connections (HTTPS, SSL/TLS, FTPS, etc.) to protect the contents of data in transit.
 
-### At REST
+### At Rest
 At Rest data is data that is being stored encrypted somewhere for later retrieval. 
 
 For protecting data at rest, organizations can simply encrypt sensitive files prior to storing them in a database and/or choose to encrypt the storage drive itself.
