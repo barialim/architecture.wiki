@@ -170,6 +170,7 @@ A good example of this is WhatsApp messaging app, where when you send a message 
 Is also known as key management with Azure Key Vault. 
 
 TODO: https://stonefly.com/blog/data-encryption-essential-for-data-storage
+https://protonmail.com/blog/what-is-end-to-end-encryption/
 
 ## Terminology
 * x
