@@ -13,7 +13,7 @@
   - [Alternative AuthN services](#alternative-authn-services)
     * [Service Principal](#service-principal)
 - [Encryption](#encryption)
-  * [End to End Encryption (E2EE)](#end-to-end-encryption-(e2ee))
+  * [End to End Encryption (E2EE)](#end-to-end-encryption)
   * [At REST](#at-rest)
   * [In Transit](#in-transit)
   * [Customer Managed Keys](#customer-managed-keys)
@@ -137,18 +137,26 @@ There are alternative Authentication services to access Azure resources. Here're
 Managed Identity manages the creation & automatic renewal of a service principal on your behalf. 
 
 ## Encryption 
+Data can be compromised both in-transit and at-rest and this data requires protection in both cases.
 
-### End to End Encryption (E2EE)
-When you use E2EE to send an email/message to someone, NO ONE monitoring the network can see the content of your message 
- * Not hacker
- * Not the Government 
- * Not even the Company (e.g. WhatsApp) 
-that facility the message. 
+Hence, encryption plays a major role in protecting data, and there are various different approaches to protect this data both in-transit and at-rest. 
+
+### In Transit 
+In transit data is when it's moving from one system to another. 
+
+Is also known as, encryption in flight. 
+
+For protecting data in transit, organizations often choose to encrypt sensitive data prior to moving and/or use encrypted connections (HTTPS, SSL/TLS, FTPS, etc.) to protect the contents of data in transit.
 
 ### At REST
+At Rest data is data that is being stored encrypted somewhere for later retrieval. 
 
-### In Transit
-Is also known as, encryption in flight. 
+For protecting data at rest, organizations can simply encrypt sensitive files prior to storing them in a database and/or choose to encrypt the storage drive itself.
+
+### End to End Encryption
+E2EE is when NO ONE is able to monitoring the network, or can see the content of your data when sent over a network Not hacker, Not the Government, Not even the Company (e.g. WhatsApp) that is facilitating the message to sender. It's stronger then encryption in-transit.  
+
+A good example of this is WhatsApp messaging app, where when you send a message to someone, only the receiver is able to read the encrypted message in a plaintext format. WhatsApp cannot read this message. 
 
 ### Customer Managed Keys
 Is also known as key management with Azure Key Vault. 
