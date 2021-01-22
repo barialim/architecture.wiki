@@ -148,14 +148,16 @@ Hence, encryption plays a major role in protecting data, and there are various d
 As mentioned above, one of the most effective data protection methods for both data in-transit and data at rest is data encryption.
 
 ### In Transit 
-In transit data is when it's moving from one system to another. 
+In transit data is when it's moving from one system to another system.
+
+>`System = Application, browsers, web connections, or database`
 
 Is also known as, encryption in flight. 
 
 For protecting data in transit, organizations often choose to encrypt sensitive data prior to moving and/or use encrypted connections (HTTPS, SSL/TLS, FTPS, etc.) to protect the contents of data in transit.
 
 ### At Rest
-At Rest data is data that is being stored encrypted somewhere for later retrieval. 
+At Rest data is data that is being stored encrypted in a `database, cloud or hard drive` for later retrieval. 
 
 For protecting data at rest, organizations can simply encrypt sensitive files prior to storing them in a database and/or choose to encrypt the storage drive itself.
 
