@@ -52,7 +52,10 @@ hybrid cloud can be the perfect solution. You'll achieve all 3 goals with little
   * Today computers have tons of processing power; super fast CPU speed, fast RAM that's inexpensive, and tons of storage capacity. But is that computing power being used efficiently? Unfortunately, the answer is **NO!** when the hardware and processing power is under-utilized, and the electricity is wasted.
   * Virtualization solve this problem of under-utilized resources, by creating a virtualization layer between the hardware components and the users.
   * This enables the creation of Virtual Machines, which are virtual computers that can run in-multiples on a single-set of hardware. 
-  * The **virtualization layer** creates virtual hardware () components for the VM. As you can see that almost all VMs needs the same components (RAM, Processor, NICs, Graphic card, Storage drive etc.). Virtualization takes those physically resources and turns them into virtual resources for the virtual machine. 
-  * Many VMs can be created on single host computer: 
+  * The **virtualization layer** creates virtual hardware components for the VM. As you can see that almost all VMs needs the same components/resources (_**CPU, RAM, NICs, Graphic card, Storage drive etc.**_). Virtualization takes those physically resources and turns them into virtual resources for the virtual machine. 
+  * Many VMs can be created on _**single host computer**_: VM1 running Windows, and VM2 running Linux Ubuntu Distribution
   ![virtualization architecture](https://github.com/barialim/architecture/blob/master/virtualization-architecture.png)
- 
+  
+  These VMs are on top of Virtualization Layer, which is being managed by _**VMWare Workstation**_. 
+  * **Benefits**
+    * Increase efficiency and multi-tasking, because you can run multiple VMs on a single host to maximize host resources (.
