@@ -4,7 +4,7 @@ Years ago, all component of a system sat within a room or two, often within the 
 Now some of those servers may sit off site. When they do, they're considered part of a cloud. 
 
 ### The main type of cloud Computing or models: 
-
+![cloud-models](https://github.com/barialim/architecture/blob/master/cloud-computing-models.png)
 * IaaS
 Is an instant computing infrastructure, provisioned (created), and managed over the internet. 
 
