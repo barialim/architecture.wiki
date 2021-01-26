@@ -15,7 +15,7 @@ Each resource (vm, storage, db) is offered as a separate service component, and 
 
 Cloud computing provider such as AWS/Azure, manages the infrastructure, while you purchase, install, configure and manage your own software, operating systems, middleware and applications. 
 
-[More...](https://azure.microsoft.com/en-gb/overview/what-is-iaas/#:~:text=Infrastructure%20as%20a%20service%20(IaaS,and%20managed%20over%20the%20Internet.&text=A%20cloud%20computing%20service%20provider,operating%20systems%2C%20middleware%20and%20applications.)
+[More...](https://azure.microsoft.com/en-gb/overview/what-is-iaas/)
 
 #### PaaS
 
@@ -48,3 +48,11 @@ hybrid cloud can be the perfect solution. You'll achieve all 3 goals with little
 ## Terminology 
 
 - **Resource**: refers to instances of a services that you create like Virtual machines, storage, or database.  
+- **Virtualization**: we use virtualization everyday when we access the cloud & cloud services. 
+  * Today computers have tons of processing power; super fast CPU speed, fast RAM that's inexpensive, and tons of storage capacity. But is that computing power being used efficiently? Unfortunately, the answer is **NO!** when the hardware and processing power is under-utilized, and the electricity is wasted.
+  * Virtualization solve this problem of under-utilized resources, by creating a virtualization layer between the hardware components and the users.
+  * This enables the creation of Virtual Machines, which are virtual computers that can run in-multiples on a single-set of hardware. 
+  * The **virtualization layer** creates virtual hardware () components for the VM. As you can see that almost all VMs needs the same components (RAM, Processor, NICs, Graphic card, Storage drive etc.). Virtualization takes those physically resources and turns them into virtual resources for the virtual machine. 
+  * Many VMs can be created on single host computer: 
+  ![virtualization architecture](https://github.com/barialim/architecture/blob/master/virtualization-architecture.png)
+ 
