@@ -54,7 +54,7 @@ When it comes to DG, one of the first things that you want to think about is **w
   There're typically many data owners/sponsors when it comes to DG often overseeing specific types of data. So in an organization you might have a manufacturing Data owner/sponsor who is responsible for maintaining everything related to a product that's being manufactured. You may also have a financial data owner, they're responsible for owning, providing and following whatever guidelines are outlined for their set of data. 
 
 * **Data Committee**
-
+https://www.youtube.com/watch?v=cRmI_Kkrb8E 8mins
 
 
 ## Terminology 
