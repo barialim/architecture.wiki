@@ -2,6 +2,10 @@
 - [Overview](#overview)
 - [Databases](#database)
   * [Azure database for PostgreSQL](#azure-database-for-postgresql)
+  * [Direct connection to DB vs pulling data through REST API](#direct-connection-to-db-vs-pulling-data-through-rest-api)
+    - [Problem with Stored Procedures](#problem-with-stored-procedures)  
+    - [Advantages of NOT implementing business logic in Stored Procedure](#advantages-of-not-implementing-business-logic-in-stored-procedure)
+    - [Disadvantages of implementing business logic in REST API backend layer](#disadvantages-of-implementing-business-logic-in-rest-api-backend-layer)
 - [Data Caching](#data-caching)
   * [Azure cache for Redis](#azure-cache-for-redis)
 - [Analytics & Big Data Platform](#analytics-and-big-data-platform)
@@ -12,6 +16,35 @@
 ## Databases 
 ### Azure database for PostgreSQL
 
+### Direct connection to DB vs pulling data through REST API
+
+When it comes to large applications with large database with millions of records, you'll quickly come to realize that plain CRUD statements are simply not a best practice to have in your code to implement complex logic.  
+
+So you start thinking other alternatives like creating Stored Procedures and Triggers in a dedicated file to implement complex logic with multiple condition blocks. After sometime you'll realize that that even this is an anti-pattern when it comes to your application talking to a database. Although you improved your approach to what you had, but this considered to be a cumbersome pattern. Database offers great performance through its built-in caching functionality when performing CRUD operations, but long Stored Procedures is considered to be anti-pattern. 
+
+#### Problem with Stored Procedures
+- **Difficult to manage & migrate Stored Procedures to different DB**
+  
+  Now imagine you want to switch DB which does not support the concept of Store procedure. What will you do now? 
+
+  You're forced to move the procedures to your code-base instead, where you can be pretty sure that once you program it lets say in Java, it'll always stay there no matter which database engine you use. Not to mention, your procedures are usually part of your business logic and it is not a good idea to have your business logic splatered across your codebase and database.
+
+  Logic implemented in programing language like Java ORM framework is known to be DB technology agnostic. 
+
+  Ideally, you should always have a mediator between the database and the client implementing its own business rules. Providing direct access to database is not a good idea, because when you do so, the one with access has direct access to the tables and can do pretty much anything with the data there is.
+
+#### Advantages of NOT implementing business logic in Stored Procedure
+- **Migrating to other platforms is easier**: Migrating to a new database engine? Definitely. Migrating the whole mediator to a new language? Not really.
+- **The Business Logic is also needed when calling directly the database. It won't take much longer to develop**: As explained previously, the procedures problem.
+- **Security**: With proper authorization having mediator is definitely much more secure than giving a user direct access to the database, because you restrict him to the end points which run only the queries you want to.
+- **Maintainability**: One of the best benefits of having a mediator. If there is a bug in an API your clients call, you fix it, push the fix to your VCS repository, build your mediator from the correct version of VCS containing the fix and all your clients are suddenly using the fix, without them needing to download an update. This is simply impossible to do, if the queries are stored directly in the client applications. In that case, clients are forced to update their application.
+
+#### Disadvantages of implementing business logic in REST API backend layer
+- **Takes longer to develop**: Of course, you are creating a new system, that is going to be more time consuming than simply giving the client a database connection string and let him write the queries.
+- **More complex**: Complexity of a system > complexity of a database query.
+The server does more work: Not necessarily. With good design, caching,... you can move the load from the database server to the one of the mediator.
+- **Slower**: In terms of development? Yes. In terms of speed when retrieving data? No. You can optimize your mediator using caches (such as - popular as of January 2016 - Redis, Elasticsearch) and actually make it deliver data faster than a plain database query.
+    
 ## Data Caching
 ### Azure cache for Redis
 
