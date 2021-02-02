@@ -1,6 +1,7 @@
 # Table of Content
 - [Overview](#overview)
 - [Databases](#database)
+  * [Database Sharding](#Database-Sharding)
   * [Azure database for PostgreSQL](#azure-database-for-postgresql)
   * [Direct connection to DB vs pulling data through REST API](#direct-connection-to-db-vs-pulling-data-through-rest-api)
     - [Problem with Stored Procedures](#problem-with-stored-procedures)  
@@ -15,6 +16,9 @@
 
 ## Databases 
 ### Azure database for PostgreSQL
+
+### Database Sharding
+https://www.digitalocean.com/community/tutorials/understanding-database-sharding
 
 ### Direct connection to DB vs pulling data through REST API
 
