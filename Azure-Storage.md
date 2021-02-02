@@ -83,4 +83,4 @@ ACFR implements HA using multiple VMs called **_Nodes_** for cache. It configure
 
 ## Terminology
 - **Geo-replication**: is a type of data storage replication where the same data is stored on a server in multiple distinct physical locations. 
-  ![geo-replication]()
+  ![geo-replication](https://github.com/barialim/architecture/blob/master/geo-replication.png)
