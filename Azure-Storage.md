@@ -1,12 +1,12 @@
 # Table of Content
 - [Overview](#overview)
 - [Databases](#database)
-  * [Database Sharding](#Database-Sharding)
   * [Azure database for PostgreSQL](#azure-database-for-postgresql)
   * [Direct connection to DB vs pulling data through REST API](#direct-connection-to-db-vs-pulling-data-through-rest-api)
     - [Problem with Stored Procedures](#problem-with-stored-procedures)  
     - [Advantages of NOT implementing business logic in Stored Procedure](#advantages-of-not-implementing-business-logic-in-stored-procedure)
     - [Disadvantages of implementing business logic in REST API backend layer](#disadvantages-of-implementing-business-logic-in-rest-api-backend-layer)
+  * [Database Sharding](#Database-Sharding)
 - [Data Caching](#data-caching)
   * [Azure cache for Redis](#azure-cache-for-redis)
 - [Analytics & Big Data Platform](#analytics-and-big-data-platform)
@@ -16,9 +16,6 @@
 
 ## Databases 
 ### Azure database for PostgreSQL
-
-### Database Sharding
-https://www.digitalocean.com/community/tutorials/understanding-database-sharding
 
 ### Direct connection to DB vs pulling data through REST API
 
@@ -48,6 +45,9 @@ So you start thinking other alternatives like creating Stored Procedures and Tri
 - **More complex**: Complexity of a system > complexity of a database query.
 The server does more work: Not necessarily. With good design, caching,... you can move the load from the database server to the one of the mediator.
 - **Slower**: In terms of development? Yes. In terms of speed when retrieving data? No. You can optimize your mediator using caches (such as - popular as of January 2016 - Redis, Elasticsearch) and actually make it deliver data faster than a plain database query.
+
+### Database Sharding
+https://www.digitalocean.com/community/tutorials/understanding-database-sharding
     
 ## Data Caching
 ### Azure cache for Redis
