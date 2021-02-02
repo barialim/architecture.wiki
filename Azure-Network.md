@@ -40,7 +40,7 @@ Redundancy alone cannot ensure high availability. ⭐
 
 A system also needs failure detectability mechanisms.
 
-**Redundancy is** a **hardware based approach**. On the other hand, implementing **HA** strategies nearly always **involves software**. ⭐ 
+**Redundancy is** a **hardware based approach**. On the other hand, implementing **HA** strategies nearly always **involves software**.⭐ 
 
 ### HA vs Fault Tolerance 
 **HA and Fault tolerance** both **refer to techniques** for delivering high levels of uptime (machine available & operational).⭐ 
