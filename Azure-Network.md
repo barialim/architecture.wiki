@@ -4,6 +4,8 @@
   * [Why is HA important](#Why-is-HA-important)
   * [How to achieve HA](#How-to-achieve-HA)
     * [Best Practices for achieving HA](#Best-Practices-for-achieving-HA)
+  * [Difference between HA & Redundancy](#Difference-between-HA-and-Redundancy) 
+  * [HA vs Fault Tolerance](#HA-vs-Fault-Tolerance)
 - [Terminology](#terminology)
 
 ## Overview 
@@ -33,7 +35,7 @@ A HA system should be able to quickly recover from any form of failure state to 
 - Set up a system that detects failures as soon as they occur.
 - Design system parts for high availability and test their functionality before implementation.
 
-### Difference between HA & Redundancy 
+### Difference between HA and Redundancy 
 Redundancy alone cannot ensure high availability. ⭐ 
 
 A system also needs failure detectability mechanisms.
