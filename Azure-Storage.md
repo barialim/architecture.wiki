@@ -50,6 +50,12 @@ The server does more work: Not necessarily. With good design, caching,... you ca
 https://www.digitalocean.com/community/tutorials/understanding-database-sharding
     
 ## Data Caching
+Caching is a mechanism to store frequently accessed data in a data store temporarily and retrieve this data for subsequent requests instead of extracting it from the original data source. ⭐ 
+
+This process improves the performance and availability of an application.
+
+Reading data from the database may be slower if it needs to execute complex queries. ⭐ 
+
 ### Azure cache for Redis
 ACFR is a high-performance fully managed in-memory data caching technology for faster retrieval of data that comes with built-in HA.
 
