@@ -47,6 +47,37 @@ The server does more work: Not necessarily. With good design, caching,... you ca
     
 ## Data Caching
 ### Azure cache for Redis
+ACFR is a high-performance fully managed in-memory data caching technology for faster retrieval of data that comes with built-in HA.
+
+This ensures low-latency, high throughput by reducing the need to perform slow I/O operations. 
+
+The goal of HA architecture is to ensure that your managed Redis instance is functioning even when its VMs are impacted by planned or unplanned outages.
+
+ACFR implements HA using multiple VMs called **_Nodes_** for cache. It configures these nodes such that data replication and failover happens in coordinated manners. It also orchestrates maintenance operations such as Redis software patching. 
+
+#### Available HA options in various tiers 
+
+- HA options
+  - Standard Replication
+  - Enterprise Cluster 
+  - Zone Redundancy 
+  - Geo-replication
+  
+- Azure Pricing Tiers
+  - Standard 
+  - Premium 
+  - Enterprise 
+
+#### Data Persistence and Supported Data Types
+- **Data Persistence** 
+
+  Azure Redis cache persists the data by taking snapshots and backing up the data.
+
+- **Data Types**
+
+  Azure Redis Cache supports to store data in various formats. It supports data structures like Strings, Lists, Sets, and Hashes.
+
+[More...](https://www.red-gate.com/simple-talk/dotnet/net-development/overview-of-azure-cache-for-redis/)
 
 ## Analytics and Big Data Platform
 
