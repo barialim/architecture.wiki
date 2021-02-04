@@ -78,14 +78,22 @@ ACFR implements HA using multiple VMs called **_Nodes_** for cache. It configure
   
   Azure Redis Cache has three pricing layers with different features, performance, and budget.
 
-  - Standard 
-  - Premium 
-  - Enterprise 
+  - **Standard**: this tier offers an SLA & provides a replicated cache. The data automatically replicated between the two nodes - ideal for prod-level apps.
+  - **Premium**: provides better performance, bigger workloads, enhanced security, and DR; Backups and snapshots can be created, and restored in-case of failures. It also offers cache persistence which persists data stored inside in-memory cache. It also provides a cluster, which automatically shares data across multiple nodes. Hence, this allows creating workloads of bigger memory sizes, and get better performance.  
+  - **Enterprise**:  
 
 #### Data Persistence and Supported Data Types
 - **Data Persistence** 
 
   Azure Redis cache persists the data by taking snapshots and backing up the data.
+  
+  Data Persistence also requires the Premium tier. 
+  
+  There are a couple of options to persist the data.
+
+  - **RDB** (Redis database) persistence: This option persists the data by taking a snapshot of the cache. The snapshot is taken based on the frequency configured. In the case of recovery, the most recent snapshot will be used.
+
+  - **AOF**(Append only file) persistence: This option saves the data for every writes operation. In case of recovery, the cache is reconstruct using stored write operation.
 
 - **Data Types**
 
