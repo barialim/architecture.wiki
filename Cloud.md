@@ -58,4 +58,6 @@ hybrid cloud can be the perfect solution. You'll achieve all 3 goals with little
   
   These VMs are on top of Virtualization Layer, which is being managed by _**VMWare Workstation**_. 
   * **Benefits**
-    * Increase efficiency and multi-tasking, because you can run multiple VMs on a single host to maximize host resources (.
+    * Increase efficiency and multi-tasking, because you can run multiple VMs on a single host to maximize host resources. 
+- **Stock Keeping Unit (SKU)**: is a product code use to search and identify stock on-hand within inventory lists, stock level, invoices or order forms. It's a term commonly used when talking about inventory management.
+- **Azure Compute Units (ACU)**: is used to help with compute performance between different Azure series and size VMs e.g. a SKU A0 (extra small) having  a value of ACU/CPU 50.  
