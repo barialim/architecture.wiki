@@ -114,6 +114,17 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
 ## Analytics and Big Data Platform
 
+### Databricks 
+
+### Cloudera Data Platform
+
+#### CDP Data Warehouse 
+
+#### CDP Data Hub
+
+- **Impala**:
+- **Perquet**: 
+
 ## Terminology
 - **Geo-replication**: is a type of data storage replication where the same data is stored on a server in multiple distinct physical locations. 
-  ![geo-replication](https://github.com/barialim/architecture/blob/master/geo-replication.png)
+  ![geo-replication](https://github.com/barialim/architecture/blob/master/geo-replication.png) 
