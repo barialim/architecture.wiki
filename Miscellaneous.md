@@ -1,5 +1,7 @@
 # Table of Content
 - [Bleu Score](#blue-score)
+  * [Understand how the BLEU score works](#Understand-how-the-BLEU-score-works)
+  * [Conclusion](#conclusion)
 
 ## Bleu Score 
 One of the challenges of machine translation is that given a French :fr: sentence, there could be multiple English (:uk: :us:) translations that are equally good translation of that French :fr: sentence. 
