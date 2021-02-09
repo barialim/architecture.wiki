@@ -21,11 +21,14 @@ And you're given a _**Reference**_; a human generated translated version of this
 
 They're both perfectly fine human translations of the French sentence.  
 
-Now what the **BLEU** score does is, given a machine generated translation, it allows it computer score to measure how good is that machine translation. 
+Now what the **BLEU** score does is given a machine generated translation, it computes a score to measure how good is that machine translation.
 
+![blue score](https://github.com/barialim/architecture/blob/master/bue-score-chart.jpg) 
 
+> - **Reference** translation is Human translation (HT)
+> - **Candidate** Translation is Machine translation (MT) 
 
-
+!
 
 
 
