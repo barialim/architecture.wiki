@@ -112,9 +112,33 @@ Azure Cache for Redis has many features for management, performance, and high av
 
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
-## Analytics and Big Data Platform
+## Big Data Analytics Platform
+
+**Big data** is an extremely large volume of data and datasets that come in diverse forms and from multiple sources. 
+
+Many organizations have recognize the advantage of collecting as much as data as possible, but its not enough just to collect and store big data, you've to put it to use. Thanks to evolution of technology, organizations can use big data analytics to transform TBs of data into actionable insight. 
+
+### What is Big data Analytics
+Big data analytics describes the process of uncovering trends, patterns, and correlations (connection/relationship between two+ things) in large amounts of raw data to help make data-informed decisions.
+
+With the explosion of data, early innovation projects like **Hadoop**, **Spark**, and **NoSQL** databases were created for the storage and processing of big data. Recently, big data analytics methods are being used with emerging technologies, like machine learning, to discover and scale more complex insights.
+
+### When is data Big data? 
+There is no official definition. What one person considers big data may just be a traditional dataset in another person's eyes. 
+
+That doesn't mean that people don't offer up various definitions for it **for example,** some would define it as any type of data that is distributed across multiple systems. 
+
+In some respects, that’s a good definition. Distributed systems tend to produce much more information than localized ones because distributed systems involve more machines, more services, and more applications, all of which generate more logs containing more information.
+
+On the other hand, you can have a distributed system that doesn’t involve much. For instance, if you mount your laptop’s 500-gigabyte hard disk over the network so that you can share it with other computers in your house, you would technically be creating a distributed data environment. But most people wouldn’t consider this an example of big data.
+
+
+
+### How big data analytics work
 
 ### Databricks 
+
+#### Databricks Use Case?
 
 ### Cloudera Data Platform
 
