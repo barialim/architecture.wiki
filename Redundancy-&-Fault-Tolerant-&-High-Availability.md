@@ -11,6 +11,8 @@
   * [How do you get RCA to work effectively](#How-do-you-get-RCA-to-work-effectively)
     * [Basic method to use](#Basic-method-to-use)
     * [RCA methods](#RCA-methods)
+- [Terminology](#Terminology)
+
 
 ![What is DR, FT and HA? ](https://github.com/barialim/architecture/blob/master/dr-ft-ha-res-1.0.png)
 
