@@ -7,6 +7,10 @@
   * [What is Recovery Time](#What-is-Recovery-Time)
   * [Redundancy](#Redundancy)
   * [Fault Tolerance](#Fault-Tolerance)
+- [Root Cause Analysis](#Root-Cause-Analysis)
+  * [How do you get RCA to work effectively](#How-do-you-get-RCA-to-work-effectively)
+    * [Basic method to use](#Basic-method-to-use)
+    * [RCA methods](#RCA-methods)
 
 ![What is DR, FT and HA? ](https://github.com/barialim/architecture/blob/master/dr-ft-ha-res-1.0.png)
 
@@ -88,13 +92,44 @@ RT in the context of DR is the time it takes to recover the environment in a dif
 ### Fault Tolerance 
 
 ## Root Cause Analysis
-RCA is a process for identify **root causes** of problems or events such as application/data storage outage.
+RCA is a process for identify "**root causes**" of problems or events such as application/data storage outage.
 
 RCA helps with identifying the problem and but more importantly, finding ways/countermeasures to prevent them happening in the future.
+
+### Primary Goals of RCA
+The primary goal of using RCA is to analyze problems or events to identify:
+
+- What happened
+- How it happened
+- Why it happened…so that
+- Actions for preventing reoccurrence are developed
+
+### Benefits
+Implementing RCA will help organization:
+
+- Identify barriers and the causes of problems, so that permanent solutions can be found.
+- Develop a logical approach to problem-solving, using data that already exists in the organization.
+- Identify current and future needs for organizational improvement.
+- Establish repeatable, step-by-step processes, in which one process can confirm the results of another.
 
 ### How do you get RCA to work effectively
 ![root cause analysis](https://github.com/barialim/architecture/blob/master/root-cause-analysis.png)
  
+#### Basic method to use
+- Define the problem.
+- Gather information, data and evidence.
+- Identify all issues and events that contributed to the problem.
+- Determine root causes.
+- Identify recommendations for eliminating or mitigating the reoccurrence of problems or events.
+- Implement the identified solutions.
 
- 
+#### RCA methods
+The nature of RCA is to identify all and multiple contributing factors to a problem or event. This is most effectively accomplished through an analysis method. Some methods used in RCA include:
+
+- The “5-Whys” Analysis” — A simple problem-solving technique that helps users get to the root of the problem quickly. It was made popular in the 1970’s by the Toyota Production System. This strategy involves looking at a problem and asking “why” and “what caused this problem”. Often the answer to the first “why” prompts a second “why” and so on—providing the basis for the “5-why” analysis.
+
+- Change Analysis — Looks systematically for possible risk impacts and appropriate risk management strategies in situations where change is occurring. This includes situations in which system configurations are changed, operating practices or policies are revised, new or different activities will be performed, etc.
+
+- Failure Mode and Effects Analysis — A “system engineering” process that examines failures in products or processes.
+
 ## Terminology
