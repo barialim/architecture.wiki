@@ -1,11 +1,17 @@
 # Table of Content
 - [Overview](#overview)
 - [Data](#data)
+- [Data Ingestion](#Data-Ingestion)
+  * [Data Ingestion technologies](#Data-Ingestion-technologies)
 - [Data Governance](#data-governance)
   * [Overview](#overview)
 - [Terminology](#terminology) 
 
 ## Data 
+
+## Data Ingestion
+
+### Data Ingestion technologies
 
 ## Data Governance
 As the amount of available data is grown exponentially over the last decade, and more regulation is been put in place around data and information management. Many organizations started to think about Data Governance. 
