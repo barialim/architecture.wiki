@@ -31,6 +31,10 @@ Cloud computing provider such as AWS/Azure, manages the infrastructure, while yo
 
 ## Cons. Public Cloud 
 
+## What is Single Cloud Strategy?
+
+## What is Multi Cloud Strategy?
+
 ## What is Hybrid Cloud? 
 Hybrid cloud solution is when your application parts are running on both private and public cloud infrastructure. 
 
