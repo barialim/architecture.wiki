@@ -8,6 +8,8 @@
   * [Redundancy](#Redundancy)
   * [Fault Tolerance](#Fault-Tolerance)
 - [Root Cause Analysis](#Root-Cause-Analysis)
+  * [Primary Goals of RCA](#Primary-Goals-of-RCA)
+  * [Benefits](#benefits)
   * [How do you get RCA to work effectively](#How-do-you-get-RCA-to-work-effectively)
     * [Basic method to use](#Basic-method-to-use)
     * [RCA methods](#RCA-methods)
