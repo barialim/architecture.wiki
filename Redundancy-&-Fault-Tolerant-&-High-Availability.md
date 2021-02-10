@@ -1,9 +1,19 @@
+# Table of Content
+
+- [Overview](#overview)
+- [Redundancy and Fault Tolerance](#Redundancy-and-Fault-Tolerance)
+- [High Availability](#High-Availability)
+  * [What is Disaster Recovery](#What-is-Disaster-Recovery?)
+  * [What is Recovery Time](#What-is-Recovery-Time)
+  * [Redundancy](#Redundancy)
+  * [Fault Tolerant](#Redundancy)
+
 ![What is DR, FT and HA? ](https://github.com/barialim/architecture/blob/master/dr-ft-ha-res-1.0.png)
 
-#### Overview 
+## Overview 
 We often think about what can happen if we loss a Server, a router, an application or its component. So we've to think about Redundancy and Fault Tolerance.
 
-### Redundancy and Fault Tolerance
+## Redundancy and Fault Tolerance
 * **Maintain Uptime**
 >Redundancy and FT are very similar ideas to keep things up and running, and maintain uptime. The organization continue to function.  
 
@@ -47,7 +57,7 @@ We often think about what can happen if we loss a Server, a router, an applicati
 * **No system failure**
 >We should also think about major system problems. Maybe we would like to have redundant router, redundant firewall, maybe we would like to have redundant WAN to the internet. 
 
-### High Availability 
+## High Availability 
 Now just because you've multiple servers, or system redundancy doesn't always mean your environment is Highly Available.  
 
 HA means that your system will always be available regardless of what happens. 
@@ -61,7 +71,7 @@ If you've multiple HA systems, and you loose one, doesn't matter! Everybody cont
 There maybe **many different components** working together to make this happen (one component dependent on another for it to work E2E), so watch out for Single points of failure (**SPOFs**) 
 
 
-#### What is Disaster Recovery? 
+### What is Disaster Recovery 
 Disaster Recovery comes into picture when there is a calamity i.e. flood, an earthquake or generally some form of natural disaster.
 So when DR happens, the chances are that most likely the whole of region gets effected. 
 
@@ -69,10 +79,10 @@ So we need to think about how do we recover the infrastructure or people.
 
 > Generally, when DR happens, **cost** is very high and **recovery** time is high too. 
   
-#### What is Recovery Time? 
+### What is Recovery Time
 RT in the context of DR is the time it takes to recover the environment in a different Data center/region. 
 > RT with just DR configuration is typically **high**. 
 
-#### Redundancy
+### Redundancy
 - Geo-Redundancy 
-#### Fault Tolerance 
+### Fault Tolerance 
