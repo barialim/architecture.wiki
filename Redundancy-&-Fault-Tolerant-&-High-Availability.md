@@ -86,3 +86,15 @@ RT in the context of DR is the time it takes to recover the environment in a dif
 ### Redundancy
 - Geo-Redundancy 
 ### Fault Tolerance 
+
+## Root Cause Analysis
+RCA is a process for identify **root causes** of problems or events such as application/data storage outage.
+
+RCA helps with identifying the problem and but more importantly, finding ways/countermeasures to prevent them happening in the future.
+
+### How do you get RCA to work effectively
+![root cause analysis]()
+ 
+
+ 
+## Terminology
