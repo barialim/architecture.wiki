@@ -93,7 +93,7 @@ RCA is a process for identify **root causes** of problems or events such as appl
 RCA helps with identifying the problem and but more importantly, finding ways/countermeasures to prevent them happening in the future.
 
 ### How do you get RCA to work effectively
-![root cause analysis]()
+![root cause analysis](https://github.com/barialim/architecture/blob/master/root-cause-analysis.png)
  
 
  
