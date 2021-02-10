@@ -1,6 +1,6 @@
 When we’re talking about Disaster Recovery Plan and Back ups, its very important for us to consider things such as…
 
-> * How long can I effort to be down?
+> * How long can I afford to be down?
 > * How much data can I afford to lose?  
 
 ### Recovery Point Object (RPO)
