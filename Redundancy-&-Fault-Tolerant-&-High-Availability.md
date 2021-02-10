@@ -3,7 +3,7 @@
 - [Overview](#overview)
 - [Redundancy and Fault Tolerance](#Redundancy-and-Fault-Tolerance)
 - [High Availability](#High-Availability)
-  * [What is Disaster Recovery](#What-is-Disaster-Recovery?)
+  * [What is Disaster Recovery](#What-is-Disaster-Recovery)
   * [What is Recovery Time](#What-is-Recovery-Time)
   * [Redundancy](#Redundancy)
   * [Fault Tolerance](#Fault-Tolerance)
