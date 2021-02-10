@@ -6,7 +6,7 @@
   * [What is Disaster Recovery](#What-is-Disaster-Recovery?)
   * [What is Recovery Time](#What-is-Recovery-Time)
   * [Redundancy](#Redundancy)
-  * [Fault Tolerant](#Redundancy)
+  * [Fault Tolerance](#Fault-Tolerance)
 
 ![What is DR, FT and HA? ](https://github.com/barialim/architecture/blob/master/dr-ft-ha-res-1.0.png)
 
