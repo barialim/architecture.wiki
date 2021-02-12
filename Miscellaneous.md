@@ -1,8 +1,34 @@
 # Table of Content
+- [Jupyter](#Jupyter)
+  * [Jupyter Notebook ICE](#Jupyter-Notebook-ICE)
+  * [JupyterLab IDE](#JupyterLab-IDE)
+  * [why create Jupyter nootebook](#why-create-Jupyter-nootebook)
+  * [Languages Jupyter supports](#Languages-Jupyter-supports)
+  * [How to share your notebook or code](#How-to-share-your-notebook-or-code)
 - [Bleu Score](#blue-score)
   * [Understand how the BLEU score works](#Understand-how-the-BLEU-score-works)
   * [Conclusion](#conclusion)
 
+## Jupyter
+Project Jupyter is a nonprofit organization created to "develop open-source software, open-standards, and services for interactive computing across dozens of programming languages". Spun off from IPython in 2014 by Fernando Pérez, Project Jupyter supports execution environments in several dozen languages.
+
+### Jupyter Notebook ICE
+Jupyter Notebook (previously known as IPython Notebook) **is a web-based Interactive Computational Environment** ("**ICE**") used by Researcher, Data scientists and Developers for creating what's called Jupyter notebook documents.
+
+### JupyterLab IDE
+JupyterLab **is the next-generation/version IDE** for Jupyter notebooks (documents), code, and data.  It has modular structure, where you can open several notebooks or file (html, text, Markdown etc.) as tabs in the same window. 
+
+**It offers more of an IDE-like experience**. ⭐ Its richer in terms of feature with an enhanced interface which can be extended through extensions like you would've seen with [VSCode](https://code.visualstudio.com/) and it's plugins.
+
+### Languages Jupyter supports and what its used for
+It supports several languages like Python (IPython), Julia, R etc. and is largely used for data analysis, data visualization and further interactive, exploratory computing.
+
+### How to share your notebook or code
+With Jupyter, you do your coding inside the website/IDE, and you can then share your code (notebook/document) with others via github.
+
+
+
+  
 ## Bleu Score 
 One of the challenges of machine translation is that given a French :fr: sentence, there could be multiple English (:uk: :us:) translations that are equally good translation of that French :fr: sentence. 
 
