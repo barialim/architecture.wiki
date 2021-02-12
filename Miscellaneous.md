@@ -2,7 +2,7 @@
 - [Jupyter](#Jupyter)
   * [Jupyter Notebook ICE](#Jupyter-Notebook-ICE)
   * [JupyterLab IDE](#JupyterLab-IDE)
-  * [why create Jupyter nootebook](#why-create-Jupyter-nootebook)
+  * [What is Jupyter notebook used for](what-is-Jupyter-notebook-used-for)
   * [Languages Jupyter supports](#Languages-Jupyter-supports)
   * [How to share your notebook or code](#How-to-share-your-notebook-or-code)
 - [Bleu Score](#blue-score)
@@ -27,8 +27,11 @@ JupyterLab **is the next-generation/version IDE** for Jupyter notebooks (documen
 
 **It offers more of an IDE-like experience**. ⭐ Its richer in terms of feature with an enhanced interface which can be extended through extensions like you would've seen with [VSCode](https://code.visualstudio.com/) and it's plugins.
 
-### Languages Jupyter supports and what its used for
-It supports several languages like Python (IPython), Julia, R etc. and is largely used for data analysis, data visualization and further interactive, exploratory computing.
+### What is Jupyter notebook used for
+It is largely used for data analysis, data visualization and further interactive, exploratory computing.
+
+### Languages Jupyter supports
+It supports several languages like **Python** (IPython), Julia, **R** etc.
 
 ### How to share your notebook or code
 With Jupyter, you do your coding inside the website/IDE, and you can then share your code (notebook/document) with others via github.
