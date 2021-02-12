@@ -13,7 +13,14 @@
 Project Jupyter is a nonprofit organization created to "develop open-source software, open-standards, and services for interactive computing across dozens of programming languages". Spun off from IPython in 2014 by Fernando Pérez, Project Jupyter supports execution environments in several dozen languages.
 
 ### Jupyter Notebook ICE
-Jupyter Notebook (previously known as IPython Notebook) **is a web-based Interactive Computational Environment** ("**ICE**") used by Researcher, Data scientists and Developers for creating what's called Jupyter notebook documents.
+[Jupyter Notebook](https://realpython.com/jupyter-notebook-introduction/) (previously known as IPython Notebook ICE/App) **is a web-based Interactive Computational Environment** ("**ICE**") used by Researcher, Data scientists and Developers for creating and sharing what's called Jupyter notebook document that contains live code, equations (figures, tables), visualizations (charts/graphs), and text.
+
+It's basically a Client/Server app which you can install on your machine, and access the IDE-like app in browser. 
+
+### Jupyter Notebook Kernal
+A notebook kernel is a "computational engine" that executes the code contained in a Notebook document. 
+
+When you open a notebook document, the associated _kernel_is automatically launched. When the notebook is executed (either cell-by-cell or with menu Cell -> Run All), the _kernel_ performs the computation and produces the results. ⭐ Depending on the type of computations, the kernel may consume significant CPU and RAM. **Note** that the RAM is not released until the kernel is shut-down. [more on _kernal_ shutdown](https://jupyter-notebook-beginner-guide.readthedocs.io/en/latest/execute.html#kernel-shutdown)
 
 ### JupyterLab IDE
 JupyterLab **is the next-generation/version IDE** for Jupyter notebooks (documents), code, and data.  It has modular structure, where you can open several notebooks or file (html, text, Markdown etc.) as tabs in the same window. 
@@ -26,9 +33,6 @@ It supports several languages like Python (IPython), Julia, R etc. and is largel
 ### How to share your notebook or code
 With Jupyter, you do your coding inside the website/IDE, and you can then share your code (notebook/document) with others via github.
 
-
-
-  
 ## Bleu Score 
 One of the challenges of machine translation is that given a French :fr: sentence, there could be multiple English (:uk: :us:) translations that are equally good translation of that French :fr: sentence. 
 
