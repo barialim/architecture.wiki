@@ -5,6 +5,7 @@
   * [What is Jupyter notebook used for](#what-is-Jupyter-notebook-used-for)
   * [Languages Jupyter supports](#Languages-Jupyter-supports)
   * [How to share your notebook or code](#How-to-share-your-notebook-or-code)
+  * [Summary](#Summary)
 - [Bleu Score](#blue-score)
   * [Understand how the BLEU score works](#Understand-how-the-BLEU-score-works)
   * [Conclusion](#conclusion)
@@ -33,8 +34,20 @@ It is largely used for data analysis, data visualization and further interactive
 ### Languages Jupyter supports
 It supports several languages like **Python** (IPython), Julia, **R** etc.
 
+### How it works in action 
+When you save a notebook, this is sent from your browser to the "**notebook server**", which saves it on disk (local/share drive) as a JSON file with a .ipynb extension.
+
+![notebook high-level architecture](https://github.com/barialim/architecture/blob/master/note-book-high-level-architecture.png)
+
+The **notebook server**, not the kernel, is responsible for saving and loading notebooks, ⭐ so you can edit notebooks even if you don’t have the kernel for that language—you just won’t be able to run code. The kernel doesn’t know anything about the notebook document: it just gets sent cells of code to execute when the user runs them.
+
 ### How to share your notebook or code
 With Jupyter, you do your coding inside the website/IDE, and you can then share your code (notebook/document) with others via github.
+
+### Summary 
+- **Jupyter notebook**: is an IDE to write notebook/document code. 
+- **Jupyter notebook server**: is responsible for saving and loading notebook.
+- **Jupyter Kernel**: is responsible for executing notebook (**_.ipynb_**) file
 
 ## Bleu Score 
 One of the challenges of machine translation is that given a French :fr: sentence, there could be multiple English (:uk: :us:) translations that are equally good translation of that French :fr: sentence. 
