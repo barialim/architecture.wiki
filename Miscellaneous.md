@@ -2,7 +2,7 @@
 - [Jupyter](#Jupyter)
   * [Jupyter Notebook ICE](#Jupyter-Notebook-ICE)
   * [JupyterLab IDE](#JupyterLab-IDE)
-  * [What is Jupyter notebook used for](what-is-Jupyter-notebook-used-for)
+  * [What is Jupyter notebook used for](#what-is-Jupyter-notebook-used-for)
   * [Languages Jupyter supports](#Languages-Jupyter-supports)
   * [How to share your notebook or code](#How-to-share-your-notebook-or-code)
 - [Bleu Score](#blue-score)
