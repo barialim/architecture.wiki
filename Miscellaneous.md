@@ -45,7 +45,7 @@ The **notebook server**, not the kernel, is responsible for saving and loading n
 With Jupyter, you do your coding inside the website/IDE, and you can then share your code (notebook/document) with others via github.
 
 ### Summary 
-- **Jupyter notebook**: is a program code also known as document. It's a **JSON-based file with** _**.ipynb**_ extension. 
+- **Jupyter notebook**: is a program code also known as document. It's a **JSON-based file with** _**.ipynb**_ extension (also supports other formats i.e. HTML etc.).  
 - **Jupyter notebook server**: is a web based IDE-like app responsible for writing, saving and loading notebook.
 - **Jupyter Kernel**: is responsible for executing notebook (**_.ipynb_**) file
 
