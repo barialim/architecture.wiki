@@ -64,12 +64,20 @@ This ensures low-latency, high throughput by reducing the need to perform slow I
 
 The goal of HA architecture is to ensure that your managed Redis instance is functioning even when its VMs are impacted by planned or unplanned outages.
 
-ACFR implements HA using multiple VMs called **_Nodes_** for cache. It configures these nodes such that data replication and failover happens in coordinated manners. It also orchestrates maintenance operations such as Redis software patching. 
+Redis cache implements HA using multiple VMs called **_Nodes_** for cache. It configures these nodes such that data replication and failover happens in coordinated manners. It also orchestrates maintenance operations such as Redis software patching. 
 
 #### Available HA options in various tiers 
 
 - **HA options**
   - Standard Replication
+    * Azure Redis cache in the Standard/Premium tier runs on a pair (two) of Redis servers by default. The "**two**" servers are hosted on dedicated VMs.
+    * Open-source Redis _**allows only one server to handle data write**_ requests. This server is the **primary node**, while the other **replica**.
+    * After it provisions the server nodes, _Azure Cache for Redis assigns primary and replica roles to them_. 
+    * **Primary Node**: is responsible for servicing write as well as read requests from Redis clients. On a write operation, it commits a new key and a key update to its internal memory and replies immediately to the client.
+    * **Replica Node**: It forwards the operation to the replica asynchronously.
+      ![standard replica](https://github.com/barialim/architecture/blob/master/azure-redis-strandard-replication.png)
+      >  **Note**: Normally, a Redis client communicates with the primary node in a Redis cache for all read and write requests. Certain Redis clients can be configured to read from the replica node.
+
   - Enterprise Cluster 
   - Zone Redundancy 
   - Geo-replication
@@ -131,8 +139,6 @@ That doesn't mean that people don't offer up various definitions for it **for ex
 In some respects, that’s a good definition. Distributed systems tend to produce much more information than localized ones because distributed systems involve more machines, more services, and more applications, all of which generate more logs containing more information.
 
 On the other hand, you can have a distributed system that doesn’t involve much. For instance, if you mount your laptop’s 500-gigabyte hard disk over the network so that you can share it with other computers in your house, you would technically be creating a distributed data environment. But most people wouldn’t consider this an example of big data.
-
-
 
 ### How big data analytics work
 
