@@ -156,6 +156,8 @@ Is also known as, encryption in flight.
 
 For protecting data in transit, organizations often choose to encrypt sensitive data prior to moving and/or use encrypted connections (HTTPS, SSL/TLS, FTPS, etc.) to protect the contents of data in transit.
 
+* **Benefits of TLS:** TLS provides strong authentication, message privacy, and integrity (enabling detection of message tempering, interception, and forgery), ineroperability, algorithm flexibility, and ease of deployment. 
+
 ### At Rest
 At Rest data is data that is being stored encrypted in a `database, cloud or hard drive` for later retrieval. 
 
