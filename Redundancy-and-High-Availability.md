@@ -164,6 +164,13 @@ Implementing RCA will help organization:
 - Implement the identified solutions.
 
 #### How to Run a 5 Whys Meeting
-![how to run 5 whys meeting](https://github.com/barialim/architecture/blob/master/rca-5-whys-qs.png)
+- **Step 1:** Organize your **5 whys** meeting
+- **Step 2:** Define the Problem Statement
+- **Step 3:** Ask the first "**Why?**"
+- **Step 4:** Ask "**Why**" four more times
+- **Step 5:** Determine your countermeasures 
+- **Step 6:** Assign responsibilities 
+- **Step 7:** Monitor progress 
+- **Step 8:** Close the meeting 
 
 ## Terminology
