@@ -75,11 +75,23 @@ Redis cache implements HA using multiple VMs called **_Nodes_** for cache. It co
     * After it provisions the server nodes, _Azure Cache for Redis assigns primary and replica roles to them_. 
     * **Primary Node**: is responsible for servicing write as well as read requests from Redis clients. On a write operation, it commits a new key and a key update to its internal memory and replies immediately to the client.
     * **Replica Node**: It forwards the operation to the replica asynchronously.
+    * **Redundancy and Resiliency**: If the primary node in a Redis cache is unavailable, the replica will promote itself to become the new primary automatically. ⭐ This process is called a failover. The replica will wait for sufficiently long time before taking over in case that the primary node recovers quickly. When a failover happens, Azure Cache for Redis provisions a new VM and joins it to the cache as the replica node. The replica performs a full data synchronization with the primary so that it has another copy of the cache data. [Failover and patching for Azure Cache for Redis](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-failover).
+    * **Additional/Multi-Replica Nodes**: Azure Cache for Redis allows additional replica nodes in the Premium tier. A multi-replica cache can be configured with up to three replica nodes. Having more replicas generally improves resiliency because of the additional nodes backing up the primary. Even with more replicas, an Azure Cache for Redis instance still can be severely impacted by a datacenter- or AZ-wide outage. You can increase cache availability by using multiple replicas in conjunction with **zone redundancy**.
+       
       ![standard replica](https://github.com/barialim/architecture/blob/master/azure-redis-strandard-replication.png)
-      >  **Note**: Normally, a Redis client communicates with the primary node in a Redis cache for all read and write requests. Certain Redis clients can be configured to read from the replica node.
+      >  **Note**: Normally, a Redis client communicates with the primary node in a Redis cache for all read and write requests. Certain Redis clients can be configured to read from the replica node. 
 
   - Enterprise Cluster 
-  - Zone Redundancy 
+  - Zone Redundancy
+    * Azure Redis cache supports Zone redundant configurations in Premium & Enterprise tiers. A [zone redundant cache](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-zone-redundancy) can place its nodes across different [Azure Availability Zone (AZ) /Data center](https://docs.microsoft.com/en-us/azure/availability-zones/az-overview) in the same region. It eliminates datacenter or AZ outage as a single point of failure and increases the overall availability of your cache.  
+
+    * **Premium tier**: The following diagram illustrates the zone redundant configuration for the Premium tier:
+      ![zone redundant configuration](https://github.com/barialim/architecture/blob/master/zone-redundancy-ha.png)
+    * **Distributed nodes in a Zone redundant cache**: Azure Cache for Redis distributes nodes in a zone redundant cache in a **round-robin manner** over the AZs you've selected. It also determines which node will serve as the primary initially.
+    * **Redundancy & Resiliency**: A zone redundant cache provides automatic failover. When the current primary node is unavailable, one of the replicas will take over. Your application may experience **_higher cache response time_** if the new primary node is located in a different AZ.
+    
+    
+    
   - Geo-replication
   
 - **Azure Pricing Tiers**
