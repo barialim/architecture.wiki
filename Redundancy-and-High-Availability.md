@@ -15,7 +15,7 @@
   * [Benefits](#benefits)
   * [How do you get RCA to work effectively](#How-do-you-get-RCA-to-work-effectively)
     * [Basic method to use](#Basic-method-to-use)
-    * [How to Run 5 Whys Meeting](#How-to-Run-5-Whys-Meeting)
+    * [How to Run a 5 Whys Meeting](#How-to-Run-a-5-Whys-Meeting)
 - [Terminology](#Terminology)
 
 
