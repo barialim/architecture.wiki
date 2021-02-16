@@ -15,7 +15,7 @@
   * [Benefits](#benefits)
   * [How do you get RCA to work effectively](#How-do-you-get-RCA-to-work-effectively)
     * [Basic method to use](#Basic-method-to-use)
-    * [RCA methods](#RCA-methods)
+    * [How to Run 5 Whys Meeting](#How-to-Run-5-Whys-Meeting)
 - [Terminology](#Terminology)
 
 
@@ -163,13 +163,7 @@ Implementing RCA will help organization:
 - Identify recommendations for eliminating or mitigating the reoccurrence of problems or events.
 - Implement the identified solutions.
 
-#### RCA methods
-The nature of RCA is to identify all and multiple contributing factors to a problem or event. This is most effectively accomplished through an analysis method. Some methods used in RCA include:
-
-- The “5-Whys” Analysis” — A simple problem-solving technique that helps users get to the root of the problem quickly. It was made popular in the 1970’s by the Toyota Production System. This strategy involves looking at a problem and asking “why” and “what caused this problem”. Often the answer to the first “why” prompts a second “why” and so on—providing the basis for the “5-why” analysis.
-
-- Change Analysis — Looks systematically for possible risk impacts and appropriate risk management strategies in situations where change is occurring. This includes situations in which system configurations are changed, operating practices or policies are revised, new or different activities will be performed, etc.
-
-- Failure Mode and Effects Analysis — A “system engineering” process that examines failures in products or processes.
+#### How to Run a 5 Whys Meeting
+![how to run 5 whys meeting](https://github.com/barialim/architecture/blob/master/rca-5-whys-qs.png)
 
 ## Terminology
