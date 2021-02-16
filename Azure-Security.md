@@ -158,6 +158,8 @@ For protecting data in transit, organizations often choose to encrypt sensitive 
 
 * **Benefits of TLS:** TLS provides strong authentication, message privacy, and integrity (enabling detection of message tempering, interception, and forgery), ineroperability, algorithm flexibility, and ease of deployment. 
 
+Please see more about [Azure encryption overview](https://docs.microsoft.com/en-us/azure/security/fundamentals/encryption-overview).
+
 ### At Rest
 At Rest data is data that is being stored encrypted in a `database, cloud or hard drive` for later retrieval. 
 
