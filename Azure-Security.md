@@ -161,9 +161,14 @@ For protecting data in transit, organizations often choose to encrypt sensitive 
 Please see more about [Azure encryption overview](https://docs.microsoft.com/en-us/azure/security/fundamentals/encryption-overview).
 
 ### At Rest
-At Rest data is data that is being stored encrypted in a `database, cloud or hard drive` for later retrieval. 
+At Rest data is data that is not being accessed and is stored encrypted on a physical/logical medium such as `database, cloud or hard drive` for later retrieval. 
 
 For protecting data at rest, organizations can simply encrypt sensitive files prior to storing them in a database and/or choose to encrypt the storage drive itself.
+
+### In-use 
+Data in-use is when it is opened by one or more applications for its treatment or and consumed or accessed by users. 
+
+https://www.sealpath.com/protecting-the-three-states-of-data/
 
 ### End to End Encryption
 E2EE is when NO ONE is able to monitoring the network, or can see the content of your data when sent over a network Not hacker, Not the Government, Not even the Company (e.g. WhatsApp) that is facilitating the message to sender. It's stronger then encryption in-transit.  
