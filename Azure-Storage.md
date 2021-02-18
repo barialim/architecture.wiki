@@ -134,7 +134,7 @@ Azure Cache for Redis has many features for management, performance, and high av
 - **Geo-replication**: ACFR allows replicating or syncing the cache in multiple regions in the world. One cache is primary, and other caches act as secondaries. The primary cache has read and write capabilities, but the secondary caches are read-only. If the primary goes down, then one secondary cache becomes primary. The significant advantage of this is high availability and reliability.
 - **Cache Cluster**: The cluster automatically shards the data in the cache across multiple Azure Cache for Redis nodes. A cluster increases performance and availability. Each shard node is made of two instances. When one instance goes down, the application still works because other instances in the cluster are running.
 
-#### Azure Cache Geo-replication DR or HA
+#### Geo-replication DR or HA
 
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
