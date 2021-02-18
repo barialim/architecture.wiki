@@ -158,10 +158,14 @@ To maintain the host Virtual Machines updated and secure, Microsoft updates the 
 - You can also take snapshots and back up the data, which you can load in case of a hardware failure. 
 > Because these data will be saved externally this needs some special attention related to data security and encryption. ⭐ 
 
-- Redis Persistence writes Redis data into an Azure Storage account that you own and manage. Azure Storage automatically encrypts data when it is persisted, and is encrypted with **Microsoft-managed keys** by default. You can continue to rely on Microsoft-managed keys for the encryption of your data, or **you can manage encryption with your own keys**. ⭐ 
+- Redis Persistence writes Redis data into an Azure Storage account that you own and manage. Azure Storage automatically encrypts data when it is persisted, and is encrypted with **Microsoft-managed keys** by default. You can continue to rely on Microsoft-managed keys for the encryption of your data, or **you can manage encryption with your own keys**. ⭐ More on [Azure Storage encryption for data at rest](https://docs.microsoft.com/en-us/azure/storage/common/storage-service-encryption)
 
 - "**Data in Azure Storage is encrypted and decrypted transparently**" using 256-bit AES encryption, one of the strongest block ciphers available, and is FIPS 140-2 compliant. Azure Storage encryption is similar to BitLocker encryption on Windows.
 
+#### Conclusion 
+- Despite Azure have some different ways to encrypt and secure data, for Azure cache for Redis service, encryption in-transit using SSL/TLS 1.2 is the recommended way. 
+- Encryption at-rest is not needed as the Virtual Machine that hosts the Redis node already guarantees the security and privacy of data in-memory, and Redis Persistence is guaranteed by Azure Storage encryption.
+- Any encryption on client-side is seen as CPU intensive and add more time to process, hence, losing the advantage of having a quick Cache service with very low-latency. ⭐    
 
 ## Big Data Analytics Platform
 
@@ -173,11 +177,6 @@ Many organizations have recognize the advantage of collecting as much as data as
 Big data analytics describes the process of uncovering trends, patterns, and correlations (connection/relationship between two+ things) in large amounts of raw data to help make data-informed decisions.
 
 With the explosion of data, early innovation projects like **Hadoop**, **Spark**, and **NoSQL** databases were created for the storage and processing of big data. Recently, big data analytics methods are being used with emerging technologies, like machine learning, to discover and scale more complex insights.
-
-##### Conclusion 
-- Despite Azure have some different ways to encrypt and secure data, for Azure cache for Redis service, encryption in-transit using SSL/TLS 1.2 is the recommended way. 
-- Encryption at-rest is not needed as the Virtual Machine that hosts the Redis node already guarantees the security and privacy of data in-memory, and Redis Persistence is guaranteed by Azure Storage encryption.
-- Any encryption on client-side is seen as CPU intensive and add more time to process, hence, losing the advantage of having a quick Cache service with very low-latency. ⭐    
 
 ### When is data Big data? 
 There is no official definition. What one person considers big data may just be a traditional dataset in another person's eyes. 
