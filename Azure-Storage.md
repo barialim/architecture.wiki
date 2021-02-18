@@ -89,9 +89,7 @@ Redis cache implements HA using multiple VMs called **_Nodes_** for cache. It co
       ![zone redundant configuration](https://github.com/barialim/architecture/blob/master/zone-redundancy-ha.png)
     * **Distributed nodes in a Zone redundant cache**: Azure Cache for Redis distributes nodes in a zone redundant cache in a **round-robin manner** over the AZs you've selected. It also determines which node will serve as the primary initially.
     * **Redundancy & Resiliency**: A zone redundant cache provides automatic failover. When the current primary node is unavailable, one of the replicas will take over. Your application may experience **_higher cache response time_** if the new primary node is located in a different AZ.
-    
-    
-    
+      * **Azure Availability Zone (AZs)**: AZs are geographically separated. Switching from one AZ to another alters the physical distance between where your application and cache are hosted. This change impacts **"round-trip"** network latencies from your application to the cache. The extra latency is expected to fall within an acceptable range for most applications. We recommend that you test your application to ensure that it can perform well with a zone-redundant cache.  
   - Geo-replication
   
 - **Azure Pricing Tiers**
@@ -131,6 +129,19 @@ Azure Cache for Redis has many features for management, performance, and high av
 #### Azure Cache Geo-replication DR or HA
 
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
+
+### Encryption 
+- Security and privacy of data in Azure cache for Redis is an important area of concern for organization thinking of leveraging this service. 
+- Azure in general offers some different ways to encrypt data depending of the services used.
+- We will discuss below some of those options in Azure Cache for Redis service.
+
+#### Encryption in Transit 
+- To secure data in-transit between Azure Redis cache and client applications require TLS encryption enabled. Azure Cache for Redis enable SSL and uses TLS 1.2 by default. _Also supports TLS 1.0 and 1.1 but will be retired soon_.
+- Non-SSL (not secure, not encrypted connection) is also supported for test proposes, but disabled by default and not recommended for production.
+- The recommendation is **to use only TLS 1.2**, to maintain all the communications secure and encrypted in transit.
+- Microsoft gives customers the ability to use Transport Layer Security (TLS) protocol to protect data in transit, when it’s traveling between the cloud services and client applications. Microsoft datacenters negotiate a TLS connection with client systems that connect to Azure services. see [Benefits of TLS](https://github.com/barialim/architecture/wiki/Azure-Security#in-transit)
+
+#### Encryption at Rest 
 
 ## Big Data Analytics Platform
 
