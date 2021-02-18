@@ -153,6 +153,14 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
 To maintain the host Virtual Machines updated and secure, Microsoft updates the Redis hosts periodically.
 
+#### Encryption on Persistence
+- Redis Persistence function is only supported in Premium tier in order to persist data stored in Redis. 
+- You can also take snapshots and back up the data, which you can load in case of a hardware failure. 
+> Because these data will be saved externally this needs some special attention related to data security and encryption. ⭐ 
+
+- 
+ 
+ 
 ## Big Data Analytics Platform
 
 **Big data** is an extremely large volume of data and datasets that come in diverse forms and from multiple sources. 
