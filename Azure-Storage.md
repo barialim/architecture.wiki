@@ -9,7 +9,15 @@
   * [Database Sharding](#Database-Sharding)
 - [Data Caching](#data-caching)
   * [Azure cache for Redis](#azure-cache-for-redis)
-    - [Azure Cache Geo-replication: DR or HA](#Azure-Cache-Geo-replication-DR-or-HA)
+    - [Available HA options in various tiers](#Available-HA-options-in-various-tiers)
+    - [Data Persistence and Supported Data Types](#Data Persistence and Supported Data Types)
+    - [Features](#Features)
+    - [Geo-replication DR or HA](#)
+    - [Encryption](#Encryption)
+      * [In Transit](#in-Transit)
+      * [At Rest](#at-Rest)
+      * [On Persistence](#on-Persistence)
+      * [Conclusion](#Conclusion)
 - [Analytics & Big Data Platform](#analytics-and-big-data-platform)
 - [Terminology](#terminology)
 
@@ -130,18 +138,18 @@ Azure Cache for Redis has many features for management, performance, and high av
 
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
-### Encryption 
+#### Encryption 
 - Security and privacy of data in Azure cache for Redis is an important area of concern for organizations thinking of leveraging this service. 
 - Azure in general offers some different ways to encrypt data depending of the services used.
 - We will discuss below some of those options in Azure Cache for Redis service.
 
-#### Encryption in Transit 
+##### In Transit 
 - To secure data in-transit between Azure Redis cache and client applications require TLS encryption enabled. Azure Cache for Redis enable SSL and uses TLS 1.2 by default. _Also supports TLS 1.0 and 1.1 but will be retired soon_. See [TLS encryption](https://docs.microsoft.com/en-gb/azure/azure-cache-for-redis/cache-remove-tls-10-11#configure-your-application-to-use-tls-12) for data in-transit. 
 - Non-SSL (not secure, not encrypted connection) is also supported for test proposes, but disabled by default and not recommended for production.
 - The recommendation is **to use only TLS 1.2**, to maintain all the communications secure and encrypted in transit.
 - Microsoft gives customers the ability to use Transport Layer Security (TLS) protocol to protect data in transit, when it’s traveling between the cloud services and client applications. Microsoft datacenters negotiate a TLS connection with client systems that connect to Azure services. see [Benefits of TLS](https://github.com/barialim/architecture/wiki/Azure-Security#in-transit)
 
-#### Encryption at Rest 
+##### At Rest 
 - On Azure Redis, all data stays in the Virtual Machine memory all the time. 
 - Any attempt to encrypt Redis data and using encrypt/decrypt hashes on server-side will use the VM memory at the same way, having the same exposure. For that reason, **Redis encryption at rest is not implemented and not supported**. 
 
@@ -153,7 +161,7 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
 To maintain the host Virtual Machines updated and secure, Microsoft updates the Redis hosts periodically.
 
-#### Encryption on Persistence
+##### On Persistence
 - Redis Persistence function **is only supported in Premium tier** in order to persist data stored in Redis. 
 - You can also take snapshots and back up the data, which you can load in case of a hardware failure. 
 > Because these data will be saved externally this needs some special attention related to data security and encryption. ⭐ 
@@ -162,7 +170,7 @@ To maintain the host Virtual Machines updated and secure, Microsoft updates the 
 
 - "**Data in Azure Storage is encrypted and decrypted transparently**" using 256-bit AES encryption, one of the strongest block ciphers available, and is FIPS 140-2 compliant. Azure Storage encryption is similar to BitLocker encryption on Windows.
 
-#### Conclusion 
+##### Conclusion 
 - Despite Azure have some different ways to encrypt and secure data, for Azure cache for Redis service, encryption in-transit using SSL/TLS 1.2 is the recommended way. 
 - Encryption at-rest is not needed as the Virtual Machine that hosts the Redis node already guarantees the security and privacy of data in-memory, and Redis Persistence is guaranteed by Azure Storage encryption.
 - Any encryption on client-side is seen as CPU intensive and add more time to process, hence, losing the advantage of having a quick Cache service with very low-latency. ⭐    
