@@ -131,7 +131,7 @@ Azure Cache for Redis has many features for management, performance, and high av
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
 ### Encryption 
-- Security and privacy of data in Azure cache for Redis is an important area of concern for organization thinking of leveraging this service. 
+- Security and privacy of data in Azure cache for Redis is an important area of concern for organizations thinking of leveraging this service. 
 - Azure in general offers some different ways to encrypt data depending of the services used.
 - We will discuss below some of those options in Azure Cache for Redis service.
 
@@ -142,6 +142,16 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 - Microsoft gives customers the ability to use Transport Layer Security (TLS) protocol to protect data in transit, when it’s traveling between the cloud services and client applications. Microsoft datacenters negotiate a TLS connection with client systems that connect to Azure services. see [Benefits of TLS](https://github.com/barialim/architecture/wiki/Azure-Security#in-transit)
 
 #### Encryption at Rest 
+- On Azure Redis, all data stays in the Virtual Machine memory all the time. 
+- Any attempt to encrypt Redis data and using encrypt/decrypt hashes on server-side will use the VM memory at the same way, having the same exposure. For that reason, Redis encryption at rest is not implemented and not supported. 
+
+- On **Standard C1** and _above_ tiers (Premium tier included) each Redis node runs on a dedicated Virtual Machine.
+- On **Standard C0** and _below_ (Basic tier included), the Redis instances remains in a shared environment and the same Virtual Machine is used by more than one Redis instance. 
+
+- In any case, only the Redis process assigned to some memory segments can access it, maintaining all data private without any possibility to externally access it. Is the operating system that guarantees that. 
+- Each process on Windows has a virtual address space and all threads of a process can access its virtual address space. However, threads cannot access memory that belongs to another process, which protects a process from being corrupted or data read by another process.
+
+To maintain the host Virtual Machines updated and secure, Microsoft updates the Redis hosts periodically.
 
 ## Big Data Analytics Platform
 
