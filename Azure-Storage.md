@@ -136,14 +136,14 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 - We will discuss below some of those options in Azure Cache for Redis service.
 
 #### Encryption in Transit 
-- To secure data in-transit between Azure Redis cache and client applications require TLS encryption enabled. Azure Cache for Redis enable SSL and uses TLS 1.2 by default. _Also supports TLS 1.0 and 1.1 but will be retired soon_.
+- To secure data in-transit between Azure Redis cache and client applications require TLS encryption enabled. Azure Cache for Redis enable SSL and uses TLS 1.2 by default. _Also supports TLS 1.0 and 1.1 but will be retired soon_. See [TLS encryption](https://docs.microsoft.com/en-gb/azure/azure-cache-for-redis/cache-remove-tls-10-11#configure-your-application-to-use-tls-12) for data in-transit. 
 - Non-SSL (not secure, not encrypted connection) is also supported for test proposes, but disabled by default and not recommended for production.
 - The recommendation is **to use only TLS 1.2**, to maintain all the communications secure and encrypted in transit.
 - Microsoft gives customers the ability to use Transport Layer Security (TLS) protocol to protect data in transit, when it’s traveling between the cloud services and client applications. Microsoft datacenters negotiate a TLS connection with client systems that connect to Azure services. see [Benefits of TLS](https://github.com/barialim/architecture/wiki/Azure-Security#in-transit)
 
 #### Encryption at Rest 
 - On Azure Redis, all data stays in the Virtual Machine memory all the time. 
-- Any attempt to encrypt Redis data and using encrypt/decrypt hashes on server-side will use the VM memory at the same way, having the same exposure. For that reason, Redis encryption at rest is not implemented and not supported. 
+- Any attempt to encrypt Redis data and using encrypt/decrypt hashes on server-side will use the VM memory at the same way, having the same exposure. For that reason, **Redis encryption at rest is not implemented and not supported**. 
 
 - On **Standard C1** and _above_ tiers (Premium tier included) each Redis node runs on a dedicated Virtual Machine.
 - On **Standard C0** and _below_ (Basic tier included), the Redis instances remains in a shared environment and the same Virtual Machine is used by more than one Redis instance. 
@@ -154,13 +154,15 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 To maintain the host Virtual Machines updated and secure, Microsoft updates the Redis hosts periodically.
 
 #### Encryption on Persistence
-- Redis Persistence function is only supported in Premium tier in order to persist data stored in Redis. 
+- Redis Persistence function **is only supported in Premium tier** in order to persist data stored in Redis. 
 - You can also take snapshots and back up the data, which you can load in case of a hardware failure. 
 > Because these data will be saved externally this needs some special attention related to data security and encryption. ⭐ 
 
-- 
- 
- 
+- Redis Persistence writes Redis data into an Azure Storage account that you own and manage. Azure Storage automatically encrypts data when it is persisted, and is encrypted with **Microsoft-managed keys** by default. You can continue to rely on Microsoft-managed keys for the encryption of your data, or **you can manage encryption with your own keys**. ⭐ 
+
+- "**Data in Azure Storage is encrypted and decrypted transparently**" using 256-bit AES encryption, one of the strongest block ciphers available, and is FIPS 140-2 compliant. Azure Storage encryption is similar to BitLocker encryption on Windows.
+
+
 ## Big Data Analytics Platform
 
 **Big data** is an extremely large volume of data and datasets that come in diverse forms and from multiple sources. 
@@ -171,6 +173,11 @@ Many organizations have recognize the advantage of collecting as much as data as
 Big data analytics describes the process of uncovering trends, patterns, and correlations (connection/relationship between two+ things) in large amounts of raw data to help make data-informed decisions.
 
 With the explosion of data, early innovation projects like **Hadoop**, **Spark**, and **NoSQL** databases were created for the storage and processing of big data. Recently, big data analytics methods are being used with emerging technologies, like machine learning, to discover and scale more complex insights.
+
+##### Conclusion 
+- Despite Azure have some different ways to encrypt and secure data, for Azure cache for Redis service, encryption in-transit using SSL/TLS 1.2 is the recommended way. 
+- Encryption at-rest is not needed as the Virtual Machine that hosts the Redis node already guarantees the security and privacy of data in-memory, and Redis Persistence is guaranteed by Azure Storage encryption.
+- Any encryption on client-side is seen as CPU intensive and add more time to process, hence, losing the advantage of having a quick Cache service with very low-latency. ⭐    
 
 ### When is data Big data? 
 There is no official definition. What one person considers big data may just be a traditional dataset in another person's eyes. 
