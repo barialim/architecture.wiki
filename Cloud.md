@@ -50,8 +50,20 @@ hybrid cloud can be the perfect solution. You'll achieve all 3 goals with little
 **Flexibility** is key benefit of hybrid clouds. Companies can configure them in almost any manner, depending on their budget and goals. 
 
 ## Terminology 
+- **Azure Tenant**: A Tenant, as it relates to Azure, refers to a single instance of Azure Active Directory, or, as it is often called “Azure AD”. Azure AD is a key piece of Microsoft’s cloud platform as it provides a single place to manage users, groups and the permissions they hold in relation to applications published in Azure AD.
+  
+  - As an application developer you can register your own applications in Azure AD for the purpose of allowing users access.
+  - **Azure AD Tenants can be associated with multiple Subscriptions** (typically in larger organisations), but a Subscription can only ever be associated with a single Azure AD Tenant at any time. ⭐ 
+- **Management Groups**: These groups are containers that help you manage access, policy, and compliance for multiple subscriptions. All subscriptions in a management group automatically inherit the conditions applied to the management group.
 
-- **Resource**: refers to instances of a services that you create like Virtual machines, storage, or database.  
+- **Subscription**: A Subscription in Azure is a logical container into which any number of resources (Virtual Machines, Web Apps, Storage Accounts, etc) can be deployed. 
+  - As noted above, **a Subscription is only ever associated with a single Azure AD Tenant at any time**, though it is possible to grant users outside of this Tenant access.
+  - Organizations can use subscriptions to manage costs and the resources that are created by users, teams, or projects.
+- **Resource Groups**: A resource group is a logical container into which Azure resources like web apps, databases, and storage accounts are deployed and managed.
+- **Resource**: Resources are instances of services that you create, like virtual machines, storage, or SQL databases.  
+- **Environment**:
+- **Regions and Geography**:  A Region is a grouping of **data centres** that together form a deployment location for workloads. Apart from geo-deployed services like Azure AD or Azure Traffic Manager you will always be asked what Region you wish to deploy a workload to.
+  - **Geography**: A Geography, as it relates to Azure, can be used to describe a specific market – typically a country (Australia), though sometimes a geographic region (Asia, Europe). Normally within a Geography you will find two Regions which will be paired to provide customers with high availability options. [For more](https://blog.siliconvalve.com/2018/08/27/understanding-tenants-subscriptions-regions-and-geographies-in-azure/)
 - **Virtualization**: we use virtualization everyday when we access the cloud & cloud services. 
   * Today computers have tons of processing power; super fast CPU speed, fast RAM that's inexpensive, and tons of storage capacity. But is that computing power being used efficiently? Unfortunately, the answer is **NO!** when the hardware and processing power is under-utilized, and the electricity is wasted.
   * Virtualization solve this problem of under-utilized resources, by creating a virtualization layer between the hardware components and the users.
