@@ -53,9 +53,8 @@ hybrid cloud can be the perfect solution. You'll achieve all 3 goals with little
 
 ### Azure Management Groups and Hierarchy 
 Azure provides four levels of management scope: management groups, subscriptions, resource groups, and resources. The following image shows the relationship of these levels.
-
-![abc](https://docs.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-setup-guide/organize-resources?tabs=AzureManagementGroupsAndHierarchy)
-> Credit goes to 
+![Azure Management scope](https://github.com/barialim/architecture/blob/master/azure-management-scope.png)
+> Sourced from https://github.com/barialim/architecture/blob/master/azure-management-scope.png
 
 - **Management Groups**: These groups are containers that help you manage access, policy, and compliance for multiple subscriptions. All subscriptions in a management group automatically inherit the conditions applied to the management group.
 
