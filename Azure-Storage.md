@@ -67,13 +67,11 @@ This process improves the performance and availability of an application.
 Reading data from the database may be slower if it needs to execute complex queries. ⭐ 
 
 ### Azure cache for Redis
-ACFR is a high-performance fully managed in-memory data caching technology for faster retrieval of data that comes with built-in HA.
+- ACFR is a high-performance fully managed in-memory data caching technology for faster retrieval of data that comes with built-in HA.
+- This ensures low-latency, high throughput by reducing the need to perform slow I/O operations. 
+- The goal of HA architecture is to ensure that your managed Redis instance is functioning even when its VMs are impacted by planned or unplanned outages.
 
-This ensures low-latency, high throughput by reducing the need to perform slow I/O operations. 
-
-The goal of HA architecture is to ensure that your managed Redis instance is functioning even when its VMs are impacted by planned or unplanned outages.
-
-Redis cache implements HA using multiple VMs called **_Nodes_** for cache. It configures these nodes such that data replication and failover happens in coordinated manners. It also orchestrates maintenance operations such as Redis software patching. 
+Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It configures these nodes such that data replication and failover happens in coordinated manners. It also orchestrates maintenance operations such as Redis software patching. 
 
 #### Available HA options in various tiers 
 
@@ -101,32 +99,14 @@ Redis cache implements HA using multiple VMs called **_Nodes_** for cache. It co
       * **Azure Availability Zone (AZs)**: AZs are geographically separated. Switching from one AZ to another alters the physical distance between where your application and cache are hosted. This change impacts **"round-trip"** network latencies from your application to the cache. The extra latency is expected to fall within an acceptable range for most applications. We recommend that you test your application to ensure that it can perform well with a zone-redundant cache.  
   - Geo-replication
   
-- **Azure Pricing Tiers**
-  
-  Azure Redis Cache has three pricing layers with different features, performance, and budget.
+#### Pricing Tiers
+Azure Redis Cache has three pricing layers with different features, performance, and budget.
+- **Standard**: this tier offers an SLA & provides a replicated cache. The data automatically replicated between the two nodes - ideal for prod-level apps.
+- **Premium**: provides better performance, bigger workloads, enhanced security, and DR; Backups and snapshots can be created, and restored in-case of failures. It also offers cache persistence which persists data stored inside in-memory cache. It also provides a cluster, which automatically shares data across multiple nodes. Hence, this allows creating workloads of bigger memory sizes, and get better performance.  
+- **Enterprise**:  
 
-  - **Standard**: this tier offers an SLA & provides a replicated cache. The data automatically replicated between the two nodes - ideal for prod-level apps.
-  - **Premium**: provides better performance, bigger workloads, enhanced security, and DR; Backups and snapshots can be created, and restored in-case of failures. It also offers cache persistence which persists data stored inside in-memory cache. It also provides a cluster, which automatically shares data across multiple nodes. Hence, this allows creating workloads of bigger memory sizes, and get better performance.  
-  - **Enterprise**:  
-
-#### Data Persistence and Supported Data Types
-- **Data Persistence** 
-
-  Azure Redis cache persists the data by taking snapshots and backing up the data.
-  
-  Data Persistence also requires the Premium tier. 
-  
-  There are a couple of options to persist the data.
-
-  - **RDB** (Redis database) persistence: This option persists the data by taking a snapshot of the cache. The snapshot is taken based on the frequency configured. In the case of recovery, the most recent snapshot will be used.
-
-  - **AOF**(Append only file) persistence: This option saves the data for every writes operation. In case of recovery, the cache is reconstruct using stored write operation.
-
-- **Data Types**
-
-  Azure Redis Cache supports to store data in various formats. It supports data structures like Strings, Lists, Sets, and Hashes.
-
-[More...](https://www.red-gate.com/simple-talk/dotnet/net-development/overview-of-azure-cache-for-redis/)
+#### Supported Data Types
+Azure cache for Redis supports various formats. It supports data structures like Strings, Lists, Sets, and Hashes. For more on [data types](https://www.red-gate.com/simple-talk/dotnet/net-development/overview-of-azure-cache-for-redis/).
 
 #### Features
 Azure Cache for Redis has many features for management, performance, and high availability. Here are a few of the most important:
@@ -186,7 +166,7 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
   - Both _customer-provided/ and managed_ keys option supports limited Azure storage types (Blob and File or just Blob), whereas, MSFT managed-keys supports all types (Blob, File, Queue, and Table). See [comparison table](https://docs.microsoft.com/en-us/azure/storage/common/storage-service-encryption?toc=/azure/storage/blobs/toc.json#about-encryption-key-management) for more information.  
 
 ##### On Persistence
-- Azure Cache for Redis offers Redis persistence using either RDB persistence or AOF persistence models.
+- Azure Cache for Redis offers Redis persistence using either RDB (Redis Database) persistence or AOF (Append Only File) persistence models. For more, see [Redis persistence options](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-persistence).
 - Azure cache for Redis writes the data into Azure Storage account that you own and manage, and Azure Storage automatically encrypts data when it is persisted. ⭐ More on [Azure Storage encryption for data at rest](#At-rest)
 - Redis Persistence function **"is only supported in Premium tier"** in order to persist data stored in Redis. 
 - You can also take snapshots and back up the data, which you can load in case of a hardware failure. 
