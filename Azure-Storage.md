@@ -190,7 +190,7 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 - You can also take snapshots and back up the data, which you can load in case of a hardware failure. 
 > Because these data will be saved externally this needs some special attention related to data security and encryption. ⭐ 
 
-- Redis Persistence writes Redis data into an Azure Storage account that you own and manage. Azure Storage automatically encrypts data when it is persisted, and is encrypted with **Microsoft-managed keys** by default. You can continue to rely on Microsoft-managed keys for the encryption of your data, or **you can manage encryption with your own keys**. ⭐ More on [Azure Storage encryption for data at rest](https://docs.microsoft.com/en-us/azure/storage/common/storage-service-encryption)
+- Redis Persistence writes Redis data into an Azure Storage account that you own and manage. Azure Storage automatically encrypts data when it is persisted, and is encrypted with **Microsoft-managed keys** by default. You can continue to rely on Microsoft-managed keys for the encryption of your data, or **you can manage encryption with your own keys**. ⭐ More on [Azure Storage encryption for data at rest](#At-rest)
 
 - "**Data in Azure Storage is encrypted and decrypted transparently**" using 256-bit AES encryption, one of the strongest block ciphers available, and is FIPS 140-2 compliant. Azure Storage encryption is similar to BitLocker encryption on Windows.
 
