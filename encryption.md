@@ -26,4 +26,4 @@
   - You can specify a _customer-managed_ key to use for encrypting and decrypting data in Blob storage and in Azure Files.1,2 Customer-managed keys must be stored in Azure Key Vault or Azure Key Vault Managed Hardware Security Model (HSM) (preview). For more information about customer-managed keys, see Use customer-managed keys for Azure Storage encryption.
   - You can specify a _customer-provided_ key on Blob storage operations. A client making a read or write request against Blob storage can include an encryption key on the request for granular control over how blob data is encrypted and decrypted. For more information about customer-provided keys, see Provide an encryption key on a request to Blob storage.
 - What are the limitations of using customer managed key? 
- - Customer would have to take the responsibility of keys storage, rotations, and controls.     
+  - Customer would have to take the responsibility of keys storage, rotations, and controls.     
