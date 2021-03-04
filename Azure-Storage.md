@@ -237,3 +237,6 @@ On the other hand, you can have a distributed system that doesn’t involve much
 ## Terminology
 - **Geo-replication**: is a type of data storage replication where the same data is stored on a server in multiple distinct physical locations. 
   ![geo-replication](https://github.com/barialim/architecture/blob/master/geo-replication.png) 
+- **Multi-model database**:
+- **Geo-distributed database**: 
+-  
