@@ -15,7 +15,7 @@
   - Azure cache for Redis supports encryption in transit through SSL/TLS encrypted communication by default. 
   - TLS versions 1.0, 1.1 and 1.2 are currently supported. 
 - What are the encryption options? 
-  - Azure cache for Redis offers encryption in transit through TLS >= v1.0 by default, and if your client library or tool doesn't support TLS, then enabling unencrypted connections can be done through the [Azure Portal](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-configure#access-ports) or [management APIs](https://docs.microsoft.com/en-us/rest/api/redis/redis/update). In such cases where encrypted connections aren't possible, placing your cache and client application into a virtual network would be recommended. 
+  - Azure cache for Redis offers encryption in transit through TLS >= v1.0 by default, and if your client library or tool doesn't support TLS, then enabling unencrypted connections can be done [through the Azure Portal](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-configure#access-ports) or [management APIs](https://docs.microsoft.com/en-us/rest/api/redis/redis/update). In such cases where encrypted connections aren't possible, placing your cache and client application into a virtual network would be recommended. 
 - What are the limitations? 
   - TLS 1.0 and 1.1 are on a path to deprecation industry-wide, so use TLS 1.2 if at all possible. 
 
