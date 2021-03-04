@@ -156,16 +156,16 @@ https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 - Microsoft gives customers the ability to use Transport Layer Security (TLS) protocol to protect data in transit, when it’s traveling between the cloud services and client applications. Microsoft datacenters negotiate a TLS connection with client systems that connect to Azure services. see [Benefits of TLS](https://github.com/barialim/architecture/wiki/Azure-Security#in-transit)
 
 ##### At Rest 
-- On Azure Redis, all data stays in the Virtual Machine memory all the time. 
-- Any attempt to encrypt Redis data and using encrypt/decrypt hashes on server-side will use the VM memory at the same way, having the same exposure. For that reason, **Redis encryption at rest is not implemented and not supported**. 
-- In any case, only the Redis process assigned to some memory segments can access it, maintaining all data private without any possibility to externally access it. Is the operating system that guarantees that. 
-- Each process on Windows has a virtual address space and all threads of a process can access its virtual address space. However, threads cannot access memory that belongs to another process, which protects a process from being corrupted or data read by another process.
-
 - Does the service support encryption at rest? 
+  - On Azure Redis, all data stays in the Virtual Machine memory all the time. 
   - Azure cache for Redis is an in-memory data store. Hence, you shouldn't worry about data at-rest as it is not being persisted by default. Therefore, all data stays in the VM memory all the time, and its impossible to obtain physical access to this fully-managed VM and compromise this data, unless you decide to persist your data outside this VM, where encryption at rest can be enabled only under "**Premium**" pricing tier through Azure Storage. 
 - What are the encryption options? 
   - Encryption at rest comes into picture if data is persisted, and not when data is stored in-memory on fully managed VM. Hence, Azure cache for Redis "**only**" supports encryption at rest when data is persisted under "Premium" pricing tier. 
   - More on [configuring data persistence in Azure cache for Redis](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-persistence#what-is-data-persistence) under "**Premium**" pricing tier.  
+- Why is it that data stored in-memory on VM cannot be compromised? 
+  - Any attempt to encrypt Redis data and using encrypt/decrypt hashes on server-side will use the VM memory at the same way, having the same exposure. For that reason, **Redis encryption at rest is not implemented and not supported**. 
+  - In any case, only the Redis process assigned to some memory segments can access it, maintaining all data private without any possibility to externally access it. Is the operating system that guarantees that. 
+  - Each process on Windows has a virtual address space and all threads of a process can access its virtual address space. However, threads cannot access memory that belongs to another process, which protects a process from being corrupted or data read by another process.
 - What are the limitations (e.g. cannot encrypt metadata in a control plane, etc.)? 
   - N/A
 > ⚠️ Note 
