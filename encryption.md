@@ -1,13 +1,14 @@
 
 **Encryption at rest**	
 - Does the service support encryption at rest? 
-  - Redis is an in-memory data store. Hence, you shouldn't worry about security of data at-rest as all data stays in the VM memory all the time, unless you decide to persist your data outside this fully managed VM, which is only offered under "**Premium/Enterprise**" pricing tier. 
-  - Azure cache offer persistence using the following models:
-    - "**RDB Redis Database**": When RDB is configured, Azure cache for Redis persists a snapshot of the Azure cache for Redis in a Redis binary format to disk based on a configurable backup frequency. If a catastrophic event occurs that disables both the primary and replica cache, the cache is reconstructed using the most recent snapshot.
-    - "**AOF Append only File**": When AOF is configured, Azure cache for Redis saves every write operation to a log that is saved at least once per second into an Azure Storage account. If a catastrophic event occurs that disables both the primary and replica cache, the cache is reconstructed using the stored write operations.
-
+  - Azure cache for Redis is an in-memory data store. Hence, you shouldn't worry about data at-rest as it is not being persisted by default. Therefore, all data stays in the VM memory all the time, and its impossible to obtain physical access to this fully-managed VM and compromise this data, unless you decide to persist your data outside this VM, where encryption at rest can be enabled only under "**Premium**" pricing tier through Azure Storage. 
 - What are the encryption options? 
+  - Encryption at rest comes into picture if data is persisted, and not when data is stored in-memory on fully managed VM. Hence, Azure cache for Redis "**only**" supports encryption at rest when data is persisted under "Premium" pricing tier. 
+  - More on [configuring data persistence in Azure cache for Redis](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-persistence#what-is-data-persistence) under "**Premium**" pricing tier.  
 - What are the limitations (e.g. cannot encrypt metadata in a control plane, etc.)? 
+  - N/A
+> ⚠️ Note 
+> Azure Storage automatically encrypts data when it is persisted. You can use your own keys for the encryption. For more information, see [Customer-managed keys with Azure Key Vault](https://docs.microsoft.com/en-us/azure/storage/common/storage-service-encryption).
 
 **Encryption in transit**
 - Does the service support encryption in transit? 
