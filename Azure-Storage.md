@@ -8,6 +8,7 @@
     - [Disadvantages of implementing business logic in REST API backend layer](#disadvantages-of-implementing-business-logic-in-rest-api-backend-layer)
   * [Database Sharding](#Database-Sharding)
 - [Data Caching](#data-caching)
+  * [Time to Live or TTL](#Time-to-Live-or-TTL)
   * [Azure cache for Redis](#azure-cache-for-redis)
     - [Available HA options in various tiers](#Available-HA-options-in-various-tiers)
     - [Data Persistence and Supported Data Types](#Data-Persistence-and-Supported-Data-Types)
@@ -65,6 +66,8 @@ Caching is a mechanism to store frequently accessed data in a data store tempora
 This process improves the performance and availability of an application.
 
 Reading data from the database may be slower if it needs to execute complex queries. ⭐ 
+### Time to Live or TTL
+Time to live (TTL) is the time that an object is stored in a caching system before it’s deleted or refreshed.
 
 ### Azure cache for Redis
 - ACFR is a high-performance fully managed in-memory data caching technology for faster retrieval of data that comes with built-in HA.
