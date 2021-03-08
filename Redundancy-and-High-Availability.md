@@ -174,3 +174,6 @@ Implementing RCA will help organization:
 - **Step 8:** Close the meeting 
 
 ## Terminology
+- Business Continuity Management (BCM):
+- Business Continuity Plan (BCP): 
+- 
