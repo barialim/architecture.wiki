@@ -2,6 +2,7 @@
 - [Azure Logic Apps](#azure-logic-apps)
   * [How Logic Apps work](#how-logic-apps-work)
   * [How to start a Logic App](#How-to-start-a-Logic-App)
+  * [Pros and Cons of Logic Apps](#Pros-and-Cons-of-Logic-Apps)
 - [Azure Functions](#azure-functions)
 - [Comparing Azure Logic Apps vs Azure Function](#Comparing-Azure-Logic-Apps-vs-Azure-Function)
 - [Terminology](#Terminology)
@@ -33,6 +34,16 @@ So every Action has an "Input and an Output", and you can take an Output from an
 - Last but least, there're **"200+ connectors"** which you can use for integrations. 
 
 ![actions](https://github.com/barialim/architecture/blob/master/azure-logic-apps-trigger.png)
+
+### Pros and Cons of Logic Apps
+> Pros
+- Simple to use and they're very good for infrequent tasks
+- Friendly interface to create Actions/Triggers 
+- Powerful OOTB connectors for integration with other systems/apps/services  
+> Cons
+- Can some time be very expensive if you over use them
+- The programmability in Logic Apps needs improvements
+- Complication documentations
 
 ## Azure Functions
 
