@@ -42,14 +42,22 @@ So every Action has an "Input and an Output", and you can take an Output from an
 - Powerful OOTB connectors for integration with other systems/apps/services  
 > Cons
 - Can some time be very expensive if you over use them
-- The programmability in Logic Apps needs improvements
+- Only runs in cloud, as its dependent on Microsoft-managed connectors. 
 - Complication documentations
 
 ## Azure Functions
+
+## Pros and Cons of Azure Functions
+> Pros
+- Azure Function can be developed, run, and debugged on developers local machines which is a big plus. 
+- 
+> Cons
+- 
 
 ## Comparing Azure Logic Apps vs Azure Function 
 - Azure Logic App among other things will call an Azure Function. 
 - Azure Logic App is a good way of orchestrating a sequence of tasks or activities and so if you know that you need to do one thing before another thing is called, and that triggers another thing being executed. All that type of orchestration will happen within Azure Logic App. 
 - Now if you've some custom code or some business logic perhaps written in "Java or Python", that's where typically Azure Function would come in to place. So you can write your code in Azure Function, and deploy that and then call your function with Azure Logic App. 
+- Logic Apps run only in cloud, as it has a dependency on Microsoft-managed connectors. As a consequence, you cannot debug, test or run Logic Apps locally. Azure Functions can be easily developed and debugged on your local workstation, which is a big plus to increase developer productivity. 
 
 ## Terminology
