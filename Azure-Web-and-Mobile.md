@@ -17,6 +17,9 @@
 
 ### How Logic Apps work
 First of all, you always have an **Action**; every step of Logic Apps is an Action after an Action. A basic example of an Action is an ..
+- Action #1 - "HTTP Request to upload file to Blob Storage"
+- Action #2 - "Create a Blob storage"
+- Action #3 - "HTTP Response that file is uploaded"
 
 ![actions](https://github.com/barialim/architecture/blob/master/azure-logic-apps-actions.png)
 
