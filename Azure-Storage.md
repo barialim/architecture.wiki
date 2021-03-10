@@ -99,12 +99,19 @@ Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It 
       ![zone redundant configuration](https://github.com/barialim/architecture/blob/master/zone-redundancy-ha.png)
     * **Distributed nodes in a Zone redundant cache**: Azure Cache for Redis distributes nodes in a zone redundant cache in a **round-robin manner** over the AZs you've selected. It also determines which node will serve as the primary initially.
     * **Redundancy & Resiliency**: A zone redundant cache provides automatic failover. When the current primary node is unavailable, one of the replicas will take over. Your application may experience **_higher cache response time_** if the new primary node is located in a different AZ.
-      * **Azure Availability Zone (AZs)**: AZs are geographically separated. Switching from one AZ to another alters the physical distance between where your application and cache are hosted. This change impacts **"round-trip"** network latencies from your application to the cache. The extra latency is expected to fall within an acceptable range for most applications. We recommend that you test your application to ensure that it can perform well with a zone-redundant cache.  
-  - Geo-replication
-    
+      * **Azure Availability Zone (AZs)**: AZs are geographically separated. Switching from one AZ to another alters the physical distance between where your application and cache are hosted. This change impacts **"round-trip"** network latencies from your application to the cache. The extra latency is expected to fall within an acceptable range for most applications. We recommend that you test your application to ensure that it can perform well with a zone-redundant cache. When a failover happens, Azure Cache for Redis provisions a new VM and joins it to the cache as the replica node. The replica performs a full data synchronization with the primary so that it has another copy of the cache data.
+  - **Geo-replication**
     * Geo-replication is a mechanism for linking two or more Azure cache for Redis instances, typically spanning two Azure regions. 
     > ⚠️ Note: Geo-replication in the Premium tier is designed mainly for DR. 
-    *  
+    * Geo-replication is supported in Premium pricing tier. 
+    * Both Primary and Secondary instances needs to be in the same pricing tier
+    * If Primary node in becomes unavailable for any reason (most likely due to planned maintenance), the replica will promote itself to become the new Primary automatically. This process is called **failover**. The replica will wait for sufficiently long time before taking over in case that the primary node recovers quickly.
+    * It also can stop working because of unplanned events such as failures in underlying hardware, software, or network.
+    * An Azure Cache for Redis will go through many failovers during its lifetime. The high availability architecture is designed to make these changes inside a cache as transparent to its clients as possible.⭐ 
+
+    - **Limitations**
+      * Charges egress costs when data is replicated
+    
 #### Pricing Tiers
 Azure Redis Cache has three pricing layers with different features, performance, and budget.
 - **Standard**: this tier offers an SLA & provides a replicated cache. The data automatically replicated between the two nodes - ideal for prod-level apps.
@@ -124,6 +131,10 @@ Azure Cache for Redis has many features for management, performance, and high av
 #### Geo-replication DR or HA
 
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
+
+#### Security
+- Securing Azure cache for Redis with VNet <br/> 
+  Deploy  
 
 #### Encryption 
 - Security and privacy of data in Azure cache for Redis is an important area of concern for organizations thinking of leveraging this service. 
