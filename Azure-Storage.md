@@ -109,7 +109,7 @@ Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It 
     * Data transfer between the two cache instances is secured by TLS.
 
     - **"Multi-replica"** Option
-      * In addition, Azure Cache for Redis allows additional replica nodes in the Premium tier. A [multi-replica cache](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-multi-replicas) can be configured with up to three replica nodes. Having more replicas generally improves resiliency because of the additional nodes backing up the primary. Even with more replicas, an Azure Cache for Redis instance still can be severely impacted by a datacenter- or AZ-level outage. You can increase cache availability by using multiple replicas in conjunction with zone redundancy (**_see above_**). ⭐ 
+      * In addition, Azure Cache for Redis allows additional replica nodes in the Premium tier. A [multi-replica cache](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-multi-replicas) **can be configured with up to three replica nodes**. Having more replicas generally improves resiliency because of the additional nodes backing up the primary. Even with more replicas, an Azure Cache for Redis instance still can be severely impacted by a datacenter- or AZ-level outage. You can increase cache availability by using multiple replicas in conjunction with zone redundancy (**_see above_**). ⭐ 
      
     - **Limitations**
       * Charges egress costs when data is replicated
