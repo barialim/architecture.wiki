@@ -89,9 +89,7 @@ Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It 
     * **Additional/Multi-Replica Nodes**: Azure Cache for Redis allows additional replica nodes in the Premium tier. A multi-replica cache can be configured with up to three replica nodes. Having more replicas generally improves resiliency because of the additional nodes backing up the primary. Even with more replicas, an Azure Cache for Redis instance still can be severely impacted by a datacenter- or AZ-wide outage. You can increase cache availability by using multiple replicas in conjunction with **zone redundancy**.
        
       ![standard replica](https://github.com/barialim/architecture/blob/master/azure-redis-strandard-replication.png)
-      >  **Note**: Normally, a Redis client communicates with the primary node in a Redis cache for all read and write requests. Certain Redis clients can be configured to read from the replica node. 
-
-  - Enterprise Cluster 
+      >  ⚠️**Note**: Normally, a Redis client communicates with the primary node in a Redis cache for all read and write requests. Certain Redis clients can be configured to read from the replica node.  
   - Zone Redundancy
     * Azure Redis cache supports Zone redundant configurations in Premium & Enterprise tiers. A [zone redundant cache](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-zone-redundancy) can place its nodes across different [Azure Availability Zone (AZ) /Data center](https://docs.microsoft.com/en-us/azure/availability-zones/az-overview) in the same region. It eliminates datacenter or AZ outage as a single point of failure and increases the overall availability of your cache.  
 
