@@ -94,8 +94,9 @@ In Azure there are a lot of services for **speeding up** your applications, and 
 
 ## Security 
 
-### Azure Firewall vs NSG comparison 
+### Azure Firewall vs NSG
 https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
+https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security-firewall-vs-nsg.aspx
 
 ## Terminology 
 * **Bandwidth Throttling**: is when your internet provider deliberately slowing down your internet possibly after customer reaches its monthly data limit.  
