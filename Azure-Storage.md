@@ -118,6 +118,16 @@ Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It 
      
     - **Limitations**
       * Charges egress costs when data is replicated
+   
+    - **Caveats**
+      * Both caches needs to be in the same subscription. 
+      * Persistence isn't supported with geo-replication.
+      * Scaling down your cache from a Premium to Basic/Standard pricing tier is NOT supported.  
+        * Scaling up from Basic to Premium is not supported. First scale up to Standard, then premium. 
+      * When a Basic cache is scaled to a new size, all data is lost and the cache is unavailable during the scaling operation.
+        * You can't scale from a larger size down to the C0 (250 MB) size. 
+      * When a Basic cache is scaled to a Standard cache, the data in the cache is typically preserved.
+      * While Standard and Premium caches have a 99.9% SLA for availability, there is no SLA for data loss.
     
 #### Pricing Tiers
 Azure Redis Cache has three pricing layers with different features, performance, and budget.
