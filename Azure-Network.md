@@ -93,6 +93,7 @@ In Azure there are a lot of services for **speeding up** your applications, and 
   Weight Round Robin "**also known as RATIO**". With this method you assign ratios to servers depending on their ability to perform.  You could have 2 servers that perform really well that may take on twice as many connections and 2 servers that don’t do well take on half as much.  This keeps servers that can’t handle the loads needed from getting overwhelmed.
 
 ## Security 
+https://docs.microsoft.com/en-us/azure/security/benchmarks/security-control-network-security
 
 ### Azure Firewall vs NSG
 https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
