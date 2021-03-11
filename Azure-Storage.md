@@ -150,8 +150,11 @@ Azure Cache for Redis has many features for management, performance, and high av
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
 #### Security
-- Securing Azure cache for Redis with VNet <br/> 
-  Deploy  
+- Securing Azure cache for Redis with VNet [more on Network Security](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/security-baseline#network-security) 
+  * If you deploy your Azure cache for Redis within a Vnet, it can only be accessible by VMs and apps from within the same VNet.  
+    * [How to configure VNet Support for a Premium Azure Cache for Redis](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-vnet)
+  * You may also specify firewall rules with a start and end IP address range. When firewall rules are configured, only client connects from the specified IP address ranges can connect to the cache. 
+    * [How to configure Azure Cache for Redis firewall rules](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-configure#firewall)  
 
 #### Encryption 
 - Security and privacy of data in Azure cache for Redis is an important area of concern for organizations thinking of leveraging this service. 
