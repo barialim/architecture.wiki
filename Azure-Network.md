@@ -70,6 +70,9 @@ In Azure there are a lot of services for **speeding up** your applications, and 
 - **Azure Traffic Manager**: you can use it to **Route** traffic from users to applications that are most performant
 - **Azure Front Door**: which you can put in **Front of your application**, and can guide your user to your applications; kind of similar to Azure TM but on a different level. Azure FD uses **HTTP(s) stack**, whereas, Azure TM uses **DNS** and other protocols aswell.
 
+### How CDNs uses reverse proxy 
+https://www.imperva.com/learn/performance/reverse-proxy/
+
 ## Load Balancer
 
 
