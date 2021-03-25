@@ -19,6 +19,31 @@
   * [Customer Managed Keys](#customer-managed-keys)
 - [Terminology](#terminology)
 
+## Network Security Group
+
+## Azure Private endpoint 
+
+![Private ](https://github.com/barialim/architecture/blob/master/private-link-paas-workflow.png)
+### Can I use Private endpoint with Azure firewall
+**No**, this is a current limitation of private endpoints. The private endpoint will not work properly if firewall rules are configured on the cache.
+
+## Azure Private Link
+Azure Private Link provides private connectivity from a virtual network to Azure PaaS services. 
+
+Private Link carries traffic privately, which reduces your exposure to threats and helps you meet compliance standards.
+
+Private link is made up of "**three** components:
+1. Private Endpoint 
+2. Private Link Service 
+3. Private Endpoint DNS Integration
+
+![Private endpoint](https://github.com/barialim/architecture/blob/master/private-endpoint.png) 
+
+**On the left** side of the image (Service **"Consumer"** side) we can see several VMs. Some of them residing in **"spoke"** networks and one being in the **"hub"** network.
+
+
+
+
 ## Hybrid Identity
 
 ## Managed Identity
