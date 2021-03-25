@@ -149,6 +149,15 @@ Azure Cache for Redis has many features for management, performance, and high av
 
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
+#### Cache Refresh
+In most cases, data held in cache is copy of data that's held in the original data store. 
+
+The data in the original data store might change after it was cached, causing the cached data to become stale (no longer fresh/up-to-date).
+
+Many caching systems enables you to configure the cache to expire data and reduce the period for which data may be out of date, and Redis cache does exactly that through setting an expiration on the data or through various [eviction policies](https://docs.microsoft.com/en-us/rest/api/redis/redisenterprisecache/databases/get#evictionpolicy) (default is VolatileLRU) to trigger updates in order to avoid data becoming stale. see [Memory management](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-best-practices#:~:text=The%20default%20policy%20for%20Azure,won't%20evict%20any%20keys) for more information. 
+
+> ⚠️ Note: Consider the expiration period for the cache and the objects that it contains carefully. If you make it too short, objects will expire too quickly and you will reduce the benefits of using the cache. If you make the period too long, you risk the data becoming stale.
+
 #### Security
 - Securing Azure cache for Redis with VNet [more on Network Security](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/security-baseline#network-security) 
   * If you deploy your Azure cache for Redis within a Vnet, it can only be accessible by VMs and apps from within the same VNet.  
