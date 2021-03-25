@@ -14,6 +14,7 @@
     - [Data Persistence and Supported Data Types](#Data-Persistence-and-Supported-Data-Types)
     - [Features](#Features)
     - [Geo-replication DR or HA](#Geo-replication-DR-or-HA)
+    - [Cache Refresh](#Cache-Refresh)
     - [Encryption](#Encryption)
       * [In Transit](#in-Transit)
       * [At Rest](#at-Rest)
@@ -154,7 +155,7 @@ In most cases, data held in cache is copy of data that's held in the original da
 
 The data in the original data store might change after it was cached, causing the cached data to become stale (no longer fresh/up-to-date).
 
-Many caching systems enables you to configure the cache to expire data and reduce the period for which data may be out of date, and Redis cache does exactly that through setting an expiration on the data or through various [eviction policies](https://docs.microsoft.com/en-us/rest/api/redis/redisenterprisecache/databases/get#evictionpolicy) (default is VolatileLRU) to trigger updates in order to avoid data becoming stale. see [Memory management](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-best-practices#:~:text=The%20default%20policy%20for%20Azure,won't%20evict%20any%20keys) for more information. 
+Many caching systems enables you to configure the cache to expire data and reduce the period for which data may be out of date, and Redis cache offers this through setting an expiration on the data or through various [eviction policies](https://docs.microsoft.com/en-us/rest/api/redis/redisenterprisecache/databases/get#evictionpolicy) (default is VolatileLRU) to trigger updates in order to avoid data becoming stale. see [Memory management](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-best-practices#memory-management) for more information. 
 
 > ⚠️ Note: Consider the expiration period for the cache and the objects that it contains carefully. If you make it too short, objects will expire too quickly and you will reduce the benefits of using the cache. If you make the period too long, you risk the data becoming stale.
 
