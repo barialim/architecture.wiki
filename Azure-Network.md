@@ -102,7 +102,7 @@ https://docs.microsoft.com/en-us/azure/security/benchmarks/security-control-netw
 https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
 https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security-firewall-vs-nsg.aspx
 
-## v
+## Traffic Manager
 
 ### What type of traffic can be routed to TM 
 See: https://docs.microsoft.com/en-us/azure/traffic-manager/traffic-manager-faqs#what-types-of-traffic-can-be-routed-using-traffic-manager
