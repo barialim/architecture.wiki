@@ -13,6 +13,7 @@
   * [Load Balancer and Availability Zones](#Load-Balancer-and-Availability-Zones)
 - [Security](#security)
   * [Azure Firewall vs NSG](#Azure-Firewall-vs-NSG)
+- [Traffic Manager](#Traffic-Manager)
 - [Terminology](#terminology)
 
 ## Overview 
@@ -100,6 +101,11 @@ https://docs.microsoft.com/en-us/azure/security/benchmarks/security-control-netw
 ### Azure Firewall vs NSG
 https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
 https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security-firewall-vs-nsg.aspx
+
+## v
+
+### What type of traffic can be routed to TM 
+See: https://docs.microsoft.com/en-us/azure/traffic-manager/traffic-manager-faqs#what-types-of-traffic-can-be-routed-using-traffic-manager
 
 ## Terminology 
 * **Bandwidth Throttling**: is when your internet provider deliberately slowing down your internet possibly after customer reaches its monthly data limit.  
