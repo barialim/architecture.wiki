@@ -10,6 +10,7 @@
   * [Options for Speeding your apps in Azure](#Options-for-Speeding-your-apps-in-Azure)
 - [Load Balancer](#Load-Balancer)
   * [Load Balancer methods](#Load-Balancer-methods)
+  * [Load Balancer and Availability Zones](#Load-Balancer-and-Availability-Zones)
 - [Security](#security)
   * [Azure Firewall vs NSG](#Azure-Firewall-vs-NSG)
 - [Terminology](#terminology)
@@ -90,7 +91,7 @@ https://www.imperva.com/learn/performance/reverse-proxy/
 - **Weight Round Robin**<br/>
   Weight Round Robin "**also known as RATIO**". With this method you assign ratios to servers depending on their ability to perform.  You could have 2 servers that perform really well that may take on twice as many connections and 2 servers that don’t do well take on half as much.  This keeps servers that can’t handle the loads needed from getting overwhelmed.
 
-### Load Balancer and Availability Zones
+#### Load Balancer and Availability Zones
 see here: https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-availability-zones#zonal
 
 ## Security 
