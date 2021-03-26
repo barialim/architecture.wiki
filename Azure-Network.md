@@ -103,9 +103,11 @@ https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
 https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security-firewall-vs-nsg.aspx
 
 ## Traffic Manager
+It's for external traffic from public internet. 
 
 ### What type of traffic can be routed to TM 
 See: https://docs.microsoft.com/en-us/azure/traffic-manager/traffic-manager-faqs#what-types-of-traffic-can-be-routed-using-traffic-manager
+For internal cross-region traffic, see: [Azure Cross-region load balancer](https://docs.microsoft.com/en-us/azure/load-balancer/cross-region-overview)
 
 ## Terminology 
 * **Bandwidth Throttling**: is when your internet provider deliberately slowing down your internet possibly after customer reaches its monthly data limit.  
