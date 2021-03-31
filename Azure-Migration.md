@@ -10,6 +10,8 @@ Assessment will include your migration
 
 On top of all this, Azure gives you agentless experience; reducing complexity and helping you make the most of your investment. 
 
+> ⚠️ **Note**: see [11-steps Azure Migration checklist](https://cloud.netapp.com/blog/11-step-azure-migration-checklist) which you'll need to take into account when migrating to Cloud. 
+ 
 ## Azure Migration Process 
 Microsoft recommend four-step process for migrating applications and workloads to Azure. 
 
@@ -48,7 +50,7 @@ Key considerations for the optimization stage:
 Key considerations for the secure and manage stage:
 
 ## Azure Migration Strategy
-Azure provides a powerful cloud platform that is highly suitable for large enterprise IT environments with stringent compliance and data protection requirements. 
+Azure provides a powerful cloud platform that is highly suitable for large enterprise IT environments with stringent compliance and data protection requirements. [When planning your migration](https://cloud.netapp.com/blog/enterprise-migration-to-azure-keys), it is worth considering the pros and cons of the four key migration strategies: Rehost, Refactor, Rearchitect and Rebuild. Depending on which of these models you pick will determine your entire Azure migration strategy.
 
 When planning your migration, **it is worth considering the pros and cons of the four key migration strategies**: 
 - **Rehost** (lift-and-shift)
@@ -94,6 +96,17 @@ The rebuild strategy involves putting aside the old application and building the
 
 ![refactor](https://github.com/barialim/architecture/blob/master/rebuild-migration.png)
 
+## Azure Data Migration Services
+Azure offers the Database Migration Service which provides a guided migration process for databases including SQL Server, Oracle, DB2, PostgreSQL and MySQL, with automated assessment of pre-migration steps, and migration at scale from multiple sources to a target data volume on Azure.
+
+### Lift and Shift Data Volumes to Azure with Cloud Volumes ONTAP
+In this blog post, we examined the four cloud migration strategies as they relate to Azure.As part of a cloud migration strategy, you need to move your data. A powerful way to transfer storage volumes and manage them in the cloud is NetApp’s [Cloud Volumes ONTAP](https://cloud.netapp.com/ontap-cloud).
+
+NetApp Cloud Volumes ONTAP, the leading enterprise-grade storage management solution, delivers secure, proven storage management services on AWS, Azure and Google Cloud. Cloud Volumes ONTAP supports up to a capacity of 368TB, and supports various use cases such as file services, databases, DevOps or any other enterprise workload.
+
+It provides [highly available storage in Azure](https://cloud.netapp.com/blog/how-to-meet-azure-high-availability-goals), which seamlessly connects to your on-premise storage devices, enabling [quick lift-and-shift migration of enterprise-scale data volumes](https://cloud.netapp.com/blog/what-is-a-lift-and-shift-cloud-migration).
+
+Using Cloud Volumes ONTAP, enterprises can leverage the [NetApp SnapMirror® data replication](https://cloud.netapp.com/blog/azure-storage-replication-snapmirror) tool and Cloud Sync service to migrate to Azure without disrupting operations, and while saving costs and effort of transferring massive amounts of data.
 
 ## Terminology
 
