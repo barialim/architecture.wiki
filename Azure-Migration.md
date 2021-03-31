@@ -52,7 +52,7 @@ Key considerations for the secure and manage stage:
 ## Azure Migration Strategy
 Azure provides a powerful cloud platform that is highly suitable for large enterprise IT environments with stringent compliance and data protection requirements. [When planning your migration](https://cloud.netapp.com/blog/enterprise-migration-to-azure-keys), it is worth considering the pros and cons of the four key migration strategies: Rehost, Refactor, Rearchitect and Rebuild. Depending on which of these models you pick will determine your entire Azure migration strategy.
 
-When planning your migration, **it is worth considering the pros and cons of the four key migration strategies**: 
+When planning your migration, **it is worth considering the pros and cons of the "four key migration strategies"**: 
 - **Rehost** (lift-and-shift)
 - **Refactor** (repackage)
 - **Rearchitect**
@@ -61,7 +61,7 @@ When planning your migration, **it is worth considering the pros and cons of the
 Depending on which of these models you pick will determine your entire Azure migration strategy.
 
 ### Rehost / Lift and Shift
-Moving applications from the on-premise environment to the cloud with no changes to the underlying application. Our [blog about lift and shift](https://cloud.netapp.com/blog/what-is-a-lift-and-shift-cloud-migration) provides more information on how it compares to other methods, as well as some of the tools that can be useful for rehosting.
+Moving applications from the on-premise environment to the cloud with **no changes to the underlying application**. Our [blog about lift and shift](https://cloud.netapp.com/blog/what-is-a-lift-and-shift-cloud-migration) provides more information on how it compares to other methods, as well as some of the tools that can be useful for rehosting.
 
 - **Suitable for**: Legacy migrations, teams with limited cloud or Azure skills.<b />
 - **Pros**: Smaller risk of breaking the application, faster and easier migration.<b />
@@ -70,7 +70,7 @@ Moving applications from the on-premise environment to the cloud with no changes
 ![rehost](https://github.com/barialim/architecture/blob/master/rehost-migration.png)
 
 ### Refactor / Repackage
-Moving an application to Azure with some code changes but not a major overhaul of the application. This allows you to leverage services like Azure SQL Database Managed Instances and Azure Container Service. You can also leverage Azure’s App Service, Azure Functions and Logic Apps to help re-architect, refactor and rebuild your apps in Azure.
+Moving an application to Azure with **some code changes but not a major overhaul of the application**. This allows you to leverage services like Azure SQL Database Managed Instances and Azure Container Service. You can also leverage Azure’s App Service, Azure Functions and Logic Apps to help re-architect, refactor and rebuild your apps in Azure.
 
 - **Suitable for**: Sensitive and business-critical applications where disruption of ongoing functionality is a concern, but there is a need to modernize or improve infrastructure.
 - **Pros**: Fast and relatively easy, but lets you improve your infrastructure, for example by adding DevOps automation tools or moving to container-based deployment.
@@ -79,7 +79,7 @@ Moving an application to Azure with some code changes but not a major overhaul o
 ![refactor](https://github.com/barialim/architecture/blob/master/refactor-migration.png)
 
 ### Rearchitect
-This strategy involves revamping the codebase of the application and moving it to a cloud-native architecture.
+This strategy involves **revamping the codebase of the application** and moving it to a cloud-native architecture.
 
 - **Suitable for**: Applications that need maximum agility, scalability and flexibility in the cloud.
 - **Pros**: Allows you to create a highly scalable, resilient, easily deployable application that can leverage the full power of the Azure cloud.
@@ -88,7 +88,7 @@ This strategy involves revamping the codebase of the application and moving it t
 ![refactor](https://github.com/barialim/architecture/blob/master/rearchitect-migration.png)
 
 ### Rebuild
-The rebuild strategy involves putting aside the old application and building the same functionality from scratch using the Azure Platform as a Service (PaaS) capabilities. Leverage services like Azure Functions and Logic Apps to build the application tier, and use Azure SQL Database or other hosted Azure data services for the data layer.
+The rebuild strategy involves **putting aside the old application and building the same functionality from scratch** using the Azure Platform as a Service (PaaS) capabilities. Leverage services like Azure Functions and Logic Apps to build the application tier, and use Azure SQL Database or other hosted Azure data services for the data layer.
 
 - **Suitable for**: Applications with relatively low complexity and few dependencies on other business processes.
 - **Pros**: Inexpensive, avoids the complexity of software licenses. No dependency on middleware or existing infrastructure.
