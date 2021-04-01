@@ -15,6 +15,8 @@
     - [Features](#Features)
     - [Geo-replication DR or HA](#Geo-replication-DR-or-HA)
     - [Cache Refresh](#Cache-Refresh)
+    - [Security](#security)
+    - [Connect privately to cache](#Connect-privately-to-cache)
     - [Encryption](#Encryption)
       * [In Transit](#in-Transit)
       * [At Rest](#at-Rest)
@@ -165,6 +167,21 @@ Many caching systems enables you to configure the cache to expire data and reduc
     * [How to configure VNet Support for a Premium Azure Cache for Redis](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-vnet)
   * You may also specify firewall rules with a start and end IP address range. When firewall rules are configured, only client connects from the specified IP address ranges can connect to the cache. 
     * [How to configure Azure Cache for Redis firewall rules](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-configure#firewall)  
+
+#### Connect privately to cache
+- Does service support private link? 
+  * Azure cache for Redis does support [Private Link](https://github.com/barialim/architecture/wiki/Azure-Security#azure-private-link) (`connect privately from VNet to your cache instance offered as PaaS service`) through [Private Endpoint](https://github.com/barialim/architecture/wiki/Azure-Security#azure-private-endpoint).
+  * By using Private Link, you can connect to an Azure Cache for Redis instance from your virtual network via a private endpoint, which is assigned a private IP address in a subnet within the virtual network. Once a private endpoint is created, all access to your cache instance will be restricted to only connections using the private IP addresses when public network access is disabled.
+- Are there any scenarios where private link cannot be used? 
+  * To use private endpoints, your Azure Cache for Redis instance needs to have been created after `July 28th, 2020`.
+  * Currently, the following features are **NOT Supported** with Private Endpoint
+    - geo-replication
+    - firewall rules
+    - portal console support
+    - multiple endpoints per clustered cache
+    - persistence to firewall and VNet injected caches
+  * Network Security Group (NSG) is **NOT** enabled for Private Endpoint. see [NSG enabled for Private endpoint](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-private-link#are-network-security-groups-nsg-enabled-for-private-endpoints)
+> ℹ️ **Source**: can be found on [Azure Private Link for Azure Cache for Redis in general availability](https://azure.microsoft.com/en-us/updates/azure-private-link-for-azure-cache-for-redis-in-general-availability/)
 
 #### Encryption 
 - Security and privacy of data in Azure cache for Redis is an important area of concern for organizations thinking of leveraging this service. 
