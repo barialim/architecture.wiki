@@ -21,28 +21,53 @@
 
 ## Network Security Group
 
-## Azure Private endpoint 
-
-![Private ](https://github.com/barialim/architecture/blob/master/private-link-paas-workflow.png)
-### Can I use Private endpoint with Azure firewall
-**No**, this is a current limitation of private endpoints. The private endpoint will not work properly if firewall rules are configured on the cache.
-
 ## Azure Private Link
-Azure Private Link provides private connectivity from a virtual network to Azure PaaS services. 
+Private Link allows you to access your PaaS services over a Private Endpoint. This Private endpoint is deployed into your Virtual Network.
+In short, Private Link provides private connectivity from your Virtual Network to Azure PaaS services, whi. 
+
+[![Watch the video](https://i.imgur.com/vKb2F1B.png)](https://www.youtube.com/watch?v=vVDql7IKneg)
 
 Private Link carries traffic privately, which reduces your exposure to threats and helps you meet compliance standards.
 
+In short, Azure Private Link connects your PaaS service such as SQL Server, Storage account or App Service to your subnet and gets a private IP for it. It uses resource called private endpoint to accomplish it. Then you need some DNS-configurations and everything works like a magic.
+
+`My Subnet <---> Private Link <---> PaaS service`
+ 
 Private link is made up of "**three** components:
-1. Private Endpoint 
-2. Private Link Service 
-3. Private Endpoint DNS Integration
+1. **Private Endpoint** 
+2. **Private Link Service** 
+3. **Private Endpoint DNS Integration**
+
+Again let's first have a look at the diagram which Microsoft's documentation provides.
 
 ![Private endpoint](https://github.com/barialim/architecture/blob/master/private-endpoint.png) 
 
-**On the left** side of the image (Service **"Consumer"** side) we can see several VMs. Some of them residing in **"spoke"** networks and one being in the **"hub"** network.
+> Left Side of above image 
+- Is Consumer side with several VMs, some of them residing in **Spoke** networks (US East & US West), and one VM resides in **Hub** network. 
+
+### Private Endpoint
+Azure Private Endpoint act as a VNet interface that connects you privately and securely to a service powered by Azure "_**Private Link**_".
+
+Private Endpoint uses a private IP address from your VNet, effectively bringing the service into your VNet. The service could be an Azure service such as Azure Storage, Azure Cosmos DB, SQL, etc. or your own [Private Link Service](#private-link-service).
+
+#### Can I use Private endpoint with Azure firewall
+**No**, this is a current limitation of private endpoints. The private endpoint will not work properly if firewall rules are configured on the cache.
+
+### Private Endpoint DNS Integration
+Now you don't want to mess around with IPs, you'd like to use DNS names. This is where the `Private Endpoint DNS Integration` component comes into play. It allows the registration of the private IP within a `private DNS zone` which is optional, but recommended.
 
 
+### Private Link Service
+Azure Private Link service is the reference to your own service that is powered by [Azure Private Link](private-link). 
 
+![consumer provider endpoint](https://github.com/barialim/architecture/blob/master/consumer-provider-endpoint_LI.jpg)
+
+**Your service** that is running behind Azure Standard Load Balancer can be enabled for **Private Link** access so that consumers to your service can access it privately from their own VNets. 
+
+**Your customers** can create a **private endpoint** inside their VNet and map it to this service. This article explains concepts related to the service provider side.
+
+#### Workflow 
+![Private ](https://github.com/barialim/architecture/blob/master/private-link-paas-workflow.png)
 
 ## Hybrid Identity
 
