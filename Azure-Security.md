@@ -24,8 +24,10 @@
 ## Azure Private Link
 - Private Link allows you to access your PaaS services over a Private Endpoint. This Private endpoint is deployed into your Virtual Network.
 - In short, Private Link provides private connectivity from your Virtual Network to Azure PaaS services, whi. 
+### Azure Private Endpoint
+Azure Private Endpoint is a network interface that connects you privately and securely to Azure PaaS services (i.e. Azure Blob storage, Redis cache, etc.) powered by Azure Private Link.
 
-**Use Case**
+### Azure Private Link Use Case
 1. Suppose your business **ABC** had an application running on a Virtual Machine in your own dedicated Virtual Network.
 2. This application is only accessible through a private IP address `10.0.0.4`
 3. The backend storage for this service is hosted on an `Azure Blob Storage`. So in this case, we know that the VM has its own private IP address of `10.0.0.4`, and the Azure Blob storage does not have a private IP, it uses Public IP. 
@@ -37,7 +39,11 @@
    2. Next we'll create a `Private Link Resource`. That is our blob storage account. 
    3. We then connect our `Private Link resource` to the `Private Endpoint` using `Private Link`.
      > Private Endpoint --> Private Link --> Private Link Resource (aka Azure Blob Storage Resource)       
-   4. This way the traffic intended to the storage account always remain in the Private IP space, and it does not need any Public endpoint what so ever in order to access it from on-premise. 
+   4. This way the traffic intended to the storage account always remain in the Private IP space, and it does not need any Public endpoint what so ever in order to access it from on-premise, or from the Azure Virtual Network. 
+6. Next concern for Security team is Data Exfiltration (see terminology). 
+   1. In otherword, can anyone from **"ABC"** use this `Private Endpoint` to leak confidential data to other storage accounts? 
+   2. The answer is **"NO"**, and that's because you'll only tie specific Azure resources (Azure blob storage) to this specific `Private Endpoint`, thereby protecting data exfiltration. 
+   > ⚠️ **Note**: here is link to Azure resources that are currently working with Azure Private Link. 
 
 **Watch the video to understand Private Link**
 
@@ -208,4 +214,4 @@ TODO: https://stonefly.com/blog/data-encryption-essential-for-data-storage
 https://protonmail.com/blog/what-is-end-to-end-encryption/
 
 ## Terminology
-* x
+- Data Exfiltration: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
