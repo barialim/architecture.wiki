@@ -22,52 +22,28 @@
 ## Network Security Group
 
 ## Azure Private Link
-Private Link allows you to access your PaaS services over a Private Endpoint. This Private endpoint is deployed into your Virtual Network.
-In short, Private Link provides private connectivity from your Virtual Network to Azure PaaS services, whi. 
+- Private Link allows you to access your PaaS services over a Private Endpoint. This Private endpoint is deployed into your Virtual Network.
+- In short, Private Link provides private connectivity from your Virtual Network to Azure PaaS services, whi. 
+
+**Use Case**
+1. Suppose your business **ABC** had an application running on a Virtual Machine in your own dedicated Virtual Network.
+2. This application is only accessible through a private IP address `10.0.0.4`
+3. The backend storage for this service is hosted on an `Azure Blob Storage`. So in this case, we know that the VM has its own private IP address of `10.0.0.4`, and the Azure Blob storage does not have a private IP, it uses Public IP. 
+4. Suppose the original chef on-premise had a Private IP of `10.2.0.4`, and wanted a mechanism to access the blob storage from on-premise. 
+   1. One option is to access the Blob storage from on-premise is through `Express Route - Microsoft Peering domain`, BUT the blob storage account still had a PUBLIC IP address, and the security team was not happy about it. The organization Rule dictate that they'll not be opening any public IP access on their FIREWALL. How do we solve this?
+   2. We can solve this using `Azure Private Link`!
+5. In order to access PaaS service securely, lets understand what is required? 
+   1. Create `Private Endpoint` inside your Virtual Network. `Its a "NIC" card inside your private IP space`, in this case it'll be a private IP `10.0.0.5`.
+   2. Next we'll create a `Private Link Resource`. That is our blob storage account. 
+   3. We then connect our `Private Link resource` to the `Private Endpoint` using `Private Link`.
+     > Private Endpoint --> Private Link --> Private Link Resource (aka Azure Blob Storage Resource)       
+   4. This way the traffic intended to the storage account always remain in the Private IP space, and it does not need any Public endpoint what so ever in order to access it from on-premise. 
+
+**Watch the video to understand Private Link**
 
 [![Watch the video](https://i.imgur.com/vKb2F1B.png)](https://www.youtube.com/watch?v=vVDql7IKneg)
 
-Private Link carries traffic privately, which reduces your exposure to threats and helps you meet compliance standards.
-
-In short, Azure Private Link connects your PaaS service such as SQL Server, Storage account or App Service to your subnet and gets a private IP for it. It uses resource called private endpoint to accomplish it. Then you need some DNS-configurations and everything works like a magic.
-
-`My Subnet <---> Private Link <---> PaaS service`
- 
-Private link is made up of "**three** components:
-1. **Private Endpoint** 
-2. **Private Link Service** 
-3. **Private Endpoint DNS Integration**
-
-Again let's first have a look at the diagram which Microsoft's documentation provides.
-
-![Private endpoint](https://github.com/barialim/architecture/blob/master/private-endpoint.png) 
-
-> Left Side of above image 
-- Is Consumer side with several VMs, some of them residing in **Spoke** networks (US East & US West), and one VM resides in **Hub** network. 
-
-### Private Endpoint
-Azure Private Endpoint act as a VNet interface that connects you privately and securely to a service powered by Azure "_**Private Link**_".
-
-Private Endpoint uses a private IP address from your VNet, effectively bringing the service into your VNet. The service could be an Azure service such as Azure Storage, Azure Cosmos DB, SQL, etc. or your own [Private Link Service](#private-link-service).
-
-#### Can I use Private endpoint with Azure firewall
-**No**, this is a current limitation of private endpoints. The private endpoint will not work properly if firewall rules are configured on the cache.
-
-### Private Endpoint DNS Integration
-Now you don't want to mess around with IPs, you'd like to use DNS names. This is where the `Private Endpoint DNS Integration` component comes into play. It allows the registration of the private IP within a `private DNS zone` which is optional, but recommended.
-
-
-### Private Link Service
-Azure Private Link service is the reference to your own service that is powered by [Azure Private Link](private-link). 
-
-![consumer provider endpoint](https://github.com/barialim/architecture/blob/master/consumer-provider-endpoint_LI.jpg)
-
-**Your service** that is running behind Azure Standard Load Balancer can be enabled for **Private Link** access so that consumers to your service can access it privately from their own VNets. 
-
-**Your customers** can create a **private endpoint** inside their VNet and map it to this service. This article explains concepts related to the service provider side.
-
-#### Workflow 
-![Private ](https://github.com/barialim/architecture/blob/master/private-link-paas-workflow.png)
+> ⚠️ **Note**: Private Link carries traffic privately, which reduces your exposure to threats and helps you meet compliance standards.
 
 ## Hybrid Identity
 
