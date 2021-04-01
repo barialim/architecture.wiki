@@ -1,4 +1,22 @@
-## Azure migrate
+# Table of Content
+- [Azure Migrate](#azure-migrate)
+- [Azure Migration Process](#azure-migration-process)
+  * [Stage 1: Assess](#stage-1--assess)
+  * [Stage 2: Migrate](#stage-2--migrate)
+  * [Stage 3: Optimize](#stage-3--optimize)
+  * [Stage 4: Secure and Manage](#stage-4--secure-and-manage)
+- [Azure Migration Strategy](#azure-migration-strategy)
+  * [Rehost / Lift and Shift](#rehost---lift-and-shift)
+  * [Refactor / Repackage](#refactor---repackage)
+  * [Rearchitect](#rearchitect)
+  * [Rebuild](#rebuild)
+- [Azure Data Migration Services](#azure-data-migration-services)
+  * [Lift and Shift Data Volumes to Azure with Cloud Volumes ONTAP](#lift-and-shift-data-volumes-to-azure-with-cloud-volumes-ontap)
+- [Terminology](#terminology)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+## Azure Migrate
 AM is Azure's central hub for your Cloud migration projects. 
 
 It can be used to assess your on-premise workload will perform, and how much they'll cost to host on Azure. 
