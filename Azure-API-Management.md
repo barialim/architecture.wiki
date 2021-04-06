@@ -35,13 +35,13 @@ Before we deploy an API Gateway, let's understand some of the functions of API G
 
    We'll start off with classic Edge gateway. If you've ever deployed a Lber or even a Reverse Proxy. It looks kind of familiar. For example, if you've a client, it makes a call, APIG sits in the middle and sends the request to the right place. Which looks something like below...
 
-  ![edge-gateway-api]()
+  ![edge-gateway-api](https://github.com/barialim/architecture/blob/master/edge-gateway-api.png)
    
   Lets bring in Microservices to the picture. As you can see at this point we had added another capability to our gateway called **"Facade routing"**. So suppose in this case our existing **API A** has a new capability; a new endpoint that is actually implemented as a microservice. 
-  ![edge-gateway-microservice]()    
+  ![edge-gateway-microservice](https://github.com/barialim/architecture/blob/master/edge-gateway-microservice.png)    
 
   Now what happens when we want **API A** want to make a call to **Microservice D**. Now you can see there is No "Rate limiting" or "Authentication" in place. Also if you want to do Load balancing and write that into your API, then you're in for some trouble. 
-  ![edge-gateway-api-microservice]()    
+  ![edge-gateway-api-microservice](https://github.com/barialim/architecture/blob/master/edge-gateway-api-microservice.png)    
 
   
 
