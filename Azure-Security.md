@@ -24,8 +24,12 @@
 ## Azure Private Link
 - Private Link allows you to access your PaaS services over a Private Endpoint. This Private endpoint is deployed into your Virtual Network.
 - In short, Private Link provides private connectivity from your Virtual Network to Azure PaaS services, whi. 
+
 ### Azure Private Endpoint
 Azure Private Endpoint is a network interface that connects you privately and securely to Azure PaaS services (i.e. Azure Blob storage, Redis cache, etc.) powered by Azure Private Link.
+
+### Azure Private Endpoint Use Case 
+- The primary use case for a Private Endpoint is allowing on-prem connectivity to Azure services (that leverage a public IP to expose the service) over a private IP. Previously if you wanted to connect to an Azure SQL instance from on-prem you had 2 options, you could connect over the internet or if you had Express Route you could leverage Microsoft peering to connect over your Express Route. Connectivity for Microsoft peering tended to map back to public IPs on your Express Route circuit which meant permitting a single host to connect to something in the cloud was difficult if not impossible.
 
 ### Azure Private Link Use Case
 1. Suppose your business **ABC** had an application running on a Virtual Machine in your own dedicated Virtual Network.
