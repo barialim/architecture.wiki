@@ -1,0 +1,2 @@
+- [AZ-304 dumps PDF](https://www.dumpsforsales.com/product/az-304-dumps-pdf/)
+- [Azure Architecture Center](https://docs.microsoft.com/en-us/azure/architecture/)
