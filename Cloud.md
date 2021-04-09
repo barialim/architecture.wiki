@@ -38,17 +38,14 @@ Here are some of the common drivers for why you should avoid moving applications
 4. **The level of security** - Secrecy and security are among the most doubtful things in cloud computing. By using a cloud computing system means we are fully entrusted with the security and confidentiality of data to companies that provide cloud computing servers. When you experience a problem, you cannot sue the server for errors in the data. When you experience a problem, you cannot sue the server for errors in the data.
 5. **Vulnerable in the event of an attack** - There are lots of arguments against cloud computing one of which is computing because the Cloud Computing work system is online, each component that is on Cloud Computing can be exposed to a wide range, this is a wide open opportunity for attacks on data or activities stored on the server. When an attack is carried out by hackers, the problems that occur are data security, and data privacy.
 
-## What is Private Cloud? 
+## Private Cloud 
 
-## What is Public Cloud? 
+## Public Cloud 
 
 ## Why is Private Cloud not good? 
 
 ## Why should org consider moving to Public Cloud? 
-
-## Pros. Public Cloud 
-
-## Cons. Public Cloud 
+See [Benefits of Cloud](#Benefits-of-Cloud)
 
 ## What is Single Cloud Strategy?
 
