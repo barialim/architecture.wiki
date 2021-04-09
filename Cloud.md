@@ -52,7 +52,7 @@ See [Benefits of Cloud](#Benefits-of-Cloud)
 ## What is Multi Cloud Strategy?
 
 ## What is Hybrid Cloud? 
-Hybrid cloud solution is when your application parts are running on both private and public cloud infrastructure. 
+Hybrid cloud solution is when your application parts are running on both private (on-premise) and public cloud infrastructure. 
 
 ### Why would you consider Hybrid? 
 - Reduce costs
