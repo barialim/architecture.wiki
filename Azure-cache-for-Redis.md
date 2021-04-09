@@ -1,3 +1,22 @@
+# Table of Content
+- [Overview](#overview)
+- [Available HA options in various tiers](#available-ha-options-in-various-tiers)
+  * [HA options](#ha-options)
+  * [Pricing Tiers](#pricing-tiers)
+- [Supported Data Types](#supported-data-types)
+- [Features](#features)
+- [Geo-replication DR or HA](#geo-replication-dr-or-ha)
+- [Cache Refresh](#cache-refresh)
+- [Security](#security)
+  * [Connect privately to cache](#connect-privately-to-cache)
+  * [Encryption](#encryption)
+    + [In Transit](#in-transit)
+    + [At Rest](#at-rest)
+    + [Customer Managed Key](#customer-managed-key)
+- [Persistence](#persistence)
+- [Conclusion](#conclusion)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 ## Overview
 - ACFR is a high-performance fully managed in-memory data caching technology for faster retrieval of data that comes with built-in HA.
@@ -8,7 +27,7 @@ Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It 
 
 ## Available HA options in various tiers 
 
-- **HA options**
+### HA options
   - Standard Replication
     * Azure Redis cache in the Standard/Premium tier runs on a pair (two) of Redis servers by default. The "**two**" servers are hosted on dedicated VMs.
     * Open-source Redis _**allows only one server to handle data write**_ requests. This server is the **primary node**, while the other **replica**.
@@ -59,27 +78,27 @@ Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It 
       * When a Basic cache is scaled to a Standard cache, the data in the cache is typically preserved.
       * While Standard and Premium caches have a 99.9% SLA for availability, there is no SLA for data loss.
     
-#### Pricing Tiers
+### Pricing Tiers
 Azure Redis Cache has three pricing layers with different features, performance, and budget.
 - **Standard**: this tier offers an SLA & provides a replicated cache. The data automatically replicated between the two nodes - ideal for prod-level apps.
 - **Premium**: provides better performance, bigger workloads, enhanced security, and DR; Backups and snapshots can be created, and restored in-case of failures. It also offers cache persistence which persists data stored inside in-memory cache. It also provides a cluster, which automatically shares data across multiple nodes. Hence, this allows creating workloads of bigger memory sizes, and get better performance.  
 - **Enterprise**:  
 
-#### Supported Data Types
+## Supported Data Types
 Azure cache for Redis supports various formats. It supports data structures like Strings, Lists, Sets, and Hashes. For more on [data types](https://www.red-gate.com/simple-talk/dotnet/net-development/overview-of-azure-cache-for-redis/).
 
-#### Features
+## Features
 Azure Cache for Redis has many features for management, performance, and high availability. Here are a few of the most important:
 - **Fully Managed**e: ACFR is a fully managed version of an open-source Redis server. i.e., it monitors, manages, hosting, and secure the service by default.
 - **High Performance**: ACFR enables an application to be responsive even the user load increases. It does so by leveraging the low latency, high-throughput capabilities of the Redis engine.
 - **Geo-replication**: ACFR allows replicating or syncing the cache in multiple regions in the world. One cache is primary, and other caches act as secondaries. The primary cache has read and write capabilities, but the secondary caches are read-only. If the primary goes down, then one secondary cache becomes primary. The significant advantage of this is high availability and reliability.
 - **Cache Cluster**: The cluster automatically shards the data in the cache across multiple Azure Cache for Redis nodes. A cluster increases performance and availability. Each shard node is made of two instances. When one instance goes down, the application still works because other instances in the cluster are running.
 
-#### Geo-replication DR or HA
+## Geo-replication DR or HA
 
 https://www.ais.com/azure-redis-cache-geo-replication-dr-or-ha/
 
-#### Cache Refresh
+## Cache Refresh
 In most cases, data held in cache is copy of data that's held in the original data store. 
 
 The data in the original data store might change after it was cached, causing the cached data to become stale (no longer fresh/up-to-date).
@@ -88,14 +107,14 @@ Many caching systems enables you to configure the cache to expire data and reduc
 
 > ⚠️ Note: Consider the expiration period for the cache and the objects that it contains carefully. If you make it too short, objects will expire too quickly and you will reduce the benefits of using the cache. If you make the period too long, you risk the data becoming stale.
 
-#### Security
+## Security
 - Securing Azure cache for Redis with VNet [more on Network Security](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/security-baseline#network-security) 
   * If you deploy your Azure cache for Redis within a Vnet, it can only be accessible by VMs and apps from within the same VNet.  
     * [How to configure VNet Support for a Premium Azure Cache for Redis](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-vnet)
   * You may also specify firewall rules with a start and end IP address range. When firewall rules are configured, only client connects from the specified IP address ranges can connect to the cache. 
     * [How to configure Azure Cache for Redis firewall rules](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-configure#firewall)  
 
-#### Connect privately to cache
+### Connect privately to cache
 - Does service support private link? 
   * Azure cache for Redis does support [Private Link](https://github.com/barialim/architecture/wiki/Azure-Security#azure-private-link) (`connect privately from VNet to your cache instance offered as PaaS service`) through [Private Endpoint](https://github.com/barialim/architecture/wiki/Azure-Security#azure-private-endpoint).
   * By using Private Link, you can connect to an Azure Cache for Redis instance from your virtual network via a private endpoint, which is assigned a private IP address in a subnet within the virtual network. Once a private endpoint is created, all access to your cache instance will be restricted to only connections using the private IP addresses when public network access is disabled.
@@ -110,12 +129,12 @@ Many caching systems enables you to configure the cache to expire data and reduc
   * Network Security Group (NSG) is **NOT** enabled for Private Endpoint. see [NSG enabled for Private endpoint](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-private-link#are-network-security-groups-nsg-enabled-for-private-endpoints)
 > ℹ️ **Source**: can be found on [Azure Private Link for Azure Cache for Redis in general availability](https://azure.microsoft.com/en-us/updates/azure-private-link-for-azure-cache-for-redis-in-general-availability/)
 
-#### Encryption 
+### Encryption 
 - Security and privacy of data in Azure cache for Redis is an important area of concern for organizations thinking of leveraging this service. 
 - Azure in general offers some different ways to encrypt data depending of the services used.
 - We will discuss below some of those options in Azure Cache for Redis service.
 
-##### In Transit 
+#### In Transit 
 - Does the service support encryption in transit? 
   - Azure cache for Redis supports encryption in transit through SSL/TLS encrypted communication by default. 
   - TLS versions 1.0, 1.1 and 1.2 are currently supported. 
@@ -126,7 +145,7 @@ Many caching systems enables you to configure the cache to expire data and reduc
 
 - Microsoft gives customers the ability to use Transport Layer Security (TLS) protocol to protect data in transit, when it’s traveling between the cloud services and client applications. Microsoft datacenters negotiate a TLS connection with client systems that connect to Azure services. see [Benefits of TLS](https://github.com/barialim/architecture/wiki/Azure-Security#in-transit)
 
-##### At Rest 
+#### At Rest 
 - Does the service support encryption at rest? 
   - On Azure Redis, all data stays in the Virtual Machine memory all the time. 
   - Azure cache for Redis is an in-memory data store. Hence, you shouldn't worry about data at-rest as it is not being persisted by default. Therefore, all data stays in the VM memory all the time, and its impossible to obtain physical access to this fully-managed VM and compromise this data, unless you decide to persist your data outside this VM, where encryption at rest can be enabled only under "**Premium**" pricing tier through Azure Storage. 
@@ -145,7 +164,7 @@ Many caching systems enables you to configure the cache to expire data and reduc
   - On **Standard C1** and _above_ tiers (Premium tier included) each Redis node runs on a dedicated Virtual Machine.
   - On **Standard C0** and _below_ (Basic tier included), the Redis instances remains in a shared environment and the same Virtual Machine is used by more than one Redis instance. 
 
-##### Customer Managed Key
+#### Customer Managed Key
 - Does the service support encryption with customer managed key?
   - **Background**: Data in a new storage account is encrypted with MSFT-managed keys by default. You can continue to rely on MSFT managed-keys for encryption at rest **if you decided to "Persist" your data** through Azure cache for Redis with their "Premium" pricing tier, or you can manage encryption with your own keys. 
 
@@ -156,7 +175,7 @@ Many caching systems enables you to configure the cache to expire data and reduc
   - Customer would have to take the responsibility of keys storage (Azure Key Vault or Key Vault HSM), rotations, and controls.     
   - Both _customer-provided/ and managed_ keys option supports limited Azure storage types (Blob and File or just Blob), whereas, MSFT managed-keys supports all types (Blob, File, Queue, and Table). See [comparison table](https://docs.microsoft.com/en-us/azure/storage/common/storage-service-encryption?toc=/azure/storage/blobs/toc.json#about-encryption-key-management) for more information.  
 
-##### On Persistence
+## Persistence
 - Azure Cache for Redis offers Redis persistence using either RDB (Redis Database) persistence or AOF (Append Only File) persistence models. For more, see [Redis persistence options](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-persistence).
 - Azure cache for Redis writes the data into Azure Storage account that you own and manage, and Azure Storage automatically encrypts data when it is persisted. ⭐ More on [Azure Storage encryption for data at rest](#At-rest)
 - Redis Persistence function **"is only supported in Premium tier"** in order to persist data stored in Redis. 
@@ -164,7 +183,7 @@ Many caching systems enables you to configure the cache to expire data and reduc
 > ⚠️ Note
 > Because these data will be saved externally this needs some special attention related to data security and encryption. ⭐ 
 
-##### Conclusion 
+## Conclusion 
 - Despite Azure have some different ways to encrypt and secure data, for Azure cache for Redis service, encryption in-transit using SSL/TLS 1.2 is the recommended way. 
 - Encryption at-rest is not needed as the Virtual Machine that hosts the Redis node already guarantees the security and privacy of data in-memory, and Redis Persistence is guaranteed by Azure Storage encryption.
 - Any encryption on client-side is seen as CPU intensive and add more time to process, hence, losing the advantage of having a quick Cache service with very low-latency. ⭐    
