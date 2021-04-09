@@ -3,21 +3,40 @@ Years ago, all component of a system sat within a room or two, often within the 
 
 Now some of those servers may sit off site. When they do, they're considered part of a cloud. 
 
-### The main type of cloud Computing or models: 
+## The main type of cloud Computing or models: 
 ![cloud-models](https://github.com/barialim/architecture/blob/master/cloud-computing-models.png)
 
-#### IaaS
-Is an instant computing infrastructure, provisioned (created), and managed over the internet by a cloud provider such as AWS, Azure etc. 
-
-It helps you avoid having to purchase your own physical hardware (servers) and other data center infrastructure.   
-
-Each resource (vm, storage, db) is offered as a separate service component, and you only rent a particular one for as long as you need it. 
-
-Cloud computing provider such as AWS/Azure, manages the infrastructure, while you purchase, install, configure and manage your own software, operating systems, middleware and applications. 
+### IaaS
+- Is an instant computing infrastructure, provisioned (created), and managed over the internet by a cloud provider such as AWS, Azure etc. 
+- It helps you avoid having to purchase your own physical hardware (servers) and other data center infrastructure.   
+- Each resource (vm, storage, db) is offered as a separate service component, and you only rent a particular one for as long as you need it. 
+- Cloud computing provider such as AWS/Azure, manages the infrastructure, while you purchase, install, configure and manage your own software, operating systems, middleware and applications. 
 
 [More...](https://azure.microsoft.com/en-gb/overview/what-is-iaas/)
 
-#### PaaS
+### PaaS
+
+## Benefits of Cloud 
+Here are some of the common drivers for moving applications and workloads to the cloud:
+
+1. **Saving in operating costs** — the cloud reduces the need for hardware support and in-house IT management.
+2. **Faster time to market** — cloud platforms make development and deployment cycles easier and more automated, helping you get new features to market faster.
+3. **Scalability and utilization** — on-premise systems were traditionally built for peak loads, and most of the time were utilizing less than 20% of their capacity. In the cloud, you can consume the hardware resources you actually need in each period.
+4. **Reducing upfront costs for new projects** — the cloud is priced in a pay-as-you-go model, so there is no need for upfront investment in hardware and license costs.
+5. **Application modernization** — the cloud can help you modernize development and operations processes, become more agile and efficient and provide more value to customers.
+6. **Offers High Availability** — most cloud providers guarantee an uptime of `99.95%`. In real-time hours, that means you can expect about 4.5 hours of downtime over the course of an entire year. 
+7. **Better Redundancy** — services provided through cloud offers multiple redundancies (both zonal or cross-region) to maintain data access if one data center is taken down due to maintenance, you're still good as you can access alternative data center. 
+
+> ℹ️ **Info:** see [Azure Migration](https://github.com/barialim/architecture/wiki/Azure-Migration) to find more on migration stages, strategies and checklist.  
+
+## Drawbacks of Cloud 
+Here are some of the common drivers for why you should avoid moving applications and workloads to the cloud:
+
+1. **Still self managed to make it effective** - although you'll be reducing your capital expenses for IT hardware and maintenance locally, you're still going to need someone to manage your data effectively. For example, Microsoft Azure does not help you manage your cloud-based data center.
+2. **Putting all your eggs into one basket** - single cloud provider means single point of failure. Although working with one vendor does increase convenience, it also increases your risk. 
+3. **Risk Data Confidentiality** - There is always a risk that user data can be accessed by other people. 
+4. **The level of security** - Secrecy and security are among the most doubtful things in cloud computing. By using a cloud computing system means we are fully entrusted with the security and confidentiality of data to companies that provide cloud computing servers. When you experience a problem, you cannot sue the server for errors in the data. When you experience a problem, you cannot sue the server for errors in the data.
+5. **Vulnerable in the event of an attack** - There are lots of arguments against cloud computing one of which is computing because the Cloud Computing work system is online, each component that is on Cloud Computing can be exposed to a wide range, this is a wide open opportunity for attacks on data or activities stored on the server. When an attack is carried out by hackers, the problems that occur are data security, and data privacy.
 
 ## What is Private Cloud? 
 
@@ -48,22 +67,6 @@ hybrid cloud can be the perfect solution. You'll achieve all 3 goals with little
 ### But What hybrid cloud architecture approach should you take?
 
 **Flexibility** is key benefit of hybrid clouds. Companies can configure them in almost any manner, depending on their budget and goals. 
-
-## Azure 
-
-### Azure Management Groups and Hierarchy 
-Azure provides four levels of management scope: management groups, subscriptions, resource groups, and resources. The following image shows the relationship of these levels.
-
-![Azure Management scope](https://github.com/barialim/architecture/blob/master/azure-management-scope.png)
-> Sourced from https://github.com/barialim/architecture/blob/master/azure-management-scope.png
-
-- **Management Groups**: These groups are containers that help you manage access, policy, and compliance for multiple subscriptions. All subscriptions in a management group automatically inherit the conditions applied to the management group.
-
-- **Subscription**: A Subscription in Azure is a logical container into which any number of resources (Virtual Machines, Web Apps, Storage Accounts, etc) can be deployed. 
-  - As noted above, **a Subscription is only ever associated with a single Azure AD Tenant at any time**, though it is possible to grant users outside of this Tenant access.
-  - Organizations can use subscriptions to manage costs and the resources that are created by users, teams, or projects.
-- **Resource Groups**: A resource group is a logical container into which Azure resources like web apps, databases, and storage accounts are deployed and managed.
-- **Resource**: Resources are instances of services that you create, like virtual machines, storage, or SQL databases.  
 
 ## Terminology 
 - **Azure Tenant**: A Tenant, as it relates to Azure, refers to a single instance of Azure Active Directory, or, as it is often called “Azure AD”. Azure AD is a key piece of Microsoft’s cloud platform as it provides a single place to manage users, groups and the permissions they hold in relation to applications published in Azure AD.
