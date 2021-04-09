@@ -15,6 +15,7 @@
     + [Customer Managed Key](#customer-managed-key)
 - [Persistence](#persistence)
 - [Conclusion](#conclusion)
+- [Terminology](#terminology)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
