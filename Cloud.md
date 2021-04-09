@@ -7,12 +7,14 @@ Now some of those servers may sit off site. When they do, they're considered par
 ![cloud-models](https://github.com/barialim/architecture/blob/master/cloud-computing-models.png)
 
 ### IaaS
-- Is an instant computing infrastructure, provisioned (created), and managed over the internet by a cloud provider such as AWS, Azure etc. 
-- It helps you avoid having to purchase your own physical hardware (servers) and other data center infrastructure.   
-- Each resource (vm, storage, db) is offered as a separate service component, and you only rent a particular one for as long as you need it. 
-- Cloud computing provider such as AWS/Azure, manages the infrastructure, while you purchase, install, configure and manage your own software, operating systems, middleware and applications. 
+Is an instant computing infrastructure, provisioned (created), and managed over the internet by a cloud provider such as AWS, Azure etc. 
 
-[More...](https://azure.microsoft.com/en-gb/overview/what-is-iaas/)
+#### Benefits of IaaS
+- **Eliminates capital expense and reduces ongoing cost** - It helps you avoid having to purchase your own physical hardware (servers) and other data center infrastructure upfront.
+- **Speed time to market** - As soon as you’ve decided to launch a new product or initiative, the necessary computing infrastructure can be ready in minutes or hours, rather than the days or weeks (and sometimes months) it could take to set up internally.
+- **Instant scalability** - IaaS enables you to quickly scale up resources to accommodate spikes in demand for your application – during the holidays, for example – then scale resources back down again when activity decreases to save money. 
+- **Focus on your core business** - IaaS frees up your team to focus on your organisation’s core business rather than on IT infrastructure.
+
 
 ### PaaS
 
