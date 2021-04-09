@@ -1,5 +1,5 @@
 # Table of Content
-- [Azure Migrate](#azure-migrate)
+- [Overview](#overview)
 - [Azure Migration Process](#azure-migration-process)
   * [Stage 1: Assess](#stage-1--assess)
   * [Stage 2: Migrate](#stage-2--migrate)
@@ -16,10 +16,10 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-## Azure Migrate
-AM is Azure's central hub for your Cloud migration projects. 
+## Overview
+Azure Migration service is Azure's central hub for your Cloud migration projects. 
 
-It can be used to assess your on-premise workload will perform, and how much they'll cost to host on Azure. 
+It can be used to assess your on-premise workload will perform on Azure, and how much they'll cost to host on Azure. 
 
 Assessment will include your migration 
  - Azure readiness 
