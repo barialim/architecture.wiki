@@ -33,6 +33,21 @@ If there is a region level failure, for example, let's say `Region A` has gone d
 
 
 ## Availability Zone 
+Azure Availability Zone (AZ) is a unique physical location within an Azure region. Each AZ is made up of one or more datacenters with independent power, cooling, and networking. AZ is also known as Data center within Azure Region.
+
+AZ is a HA that offering that protects your application/data services from Data center failure. ⭐
+
+AZ is an `Infrastructure` level HA from MSFT. 
+ 
+> ⚠️Note: Not all Regions have Availability Zones. Make sure you check whether 
+
+Regions that support AZ have a minimum of `three separate zones` to ensure resiliency. ⭐ 
+
+![availability-zone](https://github.com/barialim/architecture/blob/master/azure-availability-zones.jpg)
+
+**Zone-redundant** services replicate your applications and data across Azure Zones to protect from single-points-of-failure.
+
+With AZs, Azure offers industry best `99.99%` VM uptime **SLA(Service Level Agreement)**
 
 ## 
 
