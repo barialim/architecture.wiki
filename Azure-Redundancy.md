@@ -2,8 +2,30 @@
 - [Availability Set](#availability-set)
 - [Availability Zone](#availability-zone)
 
+## Basic Architecture of Azure
+
+![redundancy-diagram](https://github.com/barialim/architecture/blob/master/redundency-diagram.png)
+
+**Sourced** from K21Academy
+
 ## Region 
 A region is a set of Data centers deployed within a latency-defined perimeter and connected through a dedicated regional low-latency network. 
+
+![azure-region](https://github.com/barialim/architecture/blob/master/azure-region.jpg)
+
+You have the flexibility to deploy your applications and data to any Azure region you want. You can even deploy across multiple regions to deliver cross-region resiliency.
+
+Azure is generally available in 60+ regions around the world, and it's still growing.
+
+### Cross-region Resiliency
+In general, resilience is the ability of a software to react to problems in one of its components and still provide the best possible service. Both your software and the underlying infrastructure must be resilient. If there is a problem, the end user should not know about it. The request must be handled and processed by another region. The end user should get the same level of service. We can get this resiliency, by deploying our application and data in at least 2 regions. In this example we have our application and data deployed in two regions - `Region A and Region B`. 
+
+![azure-resiliency](https://github.com/barialim/architecture/blob/master/azure-cross-region-resiliency.jpg)
+
+If there is a region level failure, for example, let's say `Region A` has gone down. The Azure Traffic Manager is smart enough to send all the requests to `Region B`. The end user gets the same response. He does not even know there is a region level failure. When Region A is back online, the Azure Traffic Manager will distribute the traffic between both the regions again.
+
+
+
 
 ## Region Pairs
 
