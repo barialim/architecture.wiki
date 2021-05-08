@@ -11,6 +11,10 @@
 ## Region 
 A region is a set of Data centers deployed within a latency-defined perimeter and connected through a dedicated regional low-latency network. 
 
+A region could be made up of just 1 data center or multiple data centers.
+
+**In simple terms, azure region is a group of 1 or more data centers.** ⭐ 
+
 ![azure-region](https://github.com/barialim/architecture/blob/master/azure-region.jpg)
 
 You have the flexibility to deploy your applications and data to any Azure region you want. You can even deploy across multiple regions to deliver cross-region resiliency.
@@ -53,3 +57,6 @@ https://k21academy.com/microsoft-azure/az-104/az-104-region-availability-zone-av
 
 ## Availability options for Azure Virtual Machines
 https://docs.microsoft.com/en-us/azure/virtual-machines/availability
+
+## Terminology
+* ****
