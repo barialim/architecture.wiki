@@ -71,7 +71,9 @@ Some of the exact benefits you get from this are:
 - Complete metrics
 
 ### APIG Technologies
-Most citied example of APIG is the Netflix API Gateway. In 2003 Netflix created their first purpose-built framework for an APIG: Zuul. It took care of everything from _authorization, to routing to analytics_ giving Netflix giving all those benefits we talked above. However, all calls to Zuul were blocking, which meant that the server had to respond to the client’s call before the thread could be used again. Netflix decided they needed a so-called asynchronous solution, where calls were non-blocking, and the thread could still be used even if the server hadn’t responded to the client’s call. And so [Zuul 2.0](https://github.com/Netflix/zuul/wiki/) — an open-source gateway framework — was born.
+Most citied example of frameworks that implement APIG, is the Netflix API Gateway. In 2003 Netflix created their first purpose-built framework for an APIG: Zuul. It took care of everything from _authorization, to routing to analytics_ giving Netflix giving all those benefits we talked above. However, all calls to Zuul were blocking, which meant that the server had to respond to the client’s call before the thread could be used again. Netflix decided they needed a so-called asynchronous solution, where calls were non-blocking, and the thread could still be used even if the server hadn’t responded to the client’s call. And so [Zuul 2.0](https://github.com/Netflix/zuul/wiki/) — an open-source gateway framework — was born.
+
+Other implementation include Oracle Gateway, and Gateway from NginX. 
 
 ### Final Thoughts
 There you have it, API gateways in plain English. That’s right, an API gateway is nothing more than a layer between your clients and services. With growing popularity due to the rise of the microservice architecture, API gateways offer serious advantages from an API management perspective.
