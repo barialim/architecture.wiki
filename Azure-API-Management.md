@@ -1,7 +1,7 @@
 # Table of Content
 - [Overview](#overview)
 
-## API Management vs API Manager vs API Gateway vs Service Mesh  
+## API Management vs Manager vs Gateway vs Service Mesh  
 Let's first understand the difference as sometimes they mean the same thing but used interchangeable.
 
 ### API Management vs API Gateway
@@ -14,12 +14,14 @@ Let's first understand the difference as sometimes they mean the same thing but 
 **API Gateway** 
 - APIG is known by various names i.e. Reverse Proxy, Single Point of Entry, or an Interface. 
 - APIG is a layer that goes between your client and Service.
-- The Gateway; its job is to actually run the traffic. So it takes those policies, and enforces them.
+- **APIGs facilitate communication between clients and services**.
+- APIGs job is to actually run the traffic. So it takes those policies, and enforces them.
 - So it does Authentication and Rate limiting, routing requests to the backend, and last but least, handles exception handling. 
 
 ### API Gateway vs Service Mesh 
-
-
+- Despite some similarities between the two, service mesh are actually quiet different from APIGs. The main difference is that APIGs facilitate communication between clients and services, **while service mesh facilitate communication between internal services only**. 
+- There is overlap in how both patterns often contain routing, authentication, rate limiting, and metrics functionality, though.
+- The service mesh is a newer pattern, and it might one day be sufficient on its own. For now, some practitioners combine the two approaches, **using an APIG to handle external traffic** and **a service mesh to handle the interaction between the individual microservices within the application**.
 
 ## API Management 
 APIM is related to the API lifecycle. We all know that every day, new projects are starting, and APIs are being designed and implemented. But, you need to manage these services. You’ll need metrics, the ability to version APIs, modify data that is exposed, and understand the business value to determine when the API is no longer important for your project.
@@ -65,6 +67,12 @@ Some of the exact benefits you get from this are:
 - Improved security, since requests are managed with a single, consistent approach
 - Reduced load on valuable microservices
 - Complete metrics
+
+### APIG Technologies
+Most citied example of APIG is the Netflix API Gateway. In 2003 Netflix created their first purpose-built framework for an APIG: Zuul. It took care of everything from _authorization, to routing to analytics_ giving Netflix giving all those benefits we talked above. However, all calls to Zuul were blocking, which meant that the server had to respond to the client’s call before the thread could be used again. Netflix decided they needed a so-called asynchronous solution, where calls were non-blocking, and the thread could still be used even if the server hadn’t responded to the client’s call. And so [Zuul 2.0](https://github.com/Netflix/zuul/wiki/) — an open-source gateway framework — was born.
+
+### Final Thoughts
+There you have it, API gateways in plain English. That’s right, an API gateway is nothing more than a layer between your clients and services. With growing popularity due to the rise of the microservice architecture, API gateways offer serious advantages from an API management perspective.
 
 ### APIG deployment Patterns 
 1. **Edge Gateway**
