@@ -16,6 +16,7 @@ Let's first understand the difference as sometimes they mean the same thing but 
 - APIG is the front door for all your client (frontend app, upstream system etc.) requests to your backend application (microservice). 
 - APIG is a layer that goes between your client and Service.
 - **APIGs facilitate communication between clients and services**.
+- APIG are commonly used for microservices architectures, 
 - APIGs job is to actually run the traffic. So it takes those policies, and enforces them.
 - So it does Authentication and Rate limiting, routing requests to the backend, and last but least, handles exception handling. 
 
