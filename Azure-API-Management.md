@@ -13,6 +13,7 @@ Let's first understand the difference as sometimes they mean the same thing but 
 
 **API Gateway** 
 - APIG is known by various names i.e. Reverse Proxy, Single Point of Entry, or an Interface. 
+- APIG is the front door for all your client (frontend app, upstream system etc.) requests to your backend application (microservice). 
 - APIG is a layer that goes between your client and Service.
 - **APIGs facilitate communication between clients and services**.
 - APIGs job is to actually run the traffic. So it takes those policies, and enforces them.
