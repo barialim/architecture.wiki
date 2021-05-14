@@ -8,9 +8,10 @@
 Let's first understand the difference as sometimes they mean the same thing but used interchangeable.
  
 **API Management**
-- APIM is about setting policy, its about what needs to happen. What should be enforced from security pov. 
-- Been able to visualize that stuff, and get analytics on it. 
-- And off-course provide documentation like developer portal so people can find your APIs, and consume your APIs.
+- APIM is what it says on the tin. It's about managing your APIs. Its related to the [API lifecycle](https://nordicapis.com/a-guide-to-api-lifecycle-management/). 
+- APIM is about setting policy, its about what needs to happen as in what should be enforced from security pov. 
+- Its been able to visualize that stuff, and get analytics on it. 
+- And off-course provide documentation like developer portal, so people can find your APIs, and then consume your APIs.
 
 **API Gateway** 
 - The Gateway; its job is to actually run the traffic. So it takes those policies, and enforces them.
