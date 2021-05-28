@@ -223,35 +223,24 @@ https://protonmail.com/blog/what-is-end-to-end-encryption/
 
 ## OAuth 2.0
 
-> **Q:** Does OAuth means Authentication or Authorization?
-- **A:** It is meant for Authorization between Services. 
-> Authentication happens between system to system. Authorization also happens between System to System but using user credentials. 
+> ❓: Does OAuth means Authentication or Authorization?
+- 🅰️: It is meant for Authorization between Services. 
+
+Authentication happens between system to system. Authorization also happens between System to System but using user credentials. 
 
 OAuth is nothing but a standard for Authorizing one system using another known service (like Facebook/Google) Authorization Server to provide User details to System `A` on behalf of user. This is also known as Access delegation. 
 
 OAuth is an Open standard for **System:System** Authorization.  
 
-### How does two system know/trust each other? 
-1. System `A` will need to Register as a Client with System `B` (Authorization server like Facebook/Google) 
-2. Client will be given a unique **Client ID** and **Client Secret** which is used when authenticating a system with another Authorization service provider server like Facebook, Google. 
-  - Client ID: a public unique application Id
-  - Client Secret: a private identifier which is kept secret between Application & API service that is used to authenticate my Application/System when it makes a request for user Authorization Access Token. 
-
-### What does OAuth workflow looks like once a System A is authenticated with System `B`? 
-1. User asks System `A` to grab his profile details from System `B` Authorization Server 
-2. System `A` asks System `B` (Facebook) to access users profile details on their behalf 
-3. System `B` goes and asks the User, that System `A` is asking for permission to access it's profile details
-4. User cam either accept/reject granting permission to System `A`
-5. If User grants permission to System `A`, then System `B` sends an Authorization Token (limited access) 
-6. System `A` saves the token, and uses this token every-time it calls System `B` when it needs to access user profile
+Some people also refer to OAuth as a delegated authorization framework for REST/APIs. It enables apps to obtain limited access (scopes) to a user's data without giving away a user's password. 
 
 ### How does it work? 
 
-**Consider a scenario...**
+- Consider a scenario
 
 > Suppose Alex is a developer who has been told he needs to use OAuth 2.0 to authorize users of his application by using Bank's external authorization server. John application will delegate the responsibility of his user authorization to some other service rather than managing them on his own. 
 
-**OAuth 2.0 Roles**
+- OAuth 2.0 Roles
 
 First let's understand high-level roles exist within OAuth 2.0, we've...
 
@@ -269,12 +258,21 @@ So in the case of John, he'll be like...
 > This is the biggest misconception about OAuth 2.0 framework.
 > Passwords are NEVER passed from server to server in an OAuth 2.0 framework. 
 
-### Workflow of OAuth 2.0
+### How does two system know/trust each other? 
 
-- Authorization Server 
-- Resource Server 
-- **API Service**: Application owner needs to register its application with API Service (i.e. Facebook API Service) using application `name`, `website`, and `callback URL` to which the Facebook Authorization Server will redirect he use after they've been authorized accessed to their account. After Facebook had authorized access to user account, the API service will send back a set of credentials `(Client ID (public unique App Id), Client Secret (private identifier which is kept secret between App & API service that is used to authenticate my App when it makes a request for Access Token))`.
+1. System `A` will need to Register as a Client with System `B` (Authorization server like Facebook/Google) 
+2. Client will be given a unique **Client ID** and **Client Secret** which is used when authenticating a system with another Authorization service provider server like Facebook, Google. 
+  - Client ID: a public unique application Id
+  - Client Secret: a private identifier which is kept secret between Application & API service that is used to authenticate my Application/System when it makes a request for user Authorization Access Token. 
 
+### What does OAuth workflow looks like once a System A is authenticated with System `B`? 
+
+1. User asks System `A` to grab his profile details from System `B` Authorization Server 
+2. System `A` asks System `B` (Facebook) to access users profile details on their behalf 
+3. System `B` goes and asks the User, that System `A` is asking for permission to access it's profile details
+4. User cam either accept/reject granting permission to System `A`
+5. If User grants permission to System `A`, then System `B` sends an Authorization Token (limited access) 
+6. System `A` saves the token, and uses this token every-time it calls System `B` when it needs to access user profile
   
 ### OAuth 2.0 Grant Types
 There are Four different types of grant types in OAuth 2.0. The grant type used above is `Authorization Code Grant`.
@@ -284,9 +282,33 @@ There are Four different types of grant types in OAuth 2.0. The grant type used 
 3. Password Grant 
 4. Client Credential Grant
 
+### What does OAuth token looks like 
+
+It has to be a token that contains the following two information:
+
+1. Information about **user-allowed permissions** 
+2. There also needs to be something that the services can verify known as **Trustable (cannot be tempered)**
+
+- ❓ Can you guess what is this token known as that can contain data within it, but it is also secure so that it can be verified and cannot be tempered with?
+ 
+- 🅰️ Its a token format called **JWT**. 
+
 ### Benefits of OAuth 2.0 
 
-- Simple integration with various Banks through OAuth, which simplifies customer/user experience
+- Simple integration, which simplifies customer/user experience
+
+### Conclusion
+
+Now you understand why OAuth is used for Authorization and NOT Authentication. ✅ 
+The problem is not Authentication, because the user is already authenticated to both systems. Hence, the problem OAuth is trying to solve is Authorization.❗   
+
+### OAuth Terminology
+
+## JSON Web Token (JWT)
+
+https://www.youtube.com/watch?v=soGRyl9ztjI
+
+
 
 ## Terminology
 - Data Exfiltration: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
