@@ -286,23 +286,7 @@ There are Four different types of grant types in OAuth 2.0. The grant type used 
 
 ### Benefits of OAuth 2.0 
 
-- Simple integration with various Banks through OAuth, and simplifies the customer/user experience
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
+- Simple integration with various Banks through OAuth, which simplifies customer/user experience
 
 ## Terminology
 - Data Exfiltration: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
