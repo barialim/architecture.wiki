@@ -328,7 +328,10 @@ Token is required when you send a request to a server along with your **IDENTITY
 Session ID gets saved in a cookie, so that it automatically gets added to the cookie header on subsequent request. 
 
  
-### Why is JWT better Authorization strategy than SessionID + Cookie 
+### SessionID + Cookie vs Sticky Session vs JWT
+
+Let's understand why JWT is better than SessionID + Cookie or Sticky Session authorization strategy?
+
 The biggest problem with Session ID + Cookie authorization mechanism is that it assumes that their is a single monolithic application server. 🤔 
 
 Most modern web applications are distributed across the world with a Load Balancer in front of them to share the load. 
