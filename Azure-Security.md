@@ -339,7 +339,11 @@ One way to solve this problem with maintaining a session ID across distributed a
 
 ![session-id-cache](https://github.com/barialim/architecture/blob/master/session-id-cache.png)
 
+Other alternative approach/implementation is to use **Sticky Session** pattern, where the Load Balancer remembers which server has the user session and it always redirects requests to the same server from that specific user. **Yeah but this is NOT scalable** in the case of Microservice Architecture, how is this sticky session shared between the different instances? 
 
+![sticky-session-alternative](https://github.com/barialim/architecture/blob/master/sticky-session-alternative.png)
+
+**Let's see how JWT solves this problem❓**
 
 
 ## Terminology
