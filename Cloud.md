@@ -40,6 +40,16 @@ Here are some of the common drivers for why you should avoid moving applications
 4. **The level of security** - Secrecy and security are among the most doubtful things in cloud computing. By using a cloud computing system means we are fully entrusted with the security and confidentiality of data to companies that provide cloud computing servers. When you experience a problem, you cannot sue the server for errors in the data. When you experience a problem, you cannot sue the server for errors in the data.
 5. **Vulnerable in the event of an attack** - There are lots of arguments against cloud computing one of which is computing because the Cloud Computing work system is online, each component that is on Cloud Computing can be exposed to a wide range, this is a wide open opportunity for attacks on data or activities stored on the server. When an attack is carried out by hackers, the problems that occur are data security, and data privacy.
 
+## Why is Cloud Secure
+- Cloud providers operate cloud infrastructure as their main business. It is in their best interest to ensure the highest level of security, data protection, integrity and availability.
+ 
+- Cloud providers patch vulnerabilities and deploy fixes and upgrades immediately as they become available. No potential delay as previously resulting from internal release procedures.
+ 
+- Cloud providers are regularly audited and certified by external auditors on the compliance against industry standard good practices, including detailed information security and cloud data protection controls.
+ 
+- Complete segregation of duties: the cloud provider is responsible and only has the capabilities to operate and maintain the base infrastructure and platform services. Organization concentrates on developing, maintaining and operating applications and data. With this, UBS focus is on protecting what is most important: our data.
+ 
+- All Organization data in the cloud is technically protected from being read in clear-text by Microsoft or any other third party, at any point in time (i.e. at rest, in transit and while in use). Application owners are accountable to ensure data encryption requirements are adhered to before they migrate applications to a control compliant environment. This particularly includes encryption in transit, and the implementation of UBS controlled encryption at rest, depending on the data classification of the application.
 ## Private Cloud 
 
 ## Public Cloud 
