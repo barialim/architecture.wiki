@@ -308,6 +308,8 @@ The problem is not Authentication, because the user is already authenticated to 
 
 Is a very popular way to do Authorization in web applications in today's world.
 
+JWT is nothing but a JSON object. 
+
 It is commonly used for Authorization. The idea behind JWT is to create a standard between two parties to communicate securely. So there is this open standard specification called **RFC 7519**, which outlines how a JWT should be structured, and how it should be used for exchanging information. 
 
 ### Other Authorization options/strategies
@@ -319,18 +321,17 @@ It is commonly used for Authorization. The idea behind JWT is to create a standa
 
 ### Why is Authorization token required
 
-This is all because of **HTTP** as it's a stateless transfer protocol. No state is maintained over a request. A use calls a URL, then server responds back with an HTML page. 
+This is all because of **HTTP** as it's a stateless transfer protocol. No state is maintained over a request. A user calls a URL, then server responds back with an HTML page. 
 
 Token is required when you send a request to a server along with your **IDENTITY** to tell the server who you are. 
 
 ### How is session ID stored on client side
 
 Session ID gets saved in a cookie, so that it automatically gets added to the cookie header on subsequent request. 
-
  
 ### SessionID + Cookie vs Sticky Session vs JWT
 
-Let's understand why JWT is better than SessionID + Cookie or Sticky Session authorization strategy?
+Let's understand why JWT is better than SessionID (+ Cookie) or Sticky Session authorization strategy❓ 
 
 The biggest problem with Session ID + Cookie authorization mechanism is that it assumes that their is a single monolithic application server. 🤔 
 
@@ -347,6 +348,14 @@ Other alternative approach/implementation is to use **Sticky Session** pattern, 
 ![sticky-session-alternative](https://github.com/barialim/architecture/blob/master/sticky-session-alternative.png)
 
 **Let's see how JWT solves this problem❓**
+
+Imagine when a client Authenticates, instead of the server saving this use information in a state and return the SessionId as a token, it returns the user information itself as a token. 
+
+![jwt-token-generation-flow](https://github.com/barialim/architecture/blob/master/jwt-token-generation-flow.png)  
+
+Now everytime the client makes a subsequent request, the client sends the whole JSON token with the request saying **"This is who I'm, this is my ID, and my Name"**. This time the server isn't Saving anything. Everytime a request comes in 
+
+![jwt-token-subsequent-request](https://github.com/barialim/architecture/blob/master/jwt-token-subsequent-request.png)  
 
 
 ## Terminology
