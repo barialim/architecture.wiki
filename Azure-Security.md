@@ -371,6 +371,13 @@ This is what JWT is, Its a way for a client and server to communicate and share 
 
 Think of Session ID as a **Reference token** to a state, ✅ JWT is a **Value token** ✅
 
+### How is JWT token sent to client from server 
+Just like Session ID can be sent using cookie 🍪 , JWT can be sent using cookie 🍪 too 👍 
+
+You want to save that receiving JWT token in your browser local storage and later send it to server on your subsequent request? yes you can do that too. 
+
+**JWT and Session tokens are just different options for what is exchanged, and how you exchange them is up to you.** ❗ 
+
 ## Terminology
 
 - **Data Exfiltration**: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
