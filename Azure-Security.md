@@ -308,7 +308,7 @@ The problem is not Authentication, because the user is already authenticated to 
 
 Is a very popular way to do Authorization in web applications in today's world.
 
-JWT is nothing but a JSON object. 
+JWT is nothing but a JSON object. Its a way for a client and server to communicate and share information directly that has some meaning across multiple interactions without the server having to remember information for each client. It is used for Authorization purposes.   
 
 It is commonly used for Authorization. The idea behind JWT is to create a standard between two parties to communicate securely. So there is this open standard specification called **RFC 7519**, which outlines how a JWT should be structured, and how it should be used for exchanging information. 
 
@@ -353,11 +353,25 @@ Imagine when a client Authenticates, instead of the server saving this use infor
 
 ![jwt-token-generation-flow](https://github.com/barialim/architecture/blob/master/jwt-token-generation-flow.png)  
 
-Now everytime the client makes a subsequent request, the client sends the whole JSON token with the request saying **"This is who I'm, this is my ID, and my Name"**. This time the server isn't Saving anything. Everytime a request comes in 
+Now everytime the client makes a subsequent request, the client sends the whole JSON token with the request saying **"This is who I'm, this is my ID, and my Name"**. This time the server isn't Saving anything. Everytime a request comes in, the server goes let's see who this is? This JWT says this user name is "FOO", and they have successfully authenticated, OK boys let him in. This Token here is NOT an ID, it's a JSON Object which has all the information. This TOKEN is known as JSON token. 
 
 ![jwt-token-subsequent-request](https://github.com/barialim/architecture/blob/master/jwt-token-subsequent-request.png)  
 
+And off-course the problem of security is handled here by signing the token handed over each time...
+
+![jwt-token-signed](https://github.com/barialim/architecture/blob/master/jwt-token-signed.png)  
+
+when a user authenticates, the server just doesn't send any JSON object, **but rather send something in a special signed format**. There is a signature here 🔑 . So when the client, sends the subsequent request, the signed JWT token is sent back to the server. 🔐 The server verifies the signature, and it trusts it ONLY if its valid. ❗ all the information the server needs is right there in the token. 
+
+![jwt-token-signed-request](https://github.com/barialim/architecture/blob/master/jwt-token-signed-request.png)  
+
+This is what JWT is, Its a way for a client and server to communicate and share information directly that has some meaning across multiple interactions without the server having to remember information for each client. So in the context of Session token/ID, and JSON web token...
+
+![jwt-token-authZ-strategies](https://github.com/barialim/architecture/blob/master/jwt-token-authZ-strategies.png)
+
+Think of Session ID as a **Reference token** to a state, ✅ JWT is a **Value token** ✅
 
 ## Terminology
-- Data Exfiltration: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
-- ****:  
+
+- **Data Exfiltration**: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
+- :  
