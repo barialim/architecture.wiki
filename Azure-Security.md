@@ -378,6 +378,62 @@ You want to save that receiving JWT token in your browser local storage and late
 
 **JWT and Session tokens are just different options for what is exchanged, and how you exchange them is up to you.** ❗ 
 
+## Authentication 
+
+### Certificate based Authentication 
+It is the use of digital certificate to identify a user, machine, or device before granting access to a resource, network, application etc. 
+
+🥇 Certificate based authentication is stronger as compared to password based authentication.
+
+**Digital certificates** can then be reused for user authentication.
+
+In this form authentication, certificates are stored on the local machine or device. No additional hardware needed unlike biometric or token based authentication. It not only saves cost, but can also elevate management pains around distributing, replacing and revoking tokens. 
+
+#### What is a digital Certificate? 
+- DC is an electronic **"password" (document)** that allows a person, organisation to exchange data security over a the internet using the **Public Key Infrastructure (PKI)** 
+- DC is also known as public key certificate or identity certificate. 
+
+#### Use of Digital Certificate
+- Verify whether the user sending the message is who s/he claims to be, and to provide the receiver with the means to encode a reply 
+- A user wishing to send an encrypted message applies for digital certificate from a Certificate Authority (CA)
+- They're used in Public Cryptography functions; they're most commonly used for initialising secure SSL/TLS connections between web browser and web server.
+
+#### Public Key Infrastructure (PKI)
+PKI is digital certificate management system for distribution, generation, storage, and verification of certificates. 
+
+PKI comprise of the following...
+
+- Certificate Authority (CA): issues and verifies digital certificates 
+- Registration Authority (RA): acts as the verifier of the CA
+- Validation Authority (VA): identity is then checked by the contracting with VA
+
+#### Use of Certificate-based Authentication
+- One differentiator of CBA is unlike some solutions that only works for users such as biometrics and one-time passwords, the same solution can be used for all endpoints users, machines, devices authentication and even the growing IoT. 
+- It is used in combination of Password-based Authentication to provide better security
+
+## Transport Layer Security (TLS) 
+Formerly known as Secure Socket Layer (SSL) **is a security protocol** designed to facilitate privacy and security for communication over an internet. 
+
+### TLS Use Case 
+- Primary use case for TLS is encrypting the communication between web applications and servers, such as web browsers loading the website. 
+- TLS can also be used to encrypt other communications such as email, messaging, and voice over IP (VoIP). 
+
+### Difference between HTTPs and TLS 
+- HTTPs is implementation of TLS on top of HTTP (transfer protocol). 🥇 
+
+### Why you should use TLS 
+- TLS encryption can help protect web applications from [data breaches](https://www.cloudflare.com/en-gb/learning/security/what-is-a-data-breach/) and other attacks. 
+
+### What does TLS do?
+There are **three main components** to what the TLS protocol accomplishes: Encryption, Authentication, and Integrity.
+
+- **Encryption**: hides the data being transferred from third parties.
+- **Authentication**: ensures that the parties exchanging information are who they claim to be.
+- **Integrity**: verifies that the data has not been forged or tampered with.
+
+https://www.cloudflare.com/en-gb/learning/ssl/transport-layer-security-tls/
+https://www.youtube.com/watch?v=ohn89zOcf4M
+
 ## Terminology
 
 - **Data Exfiltration**: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
