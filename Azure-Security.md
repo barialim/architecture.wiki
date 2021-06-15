@@ -440,8 +440,9 @@ Let's understand the flow of this token...
 3. Server generates & signs a JWT token for future authorization purposes, and subsequent interaction 
 4. Server sends the JWT token back to client
 5. when client receives JWT token, it can do one of two things...and pass this token on every subsequent request
-  i. save in browser **local storage** 🏬  
-  ii. save in a **cookie** 🍪 
+   
+    i. save in browser **local storage** 🏬  
+   ii. save in a **cookie** 🍪 
 6. Client passes this JWT token using HTTP Header `{ Authorization: Bearer JWT }`
 7. Server examine the HTTP header, and verifies the token
   i. by splitting the token into THREE parts described above `HEADER.PAYLOAD.SIGNATURE`
