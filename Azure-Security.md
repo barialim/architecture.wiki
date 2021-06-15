@@ -457,6 +457,9 @@ Let's understand the flow of this token...
 3. How do you disable a JWT? 
    Possibly a disadvantage of JWT. When compared to `Session ID` based authentication. Now in the cases of someone stole your Session ID, User can log off and it ends the session ⭐, also session can expire. In the case of JWT, there is nothing on the Server to end this token; the whole information is inside the JWT. You can set up expiration for JWT. Another way a server can invalidate the JWT is to maintain a state of `Block Listed JWT tokens`, and check the incoming token against his list. 
 
+### How to implement JWT
+click [link](https://www.youtube.com/watch?v=X80nJ5T7YpE)
+
 ## Authentication 
 
 ### Certificate based Authentication 
