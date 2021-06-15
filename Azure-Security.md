@@ -388,7 +388,7 @@ It actually **doesn't look like a JSON Object**.
 In fact, you can take this token and figure out what this looks like in JSON in the next section. 
 
 ### JWT Structure
-Is nothing but a token with JSON value.
+Is nothing but a token with JSON value. It is specifically used for AUTHORIZATION, and NOT for Authentication ⚠️ It only comes into picture when Authentication is completed. 
 
 If you look at JWT token sample above, it doesn't look like JSON, but rather looks like a bunch of random characters. However, there're couple of things that you can infer from this toke. 
 
@@ -432,14 +432,29 @@ HMACSHA256(
 
 Go here to see the THREE parts [jwt.io](https://jwt.io/) in action. 
 
+Let's understand the flow of this token...
+![jwt-token-flow](https://github.com/barialim/architecture/blob/master/jwt-token-flow.png)
 
+1. User login using `userID/password`
+2. Server authenticates this user by identifying who this user is
+3. Server generates & signs a JWT token for future authorization purposes, and subsequent interaction 
+4. Server sends the JWT token back to client
+5. when client receives JWT token, it can do one of two things...and pass this token on every subsequent request
+  i. save in browser **local storage** 🏬  
+  ii. save in a **cookie** 🍪 
+6. Client passes this JWT token using HTTP Header `{ Authorization: Bearer JWT }`
+7. Server examine the HTTP header, and verifies the token
+  i. by splitting the token into THREE parts described above `HEADER.PAYLOAD.SIGNATURE`
 
+![jwt-token-verifies](https://github.com/barialim/architecture/blob/master/jwt-token-verifies.png)
 
-
-
-
-
-
+### JWT FAQ 
+1. How secure is JWT if its readable by anyone? 
+   As mentioned before, you don't want to have any confidential/sensitive (SSID, password, NI#) information in JWT. You just need enough info for the server to know who this person is to establish the principal on the server.
+2. What is someone steals my JWT and uses it themselves in a request, they can impersonate as me? 
+  Server just verifies if JWT is correct. It doesn't know who sent it. So technically someone can use this token. Hence, its important how you transmitting JWT. Connection between client and server needs to be encrypted (TLS), and it should be used in congestion with OAuth; as it has its own mechanism for Authenticating and Authorizing. To make sure that people don't steal JWT token. 
+3. How do you disable a JWT? 
+   Possibly a disadvantage of JWT. When compared to `Session ID` based authentication. Now in the cases of someone stole your Session ID, User can log off and it ends the session ⭐, also session can expire. In the case of JWT, there is nothing on the Server to end this token; the whole information is inside the JWT. You can set up expiration for JWT. Another way a server can invalidate the JWT is to maintain a state of `Block Listed JWT tokens`, and check the incoming token against his list. 
 
 ## Authentication 
 
