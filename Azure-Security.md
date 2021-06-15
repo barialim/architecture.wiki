@@ -378,6 +378,69 @@ You want to save that receiving JWT token in your browser local storage and late
 
 **JWT and Session tokens are just different options for what is exchanged, and how you exchange them is up to you.** ❗ 
 
+### How does JWT looks like
+One might ask, isn't it like painful to send an extra JSON object with every HTTP requests?
+
+It actually **doesn't look like a JSON Object**. 
+
+![jwt-token-sample](https://github.com/barialim/architecture/blob/master/jwt-token-sample.png)  
+
+In fact, you can take this token and figure out what this looks like in JSON in the next section. 
+
+### JWT Structure
+Is nothing but a token with JSON value.
+
+If you look at JWT token sample above, it doesn't look like JSON, but rather looks like a bunch of random characters. However, there're couple of things that you can infer from this toke. 
+
+⚠️ Notice, the THREE different colors separated by a DOT are the THREE parts. 
+
+- **Header**: is the header where you'll define algorithm and token type
+```
+{
+  // it tells how this token is signed, also base64 encoded
+  "alg": "HS256", // is the type of algorithm used to verify the Signature defined in the last part
+  "typ": "JWT" // type of token...in future we might have a another type of token
+}
+```
+- **BLUE**: the main core part known as Payload/data, which you do need to exchange. 
+```
+{
+  // is a data (encoded in base64) that identifies who this user is
+  "id": "1234567890", // id of the user 
+  "name": "John Doe", // issued to
+  "iat": 1516239022 // issued at
+}
+```
+- **Signature**: the whole point of signature in not to en/decrypt the JWT. It is there for the Web Server to validate if Header and Payload is correct.
+  
+  Here is what the Server does...
+  
+  1. On a first request, when somebody is authenticated, it creates the Header and Payload. 
+  2. then the Server signs this token by adding the last part of the token that is the Signature to associated Header and Payload and that's what gets verified on a subsequent request. 
+
+  The signature is created using `"alg": "HS256"` in the Header section. 
+```
+HMACSHA256(
+  // this is how the signature is calculated 
+  //     (header + payload) & sign it your key = signature
+  base64UrlEncode(header) + "." + // the base64 Header JSON Object
+  base64UrlEncode(payload), // the base64 Payload JSON Object
+  your-256-bit-secret // is the consumer secret key which only the Server has. Hence, no one can temper with this token although one might think that Header & Payload is in the open. This is what refers to a **cryptographic** hash.
+) 
+```
+⚠️ Note: Payload on its own is not sufficient, Header and Signature is what lends the authenticity
+
+Go here to see the THREE parts [jwt.io](https://jwt.io/) in action. 
+
+
+
+
+
+
+
+
+
+
 ## Authentication 
 
 ### Certificate based Authentication 
