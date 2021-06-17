@@ -522,10 +522,12 @@ Let's understand what is **one-way** authenticated TLS, and how TLS handshake wo
 This form of authenticated TLS is when a Client is Thin-Client or some browser accessing a secure website. 
 
 - Only Client Authenticates Server based on the certificate provided by the server and verifies whether its google and not someone else
+- Client requests a **Public Certificate**, and Server share its **Public certificate** to the Client
 - Server doesn't care who is the client e.g. when you hit [https://google.com](https://google.com) from your browser
 - Communication between client and server is encrypted
 
 #### How TLS handshake works
+
 ![tls-handshake-1-way-step-1](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-1.png)
 
 ![tls-handshake-1-way-step-2](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-2.png)
@@ -546,7 +548,7 @@ This form of authenticated TLS is done between Server:Server/Business:Business f
 
 #### How TLS handshake works
 
-In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but this we introduce step 4 onward..
+In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 where Server sends a certificate request to the Client to produce its Public certificate. 
 
 ![tls-handshake-2-way-step-4](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-4.png)
 
