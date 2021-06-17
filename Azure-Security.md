@@ -548,7 +548,7 @@ This form of authenticated TLS is done between Server:Server/Business:Business f
 
 #### How TLS handshake works
 
-In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 and onward where Server sends a certificate request to the Client to produce its Public certificate. 
+In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 and onward to perform two-way authenticated TLS. 
 
 ![tls-handshake-2-way-step-4](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-4.png)
 ![tls-handshake-2-way-step-5](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-5.png)
