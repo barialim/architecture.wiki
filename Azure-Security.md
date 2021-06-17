@@ -528,7 +528,7 @@ This form of authenticated TLS is when a Client is Thin-Client or some browser a
 
 #### How TLS handshake works
 
-1. Client sends ClientHello message proposing SSL options.
+1. Client sends ClientHello message to initiates SSL/TLS handshake process by proposing SSL options.
 ![tls-handshake-1-way-step-1](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-1.png)
 2. Server responds with ServerHello message selecting the SSL options.
 ![tls-handshake-1-way-step-2](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-2.png)
