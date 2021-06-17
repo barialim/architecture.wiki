@@ -528,10 +528,11 @@ This form of authenticated TLS is when a Client is Thin-Client or some browser a
 
 #### How TLS handshake works
 
+1. Client sends ClientHello message proposing SSL options.
 ![tls-handshake-1-way-step-1](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-1.png)
-
+2. Server responds with ServerHello message selecting the SSL options.
 ![tls-handshake-1-way-step-2](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-2.png)
-
+3. Server sends Certificate message, which contains the server's certificate.
 ![tls-handshake-1-way-step-3](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-3.png)
 
 ### Two-way Authenticated TLS 
@@ -549,15 +550,23 @@ This form of authenticated TLS is done between Server:Server/Business:Business f
 #### How TLS handshake works
 
 In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 and onward to perform two-way authenticated TLS. 
-
+4. Server requests client's certificate in CertificateRequest message, so that the connection can be mutually authenticated.
 ![tls-handshake-2-way-step-4](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-4.png)
+5. Server concludes its part of the negotiation with ServerHelloDone message.
 ![tls-handshake-2-way-step-5](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-5.png)
+6.Client responds with Certificate message, which contains the client's certificate.
 ![tls-handshake-2-way-step-6](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-6.png)
+7. Client sends session key information (encrypted with server's public key) in ClientKeyExchangemessage.
 ![tls-handshake-2-way-step-7](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-7.png)
+8. Client sends a CertificateVerify message to let the server know it owns the sent certificate.
 ![tls-handshake-2-way-step-8](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-8.png)
+9. Client sends ChangeCipherSpec message to activate the negotiated options for all future messages it will send.
 ![tls-handshake-2-way-step-9](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-9.png)
+10. Client sends Finished message to let the server check the newly activated options.
 ![tls-handshake-2-way-step-10](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-10.png)
+11. Server sends ChangeCipherSpec message to activate the negotiated options for all future messages it will send.
 ![tls-handshake-2-way-step-11](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-11.png)
+12. Server sends Finished message to let the client check the newly activated options.
 
 ## Terminology
 
