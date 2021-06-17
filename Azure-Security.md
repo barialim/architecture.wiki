@@ -550,6 +550,7 @@ This form of authenticated TLS is done between Server:Server/Business:Business f
 #### How TLS handshake works
 
 In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 and onward to perform two-way authenticated TLS. 
+
 4. Server requests client's certificate in CertificateRequest message, so that the connection can be mutually authenticated.
 ![tls-handshake-2-way-step-4](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-4.png)
 5. Server concludes its part of the negotiation with ServerHelloDone message.
