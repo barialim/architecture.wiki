@@ -519,7 +519,7 @@ https://www.youtube.com/watch?v=ohn89zOcf4M
 ### One-way Authenticated TLS
 Let's understand what is **one-way** authenticated TLS, and how TLS handshake works. 
 
-This form of authenticated TLS is when a Client is Thin-Client or some browser accessing a secure website. 
+This form of authenticated TLS is when a Client is Thin-Client or some browser accessing a secure website. This way communication between both parties is secure from one side. See [Two-way Authenticated TLS](#Two-way-Authenticated-TLS) for securing communication from both sides.
 
 - Only Client Authenticates Server based on the certificate provided by the server and verifies whether its google and not someone else
 - Client requests a **Public Certificate**, and Server share its **Public certificate** to the Client
@@ -548,10 +548,16 @@ This form of authenticated TLS is done between Server:Server/Business:Business f
 
 #### How TLS handshake works
 
-In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 where Server sends a certificate request to the Client to produce its Public certificate. 
+In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 and onward where Server sends a certificate request to the Client to produce its Public certificate. 
 
 ![tls-handshake-2-way-step-4](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-4.png)
-
+![tls-handshake-2-way-step-5](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-5.png)
+![tls-handshake-2-way-step-6](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-6.png)
+![tls-handshake-2-way-step-7](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-7.png)
+![tls-handshake-2-way-step-8](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-8.png)
+![tls-handshake-2-way-step-9](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-9.png)
+![tls-handshake-2-way-step-10](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-10.png)
+![tls-handshake-2-way-step-11](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-11.png)
 
 ## Terminology
 
