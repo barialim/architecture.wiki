@@ -516,6 +516,41 @@ There are **three main components** to what the TLS protocol accomplishes: Encry
 https://www.cloudflare.com/en-gb/learning/ssl/transport-layer-security-tls/
 https://www.youtube.com/watch?v=ohn89zOcf4M
 
+### One-way Authenticated TLS
+Let's understand what is **one-way** authenticated TLS, and how TLS handshake works. 
+
+This form of authenticated TLS is when a Client is Thin-Client or some browser accessing a secure website. 
+
+- Only Client Authenticates Server based on the certificate provided by the server and verifies whether its google and not someone else
+- Server doesn't care who is the client e.g. when you hit [https://google.com](https://google.com) from your browser
+- Communication between client and server is encrypted
+
+#### How TLS handshake works
+![tls-handshake-1-way-step-1](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-1.png)
+
+![tls-handshake-1-way-step-2](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-2.png)
+
+![tls-handshake-1-way-step-3](https://github.com/barialim/architecture/blob/master/tls-handshake-1-way-step-3.png)
+
+### Two-way Authenticated TLS 
+Let's understand what is **two-way** authenticated TLS, and how TLS handshake works. 
+
+This form of authenticated TLS is done between Server:Server/Business:Business for secure communication. This way communication between both parties is secure from both sides. Used when there is an integration between two systems.
+
+- This type is also known as mutually-authenticated TLS **(mTLS)**. 
+- Both Client & Server Authenticate each other, and verifies who's each other
+- Certificates exchanged for both parties 
+  - Client share its **Public certificate** to the Server 
+  - Server share its **Public certificate** to the Client
+- Used for Business:Business or Server:Server communication 
+
+#### How TLS handshake works
+
+In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but this we introduce step 4 onward..
+
+![tls-handshake-2-way-step-4](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-4.png)
+
+
 ## Terminology
 
 - **Data Exfiltration**: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
