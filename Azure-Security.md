@@ -473,7 +473,7 @@ There're various type of Authentication, some of which are...
 - Certificate-Based Authentication 
 
 ### HTTP Basic Authentication
-This form of authentication requires that the server request a username and password from the web client and verify that username and password are valid by comparing them against a database of authorized users in the specified or default realm (see [Terminologies](#Terminologies)).
+This form of authentication requires that the server request a username and password from the web client and verify that username and password are valid by comparing them against a database of authorized users in the specified or default realm (see [Terminology](#Terminology)).
 
 When Basic Authentication is declared, the following actions occur:
 
@@ -488,8 +488,32 @@ When Basic Authentication is declared, the following actions occur:
 
 Basic AuthN is not secure mechanism as it sends creds (u/p) over the Internet as text that is Base64 encoded. If someone can intercept the transmission, the user name and password information can easily be decoded
 
-However, when use in conjunction with TLS, or security at network level such as IPSEC protocol or VPN strategies, some of these can be alleviated (_less severe_). 
+However, when use in conjunction with [TLS](##transport-layer-security--tls-), or security at network level such as IPSEC protocol or VPN strategies, some of these can be alleviated (_less severe_). 
 
+### Form-Based Authentication
+This form of authentication is done through presenting a user with a form (_usually a HTML login page_) to obtain credentials in order to access a protect resource.  
+
+When form-based authentication is declared, the following actions occur:
+
+1. A client requests access to a protected resource.
+
+2. If the client is unauthenticated, the server redirects the client to a login page.
+
+3. The client submits the login form to the server.
+
+4. The server attempts to authenticate the user.
+   
+   **a.** If authentication succeeds, the authenticated user’s principal is checked to ensure it is in a role that is authorized to access the resource. If the user is authorized, the server redirects the client to the resource using the stored URL path.
+
+   **b.** If authentication fails, the client is forwarded or redirected to an error page.
+
+![authN-form-based-auth](https://github.com/barialim/architecture/blob/master/authN-form-based-auth.png)
+
+#### Cons. of Form-Based Authentication 
+
+Form-Based AuthN is not secure mechanism as the content of the user dialog box is sent as plain text, and the target server is not authenticated. If someone can intercept the transmission, the user name and password information can easily be decoded.
+
+However, when use in conjunction with [TLS](##transport-layer-security--tls-), or security at network level such as IPSEC protocol or VPN strategies, some of these can be alleviated (_less severe_). 
 
 ### Certificate-Based Authentication 
 It is the use of digital certificate to identify a user, machine, or device before granting access to a resource, network, application etc. 
