@@ -460,9 +460,38 @@ Let's understand the flow of this token...
 ### How to implement JWT
 click [link](https://www.youtube.com/watch?v=X80nJ5T7YpE)
 
-## Authentication 
+## Authorization 
+Authorization is the process of verifying what you've access to. 
 
-### Certificate based Authentication 
+## Authentication 
+Authentication is the process of proving your identity. 
+
+There're various type of Authentication, some of which are...
+
+- HTTP Basic Authentication 
+- Form-Based Authentication 
+- Certificate-Based Authentication 
+
+### HTTP Basic Authentication
+This form of authentication requires that the server request a username and password from the web client and verify that username and password are valid by comparing them against a database of authorized users in the specified or default realm (see [Terminologies](#Terminologies)).
+
+When Basic Authentication is declared, the following actions occur:
+
+1. A client requests access to the protect resource.
+2. The server returns a dialog box that requests the username and password.
+3. The client submits the user name and password to the server.
+4. The server authenticates the user in the specified realm and, if successful, returns the requested resource.
+
+![authN-http-basic-auth](https://github.com/barialim/architecture/blob/master/authN-http-basic-auth.png)
+
+#### Cons. of Basic Authentication 
+
+Basic AuthN is not secure mechanism as it sends creds (u/p) over the Internet as text that is Base64 encoded. If someone can intercept the transmission, the user name and password information can easily be decoded
+
+However, when use in conjunction with TLS, or security at network level such as IPSEC protocol or VPN strategies, some of these can be alleviated (_less severe_). 
+
+
+### Certificate-Based Authentication 
 It is the use of digital certificate to identify a user, machine, or device before granting access to a resource, network, application etc. 
 
 🥇 Certificate based authentication is stronger as compared to password based authentication.
@@ -472,13 +501,13 @@ It is the use of digital certificate to identify a user, machine, or device befo
 In this form authentication, certificates are stored on the local machine or device. No additional hardware needed unlike biometric or token based authentication. It not only saves cost, but can also elevate management pains around distributing, replacing and revoking tokens. 
 
 #### What is a digital Certificate? 
-- DC is an electronic **"password" (document)** that allows a person, organisation to exchange data security over a the internet using the **Public Key Infrastructure (PKI)** 
+- Digital Certificate is an electronic **"password" (document)** that allows a person, organisation to exchange data security over a the internet using the **Public Key Infrastructure (PKI)** 
 - DC is also known as public key certificate or identity certificate. 
 
 #### Use of Digital Certificate
 - Verify whether the user sending the message is who s/he claims to be, and to provide the receiver with the means to encode a reply 
 - A user wishing to send an encrypted message applies for digital certificate from a Certificate Authority (CA)
-- They're used in Public Cryptography functions; they're most commonly used for initialising secure SSL/TLS connections between web browser and web server.
+- They're used in Public Cryptography functions; they're most commonly used for initializing secure SSL/TLS connections between web browser and web server.
 
 #### Public Key Infrastructure (PKI)
 PKI is digital certificate management system for distribution, generation, storage, and verification of certificates. 
@@ -490,7 +519,7 @@ PKI comprise of the following...
 - Validation Authority (VA): identity is then checked by the contracting with VA
 
 #### Use of Certificate-based Authentication
-- One differentiator of CBA is unlike some solutions that only works for users such as biometrics and one-time passwords, the same solution can be used for all endpoints users, machines, devices authentication and even the growing IoT. 
+- One differentiator of Certificate Based Authentication is unlike some solutions that only works for users such as biometrics and one-time passwords, the same solution can be used for all endpoints users, machines, devices authentication and even the growing IoT. 
 - It is used in combination of Password-based Authentication to provide better security
 
 ## Transport Layer Security (TLS) 
@@ -538,7 +567,7 @@ This form of authenticated TLS is when a Client is Thin-Client or some browser a
 ### Two-way Authenticated TLS 
 Let's understand what is **two-way** authenticated TLS, and how TLS handshake works. 
 
-This form of authenticated TLS is done between Server:Server/Business:Business for secure communication. This way communication between both parties is secure from both sides. Used when there is an integration between two systems.
+This form of authentication through TLS is between Server:Server/Business:Business for secure communication. This way communication between both parties is secure from both sides. Used when there is an integration between two systems.
 
 - This type is also known as mutually-authenticated TLS **(mTLS)**. 
 - Both Client & Server Authenticate each other, and verifies who's each other
@@ -570,6 +599,6 @@ In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still 
 12. Server sends Finished message to let the client check the newly activated options.
 
 ## Terminology
-
+- **realm**: is a security policy domain defined for a web or application server. A **realm** contains a collection of users, who may or may not be assigned to a group. A security **realm* is a mechanism used for protecting Web application resources. It gives you the ability to protect a resource with a defined security constraint and then define the user roles that can access the protected resource.
 - **Data Exfiltration**: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
 - :  
