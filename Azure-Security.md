@@ -527,9 +527,9 @@ It is the use of digital certificate to identify a user, machine, or device befo
 
 In this form authentication, certificates are stored on the local machine or device. No additional hardware needed unlike biometric or token based authentication. It not only saves cost, but can also elevate management pains around distributing, replacing and revoking tokens. 
 
-#### What is a digital Certificate? 
-- Digital Certificate is an electronic **"password" (document)** that allows a person, organisation to exchange data security over a the internet using the **Public Key Infrastructure (PKI)** 
-- DC is also known as public key certificate or identity certificate. 
+#### What is a digital Certificate 
+- Digital Certificate is an electronic **"password" (document)** that allows a person, organization to exchange data security over a the internet using the **Public Key Infrastructure (PKI)** 
+- DC is also known as Public Key Certificate (PKC) or identity certificate. 
 
 #### Use of Digital Certificate
 - Verify whether the user sending the message is who s/he claims to be, and to provide the receiver with the means to encode a reply 
@@ -578,7 +578,7 @@ Let's understand what is **one-way** authenticated TLS, and how TLS handshake wo
 This form of authenticated TLS is when a Client is Thin-Client or some browser accessing a secure website. This way communication between both parties is secure from one side. See [Two-way Authenticated TLS](#Two-way-Authenticated-TLS) for securing communication from both sides.
 
 - Only Client Authenticates Server based on the certificate provided by the server and verifies whether its google and not someone else
-- Client requests a **Public Certificate**, and Server share its **Public certificate** to the Client
+- Client requests a **Public Key Certificate (PKC)**, and Server share its **Public Key certificate (PKC)** to the Client
 - Server doesn't care who is the client e.g. when you hit [https://google.com](https://google.com) from your browser
 - Communication between client and server is encrypted
 
@@ -599,8 +599,9 @@ This form of authentication through TLS is between Server:Server/Business:Busine
 - This type is also known as mutually-authenticated TLS **(mTLS)**. 
 - Both Client & Server Authenticate each other, and verifies who's each other
 - Certificates exchanged for both parties 
-  - Client share its **Public certificate** to the Server 
-  - Server share its **Public certificate** to the Client
+  - Client share its **Public key certificate (PKC)** to the Server 
+  - Server share its **Public key certificate (PKC)** to the Client
+  - PKC is also known as [Digital Certificate](#What-is-a-digital-Certificate)
 - Used for Business:Business or Server:Server communication 
 
 #### How TLS handshake works
