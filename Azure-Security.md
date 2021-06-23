@@ -472,6 +472,7 @@ There're various type of Authentication, some of which are...
 - HTTP Basic Authentication 
 - Form-Based Authentication 
 - Certificate-Based Authentication 
+- Username & Password-Based Authentication
 
 ### HTTP Basic Authentication
 This form of authentication requires that the server request a username and password from the web client and verify that username and password are valid by comparing them against a database of authorized users in the specified or default realm (see [Terminology](#Terminology)).
