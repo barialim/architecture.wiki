@@ -614,7 +614,7 @@ This form of authentication through TLS is between Server:Server/Business:Busine
 
 #### How TLS handshake works
 
-In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 and onward to perform two-way authenticated TLS. 
+In this form of TLS handshake, the server and the client authenticate one another.
 
 1. A client requests access to a protected resource.
 2. The web server presents its certificate to the client.
@@ -626,6 +626,8 @@ In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still 
 ![authN-cert-based-auth](https://github.com/barialim/architecture/blob/master/authN-cert-based-auth.png)
 
 Detail steps as follows:
+
+In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 and onward to perform two-way authenticated TLS. 
 
 4. Server requests client's certificate in CertificateRequest message, so that the connection can be mutually authenticated.
 ![tls-handshake-2-way-step-4](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-4.png)
