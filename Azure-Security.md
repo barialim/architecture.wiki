@@ -519,13 +519,18 @@ However, when use in conjunction with [TLS](#transport-layer-security-tls), or s
 ⚠️ NOTE: When creating a form-based login, be sure to maintain sessions using cookies or SSL session information.
 
 ### Certificate-Based Authentication 
-It is the use of digital certificate to identify a user, machine, or device before granting access to a resource, network, application etc. 
+It is the use of digital certificate (_Public Key Certificate_) to identify a user, machine, or device before granting access to a resource, network, application etc. 
 
-🥇 Certificate based authentication is stronger as compared to password based authentication.
+#### Certificate-based Authentication Pros.
+🥇 Certificate-based authentication is stronger as compared to password based authentication.
 
 **Digital certificates** can then be reused for user authentication.
 
-In this form authentication, certificates are stored on the local machine or device. No additional hardware needed unlike biometric or token based authentication. It not only saves cost, but can also elevate management pains around distributing, replacing and revoking tokens. 
+In this form of authentication, certificates are stored on the local machine or device. No additional hardware needed unlike biometric or token based authentication. It not only saves cost, but can also elevate management pains around distributing, replacing and revoking tokens. 
+
+#### Token or biometrics vs Certificate-based Authentication
+- One differentiator of Certificate Based Authentication is unlike some solutions that only works for users such as biometrics and one-time passwords, the same solution can be used for all endpoints users, machines, devices authentication and even the growing IoT. 
+- It is used in combination of Password-based Authentication to provide better security
 
 #### What is a digital Certificate 
 - Digital Certificate is an electronic **"password" (document)** that allows a person, organization to exchange data security over a the internet using the **Public Key Infrastructure (PKI)** 
@@ -545,12 +550,15 @@ PKI comprise of the following...
 - Registration Authority (RA): acts as the verifier of the CA
 - Validation Authority (VA): identity is then checked by the contracting with VA
 
-#### Use of Certificate-based Authentication
-- One differentiator of Certificate Based Authentication is unlike some solutions that only works for users such as biometrics and one-time passwords, the same solution can be used for all endpoints users, machines, devices authentication and even the growing IoT. 
-- It is used in combination of Password-based Authentication to provide better security
+#### How to implement Certificate-Based Authentication
+This form of authentication is implemented using HTTPs; which is implementation of [TLS](#transport-layer-security-tls).
 
 ## Transport Layer Security (TLS) 
 Formerly known as Secure Socket Layer (SSL) **is a security protocol** designed to facilitate privacy and security for communication over an internet. 
+
+TLS can be implemented in 2 forms: 
+- **One-way Authenticated TLS**: only client authenticate server where client requests server digital certificate (PKC), and verifies it with CA 
+- **Two-way/Mutual Authenticated TLS**: both parties exchange digital certificate, and verifies their authenticity with CA
 
 ### TLS Use Case 
 - Primary use case for TLS is encrypting the communication between web applications and servers, such as web browsers loading the website. 
@@ -608,6 +616,17 @@ This form of authentication through TLS is between Server:Server/Business:Busine
 
 In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still happen, but here we introduce step 4 and onward to perform two-way authenticated TLS. 
 
+1. A client requests access to a protected resource.
+2. The web server presents its certificate to the client.
+3. The client verifies the server’s certificate.
+4. If successful, the client sends its certificate to the server.
+5. The server verifies the client’s credentials.
+6. If successful, the server grants access to the protected resource requested by the client.
+
+![authN-cert-based-auth](https://github.com/barialim/architecture/blob/master/authN-cert-based-auth.png)
+
+Detail steps as follows:
+
 4. Server requests client's certificate in CertificateRequest message, so that the connection can be mutually authenticated.
 ![tls-handshake-2-way-step-4](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-4.png)
 5. Server concludes its part of the negotiation with ServerHelloDone message.
@@ -625,6 +644,20 @@ In this form of TLS handshake, step 1 - 3 shown in One-way handshake will still 
 11. Server sends ChangeCipherSpec message to activate the negotiated options for all future messages it will send.
 ![tls-handshake-2-way-step-11](https://github.com/barialim/architecture/blob/master/tls-handshake-2-way-step-11.png)
 12. Server sends Finished message to let the client check the newly activated options.
+
+#### Username and Password-Based Mutual Authentication 
+This form of authentication is used in conjunction with [one-way authenticated TLS](#one-way-authenticated-TLS) as an alternative to [two-way/mutual authenticated TLS](#two-way authenticated TLS). 
+
+#### How TLS handshake works
+In user name- and password-based mutual authentication, the following actions occur:
+
+1. A client requests access to a protected resource.
+2. The web server presents its certificate to the client.
+3. The client verifies the server’s certificate.
+4. If successful, the client sends its user name and password to the server, which verifies the client’s credentials.
+5. If the verification is successful, the server grants access to the protected resource requested by the client.
+
+![authN-password-based-auth](https://github.com/barialim/architecture/blob/master/authN-password-based-auth.png)
 
 ## Terminology
 - **realm**: is a security policy domain defined for a web or application server. A **realm** contains a collection of users, who may or may not be assigned to a group. A security **realm* is a mechanism used for protecting Web application resources. It gives you the ability to protect a resource with a defined security constraint and then define the user roles that can access the protected resource.
