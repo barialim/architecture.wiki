@@ -47,9 +47,42 @@ So you start thinking other alternatives like creating Stored Procedures and Tri
 The server does more work: Not necessarily. With good design, caching,... you can move the load from the database server to the one of the mediator.
 - **Slower**: In terms of development? Yes. In terms of speed when retrieving data? No. You can optimize your mediator using caches (such as - popular as of January 2016 - Redis, Elasticsearch) and actually make it deliver data faster than a plain database query.
 
-### Database Sharding
+## Sharding vs Partitioning 
+
+### Similarity
+Sharding and partitioning are both about breaking up a large data into smaller subsets. 
+
+### Difference
+
+- Sharding: implies the data is spread across multiple computers, while partitioning does not. 
+
+- Partitioning: is about grouping subset of data within a single database instance. 
+
+### Sharding 
+
+Sharding is the practice of optimizing database management systems by separating the rows or columns of a larger database table into multiple smaller tables. The new tables are called **“shards/logical shards”** (or partitions), and each new table either has the same schema but unique rows (as is the case for "horizontal sharding") or has a schema that is a proper subset of the original table's schema (as is the case for "vertical sharding").
+
+![sharding-vertical-horizontal](https://github.com/barialim/architecture/blob/master/sharding-vertical-horizontal.png)
+
+#### Why is sharding used
+
+Shading is a common concept in scalable database architectures. 
+
+By sharding a large table, you can store the new chunks of data, called **logic shards**, across multiple nodes to achieve horizontal scalability and improved performance. 🥇 
+
+Once the logical shard is stored on another node, it is referred to as a **physical shard**. 
+
+- **Horizontal sharding**: is effective when queries tend to return a subset of rows that are often grouped together. For example, queries that filter data based on short date ranges are ideal for horizontal sharding since the date range will necessarily limit querying to only a subset of the servers.
+
+- **Vertical sharding**: is effective when queries tend to return only a subset of columns of the data. For example, if some queries request only names, and others request only addresses, then the names and addresses can be sharded onto separate servers.
+
+Also, sharded databases can offer higher levels of availability. In the event of an outage on an unsharded database, the entire application is unusable. With a sharded database, only the portions of the application that relied on the missing chunks of data are unusable. In practice, sharded databases often further mitigate the impact of such outages by replicating backup shards on additional nodes.
+
 https://www.digitalocean.com/community/tutorials/understanding-database-sharding
-    
+
+## Database Partitioning 
+
+
 ## Data Caching
 Caching is a mechanism to store frequently accessed data in a data store temporarily and retrieve this data for subsequent requests instead of extracting it from the original data source. ⭐ 
 
