@@ -8,8 +8,13 @@
 
 **Sourced** from K21Academy
 
+## Geography
+An Azure geography defines an area of the world containing at least one Azure region.
+
+An Azure geography defines an area of the world containing at least one Azure region. Geographies define a discrete market, typically containing two or more regions, that preserve data residency and compliance boundaries. Find more information about Azure's global infrastructure [here](https://azure.microsoft.com/en-us/global-infrastructure/geographies/)
+
 ## Region 
-A region is a set of Data centers deployed within a latency-defined perimeter and connected through a dedicated regional low-latency network. 
+A region is a set of Data centers deployed within a latency-defined perimeter and connected through a dedicated regional low-latency network. This ensures that Azure services within an Azure region offer the best possible performance and security.
 
 A region could be made up of just 1 data center or multiple data centers.
 
@@ -26,12 +31,29 @@ In general, resilience is the ability of a software to react to problems in one 
 
 ![azure-resiliency](https://github.com/barialim/architecture/blob/master/azure-cross-region-resiliency.jpg)
 
-If there is a region level failure, for example, let's say `Region A` has gone down. The Azure Traffic Manager is smart enough to send all the requests to `Region B`. The end user gets the same response. He does not even know there is a region level failure. When Region A is back online, the Azure Traffic Manager will distribute the traffic between both the regions again.
-
-
+If there is a region level failure, for example, let's say `Region A` has gone down. The Azure Traffic Manager is smart enough to send all the requests to `Region B`. The end user gets the same response. He does not even know there is a region level failure. When Region A is back online, the Azure Traffic Manager will distribute the traffic between both regions again depending on your TM configuration.
 
 
 ## Region Pairs
+A region pair consist of two regions within the same [geography](#geography). Click to find [Azure regional pairs list](https://docs.microsoft.com/en-us/azure/best-practices-availability-paired-regions#azure-regional-pairs).
+
+Azure serializes (__arranges in a series/sequentially__) platform updates so only one region is updated at a time. If an outage affects multiple regions, at least one region in each pair will be prioritized for recovery.
+
+![azure-region-pairs](https://github.com/barialim/architecture/blob/master/azure-region-pairs.png)
+
+Azure provides several storage solutions that take advantage of paired regions to ensure data availability. For example, [Azure Geo-redundant Storage](https://docs.microsoft.com/en-us/azure/storage/common/storage-redundancy#geo-redundant-storage) (GRS) replicates data to a secondary region automatically, ensuring that data is durable even in the event that the primary region isn't recoverable.
+
+> ⚠️ Note that not all Azure services automatically replicate data, nor do all Azure services automatically fallback from a failed region to its pair. In such cases, recovery and replication must be configured by the customer. 
+
+### Is it compulsory to use Azure regional pairs? 
+No. Customers can leverage Azure services to architect a resilient service without relying on Azure's regional pairs. However, we recommend that you configure business continuity disaster recovery (BCDR) across regional pairs to benefit from [isolation](https://docs.microsoft.com/en-us/azure/security/fundamentals/isolation-choices) and improve [availability](https://docs.microsoft.com/en-us/azure/availability-zones/az-overview). For applications that support multiple active regions, we recommend using both regions in a region pair where possible. This ensures optimal availability for applications and minimized recovery time in the event of a disaster. Whenever possible, design your application for maximum [resiliency](https://docs.microsoft.com/en-us/azure/availability-zones/az-overview) and ease of [disaster recovery](https://docs.microsoft.com/en-us/azure/architecture/framework/resiliency/backup-and-recovery).
+
+### Benefits of Paired regions
+- **Physical separation between datacenters**: When possible, Azure prefers at least **300 miles of separation** between datacenters in a regional pair, although this isn't practical or possible in all geographies. __Physical datacenter separation reduces the likelihood of natural disasters, civil unrest, power outages, or physical network outages affecting both regions at once__. Isolation is subject to the constraints within the geography (geography size, power/network infrastructure availability, regulations, etc.).
+- **Platform-provided replication**: Some services such as Geo-Redundant Storage provide automatic replication to the paired region.
+- **Region recovery in the event of an outage**: If for whatever reason, several regions world-wide are down, azure prioritizes recovery of one region out of every pair. So if you want your apps and data to be highly available, deploy them in paired regions. With this setup, if both the regions are down, azure prioritizes to recover at least one region from the pair, so we have our apps and data available again soon. If applications are deployed across regions that are not paired, recovery might be delayed, in the worst case the chosen regions may be the last two to be recovered.
+- **Sequential system updates**: Planned Azure system updates are rolled out to paired regions sequentially (not at the same time) to minimize downtime, the effect of bugs, and logical failures in the rare event of a bad update.
+- **Data residency, compliance and legal requirements** : With the exception of Brazil South, regions with in a region pair are from the same geography. This helps us meet data residency, compliance and legal requirements.
 
 ## Availability Set 
 
