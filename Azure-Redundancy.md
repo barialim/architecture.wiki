@@ -4,19 +4,17 @@
 
 ## Basic Architecture of Azure
 
-![redundancy-diagram](https://github.com/barialim/architecture/blob/master/redundency-diagram.png)
-
-**Sourced** from K21Academy
+![azure-region-pairs-availability-zone](https://github.com/barialim/architecture/blob/master/azure-region-pairs-availability-zone.png)
 
 ## Geography
-An Azure geography defines an area of the world containing at least one Azure region.
+As you can see from the image above, at the highest level we have an Azure Geography. An Azure geography is an area of the world that contains one or more Azure Regions.
 
-An Azure geography defines an area of the world containing at least one Azure region. Geographies define a discrete market, typically containing two or more regions, that preserve data residency and compliance boundaries. Find more information about Azure's global infrastructure [here](https://azure.microsoft.com/en-us/global-infrastructure/geographies/)
+Geographies define a discrete market, typically containing one or more regions, that preserve data residency and compliance boundaries. Find more information about Azure's global infrastructure [here](https://azure.microsoft.com/en-us/global-infrastructure/geographies/)
 
 ## Region 
 A region is a set of Data centers deployed within a latency-defined perimeter and connected through a dedicated regional low-latency network. This ensures that Azure services within an Azure region offer the best possible performance and security.
 
-A region could be made up of just 1 data center or multiple data centers.
+An azure region is made up of one or more datacenters. If availability zones are enabled, an azure region contains a minimum of three availability zones. An Availability Zone is made up of one or more datacenters. So the point is, an Azure region contains one or more datacenters or 3 or more availability zones if enabled.
 
 **In simple terms, azure region is a group of 1 or more data centers.** ⭐ 
 
@@ -35,7 +33,8 @@ If there is a region level failure, for example, let's say `Region A` has gone d
 
 
 ## Region Pairs
-A region pair consist of two regions within the same [geography](#geography). Click to find [Azure regional pairs list](https://docs.microsoft.com/en-us/azure/best-practices-availability-paired-regions#azure-regional-pairs).
+A region pair consist of two regions within the same [geography](#geography). Most regions in a geography are paired to ensure business continuity and disaster recovery (BCDR).
+ Click to find [Azure regional pairs list](https://docs.microsoft.com/en-us/azure/best-practices-availability-paired-regions#azure-regional-pairs).
 
 Azure serializes (__arranges in a series/sequentially__) platform updates so only one region is updated at a time. If an outage affects multiple regions, at least one region in each pair will be prioritized for recovery.
 
@@ -50,16 +49,15 @@ No. Customers can leverage Azure services to architect a resilient service witho
 
 ### Benefits of Paired regions
 - **Physical separation between datacenters**: When possible, Azure prefers at least **300 miles of separation** between datacenters in a regional pair, although this isn't practical or possible in all geographies. __Physical datacenter separation reduces the likelihood of natural disasters, civil unrest, power outages, or physical network outages affecting both regions at once__. Isolation is subject to the constraints within the geography (geography size, power/network infrastructure availability, regulations, etc.).
-- **Platform-provided replication**: Some services such as Geo-Redundant Storage provide automatic replication to the paired region.
+- **Automatic Platform-provided replication**: Some services such as Geo-Redundant Storage provide automatic replication to the paired region. This is a great benefit. In an event, where one of the regions go down, you still have the data available from the other region in the region pair.
 - **Region recovery in the event of an outage**: If for whatever reason, several regions world-wide are down, azure prioritizes recovery of one region out of every pair. So if you want your apps and data to be highly available, deploy them in paired regions. With this setup, if both the regions are down, azure prioritizes to recover at least one region from the pair, so we have our apps and data available again soon. If applications are deployed across regions that are not paired, recovery might be delayed, in the worst case the chosen regions may be the last two to be recovered.
 - **Sequential system updates**: Planned Azure system updates are rolled out to paired regions sequentially (not at the same time) to minimize downtime, the effect of bugs, and logical failures in the rare event of a bad update.
 - **Data residency, compliance and legal requirements** : With the exception of Brazil South, regions with in a region pair are from the same geography. This helps us meet data residency, compliance and legal requirements.
 
-## Availability Set 
-
-
 ## Availability Zone 
-Azure Availability Zone (AZ) is a unique physical location within an Azure region. Each AZ is made up of one or more datacenters with independent power, cooling, and networking. AZ is also known as Data center within Azure Region.
+Azure Availability Zone (AZ) is a unique physical location within an Azure region.
+
+Each Availability Zone is made up of one or more datacenters with independent power, cooling, and networking. AZ is also known as Data center within Azure Region. So the point is, an Azure region contains one or more datacenters or 3 or more availability zones if enabled.
 
 AZ is an `Infrastructure` level HA offering that protects your application/data services from Data center failure. ⭐
  
@@ -73,7 +71,7 @@ Regions that support AZ have a minimum of `three separate zones` to ensure resil
 
 With AZs, Azure offers industry best `99.99%` VM uptime **SLA(Service Level Agreement)**
 
-## 
+## Availability Set 
 
 https://k21academy.com/microsoft-azure/az-104/az-104-region-availability-zone-availability-sets-and-fault-domainupdate-domain-in-microsoft-azure/
 
