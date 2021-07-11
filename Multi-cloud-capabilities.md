@@ -1,0 +1,4 @@
+- Can service be used in multi-cloud deployments? 
+- Does this/similar service exist on other key cloud provider platforms (AWS, GCP)? 
+- What would it take to use similar service from other provider if needed? 
+- Can service be integrated with services hosted on different cloud platforms? 
