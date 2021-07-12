@@ -1,7 +1,7 @@
 ## High availability
 - Is the service highly available? 
   
-  Yes, Azure cache for Redis has built-in High-availability.
+  Yes, by default, caches in the standard or premium tier have built-in replication with a two-node configuration—a primary and a replica hosting two identical copies of your data.
 
 - How does the high availability work?
  
@@ -12,6 +12,8 @@
   High availability also aids in maintenance operations such as Redis software patching. See official documentation for various [HA options](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-high-availability).
 
   ⚠️ NOTE:  A Basic cache doesn't have multiple nodes and doesn't offer a service-level agreement (SLA) for its availability. Use a Standard or Premium cache for a multi-node deployment, to increase availability.
+
+  New in preview, Azure Cache for Redis can now support up to four nodes in a cache distributed across multiple availability zones. This update can significantly enhance the availability of your Azure Cache for Redis instance, giving you greater peace of mind and hardening your data architecture against unexpected disruption.
 
 - Is it active-active? Active-passive? Multiple followers? 
     
@@ -72,17 +74,38 @@
 
   A zone redundant cache provides automatic failover. When the current primary node is unavailable, one of the replicas will take over. 
 
-  In the case where you cache instances across the glob, Azure offers linked cache (Once linked together, one instance is named the primary linked cache and the other the secondary linked cache) instances through Geo-replication HA with user controlled failover. 
+  In the case where you cache instances across the glob, Azure offers linked cache (Once linked together, one instance is named the primary linked cache and the other the secondary linked cache) instances through Geo-replication HA with __user controlled failover__. 
 
   ⚠️ NOTE: Geo-replication doesn't provide automatic failover because of concern over added network roundtrip time between regions if the rest of your application remains in the primary region. 🥇  You'll need to manage and start the failover by unlinking the secondary cache. Unlinking promotes it to be the new primary instance. See [Enterprise tiers]() for more advanced form of geo-replication. 
 
 - Can service be recovered if both paired regions are unavailable? 
+
+  Yes absolutely, if both the regions are down, azure prioritizes to recover at least one region from the pair, so we have our apps and data available again soon. If applications are deployed across regions that are not paired, recovery might be delayed, in the worst case the chosen regions may be the last two to be recovered. For more information, see [Azure resiliency technical guidance](https://github.com/uglide/azure-content/blob/master/articles/resiliency/resiliency-technical-guidance.md).
+
 - How is service's data/configuration being backed up? 
+
+  Azure cache for Redis allows you to persist 
+
 - What are the ranges of RTO/RPO that can be configured? 
 - How different DR setups impact service TCO?
 - Any other limitations to service's DR capabilities?  
 
 ## Services SLA
 - What's the service's SLA? 
+  
+  Azure Cache for Redis already offers an industry-standard 99.9 percent service level agreement (SLA). With the addition of zone redundancy, the availability increases to a 99.95 percent level, allowing you to meet your availability needs while keeping your application nimble and scalable.
+  
+  For any Enterprise and Enterprise Flash tier Cache deployed to three or more Availability Zones in the same Azure region, Azure guarantee that you will have connectivity to the Cache Endpoint at least 99.99% of the time.
+
+  For any Enterprise and Enterprise Flash tier Cache deployed (1) to at least three Azure regions and three or more Availability Zones in each region and (2) with active geo-replication enabled for all Cache instances, we guarantee that you will have connectivity to one regional Cache Endpoint at least 99.999% of the time once the active geo-replication feature becomes generally available (i.e., is not a preview feature).
+
 - Are there any limitations to this SLA (e.g. only in regions with Availability Zones, etc.)
+  
+  The Basic tier of the Azure Cache for Redis Service is not covered by this SLA.
+
 - Are there any other considerations that have to be taken into account when assessing overall SLA? 
+
+https://www.pragimtech.com/blog/azure/availability-set-vs-availability-zone/
+https://azure.microsoft.com/en-gb/support/legal/sla/cache/v1_1/
+https://docs.microsoft.com/en-us/azure/architecture/resiliency/recovery-loss-azure-region#virtual-machines
+https://azure.microsoft.com/en-us/blog/zone-redundancy-for-azure-cache-for-redis-now-in-preview/#:~:text=Redundancy%20options%20in%20Azure%20Cache%20for%20Redis&text=As%20a%20fully%20managed%20service,identical%20copies%20of%20your%20data.
