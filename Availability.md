@@ -84,11 +84,34 @@
 
 - How is service's data/configuration being backed up? 
 
-  Azure cache for Redis allows you to persist 
+  Microsoft recommend using the Redis data persistence feature in the Premium tier to increase the resiliency against data loss. The Premium tier allows you to persist the cache data in an Azure Storage account. 
+
+  In a Basic/Standard cache all the data is stored only in memory. 🚩 In case of underlying infrastructure issues there can be potential data loss. We recommend using the [Redis data persistence](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-persistence) feature in the Premium tier to increase resiliency against data loss. Azure Redis Cache offers **Redis Database (RDB)** and **Append Only File (AOF)** options in Redis persistence. For more information, see [How to configure persistence for a Premium Azure Redis Cache](https://github.com/Huachao/azure-content/blob/master/articles/redis-cache/cache-how-to-premium-persistence.md).
+
+  - Learn more about the [advantages and disadvantages of RDB & AOF persistence](https://redis.io/topics/persistence#rdb-advantages).
+
+  ⚠️ NOTE: The SLA does not cover protection from data loss. The SLA only covers connectivity to the Cache endpoints. See SLA section below for more info.
 
 - What are the ranges of RTO/RPO that can be configured? 
 - How different DR setups impact service TCO?
-- Any other limitations to service's DR capabilities?  
+
+  Azure Redis service is fully managed service, and therefore, TCO might have less input   
+
+- Any other limitations to service's DR capabilities? 
+  
+  - As mentioned above in this section, Geo-replication doesn't provide automatic failover because of concern over added network roundtrip time between regions if the rest of your application remains in the primary region. 🥇 You'll need to manage and start the failover by unlinking the secondary cache. Unlinking promotes it to be the new primary instance. See Enterprise tiers for more advanced form of geo-replication. 
+  - Although Geo-replication is designed as a disaster-recovery solution, some features aren't supported with geo-replication:
+    
+    - Zone Redundancy isn't supported with geo-replication.
+    - Persistence isn't supported with geo-replication.
+    - Both caches must be in the same subscription.
+    - The secondary linked cache is either the same cache size or a larger cache size than the primary linked cache.
+    - Both caches are created and in a running state.
+    - Clustering is supported if both caches have clustering enabled and have the same number of shards.
+    - Caches in the same VNET are supported.
+    - Caches in different VNETs are supported with caveats. See [Can I use geo-replication with my caches in a VNET?](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-geo-replication#can-i-use-geo-replication-with-my-caches-in-a-vnet) for more information.
+
+  - Data transfer between Azure regions will be charged at standard [bandwidth rates](https://azure.microsoft.com/pricing/details/bandwidth/). 
 
 ## Services SLA
 - What's the service's SLA? 
@@ -105,7 +128,8 @@
 
 - Are there any other considerations that have to be taken into account when assessing overall SLA? 
 
-https://www.pragimtech.com/blog/azure/availability-set-vs-availability-zone/
-https://azure.microsoft.com/en-gb/support/legal/sla/cache/v1_1/
-https://docs.microsoft.com/en-us/azure/architecture/resiliency/recovery-loss-azure-region#virtual-machines
-https://azure.microsoft.com/en-us/blog/zone-redundancy-for-azure-cache-for-redis-now-in-preview/#:~:text=Redundancy%20options%20in%20Azure%20Cache%20for%20Redis&text=As%20a%20fully%20managed%20service,identical%20copies%20of%20your%20data.
+  The SLA only covers connectivity to the Cache endpoints. The SLA does not cover protection from data loss. MSFT recommend using the Redis data persistence feature in the Premium tier to increase resiliency against data loss. 🚩
+
+## General FAQ
+
+For more info, see [Azure Redis Cache FAQ](https://github.com/Huachao/azure-content/blob/master/articles/redis-cache/cache-faq.md) 
