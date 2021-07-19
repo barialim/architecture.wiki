@@ -29,15 +29,7 @@
   
 - Does it work within Region only? Cross-regions? 
   
-  As explained above, there're various HA options supported in Standard, Premium and Enterprise tiers
-  
-  **HA Options**
-  
-  - [Standard Replication](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-high-availability#standard-replication) 
-  - [Zone-redundancy](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-high-availability#zone-redundancy) 
-  - [Geo-replication](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-high-availability#geo-replication)
-  
-  In summary, HA is offered within a single and cross-region in Standard or above pricing tiers. 
+  Azure Redis cache can be configured both regionally and cross-region.
  
 - How service high availability impacts TCO? 
   
@@ -99,7 +91,7 @@
 
 - Any other limitations to service's DR capabilities? 
   
-  - As mentioned above in this section, Geo-replication doesn't provide automatic failover because of concern over added network roundtrip time between regions if the rest of your application remains in the primary region. 🥇 You'll need to manage and start the failover by unlinking the secondary cache. Unlinking promotes it to be the new primary instance. See Enterprise tiers for more advanced form of geo-replication. 
+  - Automatic failover across Azure regions isn't supported for geo-replicated caches, because of concern over added network roundtrip time between regions if the rest of your application remains in the primary region. 🥇 You'll need to manage and start the failover by unlinking the secondary cache. Unlinking promotes it to be the new primary instance. See Enterprise tiers for more advanced form of geo-replication. For more info, see [How does failing over to the secondary linked cache work?](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-geo-replication#how-does-failing-over-to-the-secondary-linked-cache-work)
   - Although Geo-replication is designed as a disaster-recovery solution, some features aren't supported with geo-replication:
     
     - Zone Redundancy isn't supported with geo-replication.
