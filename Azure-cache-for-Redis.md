@@ -190,3 +190,4 @@ Many caching systems enables you to configure the cache to expire data and reduc
 - Any encryption on client-side is seen as CPU intensive and add more time to process, hence, losing the advantage of having a quick Cache service with very low-latency. ⭐    
 
 ## Terminology
+- **Redis cluster**: A cluster is a collection of one or more cache nodes, all of which run an instance of the Redis cache engine software. 
