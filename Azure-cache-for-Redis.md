@@ -15,6 +15,10 @@
     + [Customer Managed Key](#customer-managed-key)
 - [Persistence](#persistence)
 - [Conclusion](#conclusion)
+- [High availability](#high-availability)
+- [Disaster recovery](#disaster-recovery)
+- [Services SLA](#services-sla)
+- [General FAQ](#general-faq)
 - [Terminology](#terminology)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
