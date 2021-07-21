@@ -182,6 +182,10 @@ Many caching systems enables you to configure the cache to expire data and reduc
   - Both _customer-provided/ and managed_ keys option supports limited Azure storage types (Blob and File or just Blob), whereas, MSFT managed-keys supports all types (Blob, File, Queue, and Table). See [comparison table](https://docs.microsoft.com/en-us/azure/storage/common/storage-service-encryption?toc=/azure/storage/blobs/toc.json#about-encryption-key-management) for more information.  
 
 ## Persistence
+[Redis data persistence](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-persistence) feature in the Premium tier to increase resiliency against data loss. Azure Redis Cache offers **Redis Database (RDB)** and **Append Only File (AOF)** options in Redis persistence. For more information, see [How to configure persistence for a Premium Azure Redis Cache](https://github.com/Huachao/azure-content/blob/master/articles/redis-cache/cache-how-to-premium-persistence.md).
+
+  - Learn more about the [advantages and disadvantages of RDB & AOF persistence](https://redis.io/topics/persistence#rdb-advantages).
+
 - Azure Cache for Redis offers Redis persistence using either RDB (Redis Database) persistence or AOF (Append Only File) persistence models. For more, see [Redis persistence options](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-premium-persistence).
 - Azure cache for Redis writes the data into Azure Storage account that you own and manage, and Azure Storage automatically encrypts data when it is persisted. ⭐ More on [Azure Storage encryption for data at rest](#At-rest)
 - Redis Persistence function **"is only supported in Premium tier"** in order to persist data stored in Redis. 
