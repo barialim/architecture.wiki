@@ -68,6 +68,8 @@ See [Benefits of Cloud](#Benefits-of-Cloud)
 ![azure-multi-cloud](https://github.com/barialim/architecture/blob/master/azure-multi-cloud.png)
 
 https://www.cloudflare.com/en-gb/learning/cloud/what-is-multicloud/
+https://www.juniper.net/us/en/research-topics/what-is-multicloud.html
+
 
 ## Hybrid Cloud Model 
 Hybrid cloud solution is when your application parts are running on both private (on-premise) and public cloud infrastructure. 
