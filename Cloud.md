@@ -59,11 +59,17 @@ Here are some of the common drivers for why you should avoid moving applications
 ## Why should org consider moving to Public Cloud? 
 See [Benefits of Cloud](#Benefits-of-Cloud)
 
-## What is Single Cloud Strategy?
+## Single Cloud Model
+![azure-single-cloud](https://github.com/barialim/architecture/blob/master/azure-single-cloud.png)
 
-## What is Multi Cloud Strategy?
+## Multi-cloud Model
+"Multi-cloud" means multiple public clouds. A company that uses a multi-cloud deployment incorporates multiple public clouds from more than one cloud provider. Instead of a business using one vendor for cloud hosting, storage, and the full application stack, in a multi-cloud configuration they use several.
 
-## What is Hybrid Cloud? 
+![azure-multi-cloud](https://github.com/barialim/architecture/blob/master/azure-multi-cloud.png)
+
+https://www.cloudflare.com/en-gb/learning/cloud/what-is-multicloud/
+
+## Hybrid Cloud Model 
 Hybrid cloud solution is when your application parts are running on both private (on-premise) and public cloud infrastructure. 
 
 ### Why would you consider Hybrid? 
