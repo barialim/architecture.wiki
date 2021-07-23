@@ -83,7 +83,12 @@ Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It 
         * You can't scale from a larger size down to the C0 (250 MB) size. 
       * When a Basic cache is scaled to a Standard cache, the data in the cache is typically preserved.
       * While Standard and Premium caches have a 99.9% SLA for availability, there is no SLA for data loss.
+     
+      After geo-replication is configured, the following restrictions apply to your linked cache pair:
+      
+      - see [restriction apply to linked cache pair](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-geo-replication#geo-replication-prerequisites) 
     
+    - 
 ### Pricing Tiers
 Azure Redis Cache has three pricing layers with different features, performance, and budget.
 - **Standard**: this tier offers an SLA & provides a replicated cache. The data automatically replicated between the two nodes - ideal for prod-level apps.
