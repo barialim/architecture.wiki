@@ -88,7 +88,6 @@ Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It 
       
       - see [restriction apply to linked cache pair](https://docs.microsoft.com/en-us/azure/azure-cache-for-redis/cache-how-to-geo-replication#geo-replication-prerequisites) 
     
-    - 
 ### Pricing Tiers
 Azure Redis Cache has three pricing layers with different features, performance, and budget.
 - **Standard**: this tier offers an SLA & provides a replicated cache. The data automatically replicated between the two nodes - ideal for prod-level apps.
