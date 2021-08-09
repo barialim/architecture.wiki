@@ -715,4 +715,4 @@ In user name- and password-based mutual authentication, the following actions oc
 ## Terminology
 - **realm**: is a security policy domain defined for a web or application server. A **realm** contains a collection of users, who may or may not be assigned to a group. A security **realm* is a mechanism used for protecting Web application resources. It gives you the ability to protect a resource with a defined security constraint and then define the user roles that can access the protected resource.
 - **Data Exfiltration**: data **exfiltration **is a form of a **security breach** that occurs when an individual's or company's data is copied, transferred, or retrieved from a computer or server or even a cloud storage service without authorization. 
-- :  
+- **security principal**:  
