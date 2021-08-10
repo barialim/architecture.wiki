@@ -115,7 +115,7 @@ What is actually actually provides
 ## Managed Identity
 Manage Identities is a great **feature of Azure AD**. Make sure you review the [availability status](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/services-support-managed-identities) of managed identities for your resource/service and [known issues](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/known-issues) before you begin.
 
-Managed Identity is nothing but a wrapper on top of your service principal. 
+Managed Identity is nothing but a wrapper on top of your **service principals**. 
 
 Two Managed identity types:
  
