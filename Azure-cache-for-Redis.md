@@ -359,7 +359,7 @@ Many caching systems enables you to configure the cache to expire data and reduc
 
 ## General FAQ
 
-For more info, see [Azure Redis Cache FAQ](https://github.com/Huachao/azure-content/blob/master/articles/redis-cache/cache-faq.md) 
+For more info, see [Azure Redis Cache FAQ](https://github.com/uglide/azure-content/blob/master/articles/redis-cache/cache-faq.md) 
 
 ## Terminology
 - **Redis cluster**: A cluster is a collection of one or more cache nodes, all of which run an instance of the Redis cache engine software. 
