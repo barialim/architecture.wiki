@@ -17,9 +17,9 @@ Apache Spark is an open-source unified analytics engine for large-scale data pro
 
 or 
 
-Apache Spark is an open-source, lightning fast cluster computing system and a highly popular framework for big data analysis/workloads. This framework processes the data in parallel that helps to boost the performance. It utilizes in-memory caching, and optimized query execution for fast analytic queries against data of any size. It is written in Scala, a high-level language, and also supports APIs for Python, SQL, Java and R.
+Apache Spark is an open-source, lightning fast cluster computing system and a highly popular framework for big data analysis/workloads. This framework processes the data in parallel that helps to boost the performance. It utilizes in-memory caching, and optimized query execution for fast analytic queries against data of any size. 
 
-Apache Spark provides high-level API in Java, Scala, Python and R. It can access data from `HDFS, Cassandra, HBase, Hive, Tachyon, and any Hadoop data source`. And run in [Standalone, YARN and Mesos cluster manager](https://data-flair.training/blogs/apache-spark-cluster-managers-tutorial/).
+Apache Spark is written in Scala, and provides high-level API in Java, Scala, Python and R. It can access data from `HDFS, Cassandra, HBase, Hive, Tachyon, and any Hadoop data source`. And run in [Standalone, YARN and Mesos cluster manager](https://data-flair.training/blogs/apache-spark-cluster-managers-tutorial/).
 
 See [Apache Spark](https://data-flair.training/blogs/what-is-spark/) for more info. 
 
