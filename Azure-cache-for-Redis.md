@@ -25,9 +25,11 @@
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
 ## Overview
-- ACFR is a high-performance fully managed in-memory data caching technology for faster retrieval of data that comes with built-in HA.
-- This ensures low-latency, high throughput by reducing the need to perform slow I/O operations. 
-- The goal of HA architecture is to ensure that your managed Redis instance is functioning even when its VMs are impacted by planned or unplanned outages.
+![Azure Redis HLD](https://github.com/barialim/architecture/blob/master/azure-redis-hld-diagram.png)
+
+Azure Redis is a high-performance fully managed in-memory data caching technology for faster retrieval of data that comes with built-in HA. This ensures low-latency, high throughput by reducing the need to perform slow I/O operations.
+
+The goal of HA architecture is to ensure that your managed Redis instance is functioning even when its VMs are impacted by planned or unplanned outages.
 
 Redis cache implements HA using multiple VMs called "**_Nodes_**" for cache. It configures these nodes such that data replication and failover happens in coordinated manners. It also orchestrates maintenance operations such as Redis software patching. 
 
