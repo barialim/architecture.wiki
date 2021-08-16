@@ -22,5 +22,11 @@ Networks vary in size, shape, and usage. To make it easier to identify different
 - Metropolitan area networks
 - Wide area networks
 
+## Azure hub-spoke
+Azure hub-spoke is a reference architecture. The hub is usually an Azure virtual network that acts as the central connection point between the cloud and an on-premises network. Each spoke is also an Azure virtual network, usually connected to the hub via a peer network. Connections between the cloud and the on-premises network can be made through a VPN gateway or Azure ExpressRoute.
+
+## Azure ExpressRoute
+An ExpressRoute connection is a dedicated circuit between an on-premises network and the cloud that uses a much higher bandwidth than a regular VPN gateway connection. An ExpressRoute circuit is hosted by a connectivity partner and provides a super-resilient connection.
+
 ## Reference 
 - https://docs.microsoft.com/en-us/learn/modules/network-fundamentals/2-network-types-topologies
