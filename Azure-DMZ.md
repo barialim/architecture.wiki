@@ -1,5 +1,20 @@
 # Table of Content
+- [Overview](#overview)
+  * [Other names for DMZ](#other-names-for-dmz)
+  * [Is a DMZ safe?](#is-a-dmz-safe-)
+  * [Example of External facing services](#example-of-external-facing-services)
+  * [Goal of DMZ network](#goal-of-dmz-network)
+  * [How's hosts communication managed in DMZ Network](#how-s-hosts-communication-managed-in-dmz-network)
+  * [DMZ Firewall in front of DMZ Network](#dmz-firewall-in-front-of-dmz-network)
+  * [DMZ architecture design](#dmz-architecture-design)
+    + [Single firewall (sometimes called a three-legged model)](#single-firewall--sometimes-called-a-three-legged-model-)
+    + [Dual firewall](#dual-firewall)
+  * [Benefits of DMZ Network](#benefits-of-dmz-network)
+    + [Enabling access control](#enabling-access-control)
+    + [Preventing network reconnaissance](#preventing-network-reconnaissance)
+    + [Blocking Internet Protocol (IP) spoofing](#blocking-internet-protocol--ip--spoofing)
 
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 ## Overview 
 A demilitarized zone (DMZ) network functions as a subnetwork containing an organization's external facing services. 
 
