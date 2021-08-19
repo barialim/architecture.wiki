@@ -53,5 +53,13 @@ Databricks Runtime is the set of software artifacts that run on the clusters of 
 #### Databricks File System (DBFS)
 This is an abstraction layer on top of object storage. This allows you to mount storage objects like Azure Blob Storage that lets you access data as if they were on the local file system
 
+## Scheduling/Workflows/Jobs
+
+Azure data factory is prefered over Airflow
+
 ## Terminology 
 - [Glossary](https://databricks.com/glossary) 
+
+## Asset aggregation - read into it
+- who has access to workspace, data
+- how are groups (infra, data) managed 
