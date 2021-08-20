@@ -6,6 +6,12 @@
 - [Azure Functions](#azure-functions)
 - [Comparing Azure Logic Apps vs Azure Function](#Comparing-Azure-Logic-Apps-vs-Azure-Function)
 - [Terminology](#Terminology)
+
+## Azure App Service 
+
+### Azure App Service Plan Tiers 
+https://medium.com/@zaab_it/azure-app-service-plan-tiers-f07d5e22297a
+
 ## Azure Logic Apps
 > Basics 
   - Is a service that allows you to Schedule, Automate and orchestrate tasks.
