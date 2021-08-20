@@ -50,9 +50,9 @@ The following diagram illustrates the resources and the dependency information f
 Resource Manager evaluates the dependencies between resources, and deploys them in their dependent order. When resources aren't dependent on each other, Resource Manager deploys them in parallel. For more information, see **[Define the order for deploying resources in ARM templates](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/resource-dependency)**.
 
 ### Example of Resource dependency
-- `Microsoft.Compute/virtualMachines` - cannot create virtual machine until its `storage account` and `network interface` exist.
-- `Microsoft.Network/networkInterfaces` - cannot create network interface depends on `public IP addresses` and `virtual networks` 
-- 
-## Terminology
-- 
+- `Microsoft.Compute/virtualMachines` - cannot create virtual machine until its `Microsoft.Storage/storageAccounts` and `Microsoft.Network/networkInterfaces` exist.
+- `Microsoft.Network/networkInterfaces` - cannot create network interface until its `Microsoft.Network/publicIPAddresses` and `Microsoft.Network/virtualNetworks` exist. 
+- `Microsoft.Network/virtualNetworks` - cannot create virtual network until its `Microsoft.Network/networkSecurityGroups` exist.
 
+See [Template dependency](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-tutorial-create-templates-with-dependent-resources?tabs=CLI) for more info.
+## Terminology
