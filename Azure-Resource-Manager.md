@@ -55,4 +55,5 @@ Resource Manager evaluates the dependencies between resources, and deploys them 
 - `Microsoft.Network/virtualNetworks` - cannot create virtual network until its `Microsoft.Network/networkSecurityGroups` exist.
 
 See [Template dependency](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/template-tutorial-create-templates-with-dependent-resources?tabs=CLI) for more info.
+
 ## Terminology
