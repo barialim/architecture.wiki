@@ -77,6 +77,14 @@ https://www.imperva.com/learn/performance/reverse-proxy/
 
 ## Load Balancer
 
+### Type of Load Balancers
+![Internal & Public Lbers](https://github.com/barialim/architecture/blob/master/azure-internal-public-lbers.png)
+
+#### Public 
+A public load balancer can provide outbound connections for virtual machines (VMs) inside your virtual network.
+
+#### Internal 
+Directs traffic only to the resources that are inside an Azure Virtual Network or that uses a VPN to access Azure Virtual Network. 
 
 ### Load Balancer methods 
 - **Global Availability**<br/>
