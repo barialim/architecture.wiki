@@ -43,10 +43,16 @@ Azure introduced a new language named Bicep that's used to develop ARM template 
 
 ARM template has concept of dependency when deploying resources. Hence, some resources cannot be deployed until another resource exists. For example, you can't create the virtual machine until its storage account and network interface exist. You define this relationship by making one resource as dependent on the other resources. 
 
+The following diagram illustrates the resources and the dependency information for this template:
+
 ![ARM Template dependency](https://github.com/barialim/architecture/blob/master/azure-arm-dependency.png)
 
-Resource Manager evaluates the dependencies between resources, and deploys them in their dependent order. When resources aren't dependent on each other, Resource Manager deploys them in parallel. For more information, see Define the order for deploying resources in ARM templates.
+Resource Manager evaluates the dependencies between resources, and deploys them in their dependent order. When resources aren't dependent on each other, Resource Manager deploys them in parallel. For more information, see **[Define the order for deploying resources in ARM templates](https://docs.microsoft.com/en-us/azure/azure-resource-manager/templates/resource-dependency)**.
 
+### Example of Resource dependency
+- `Microsoft.Compute/virtualMachines` - cannot create virtual machine until its `storage account` and `network interface` exist.
+- `Microsoft.Network/networkInterfaces` - cannot create network interface depends on `public IP addresses` and `virtual networks` 
+- 
 ## Terminology
 - 
 
