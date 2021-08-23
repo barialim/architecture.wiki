@@ -16,5 +16,16 @@ Microsoft Intune
 Microsoft Dynamics 365
 When a company or organization signs up to use one of these offerings, they are assigned a default directory, an instance of Azure AD. 
 
-## Reference 
-- https://docs.microsoft.com/en-us/learn/modules/manage-users-and-groups-in-aad/2-create-aad
+- Reference - https://docs.microsoft.com/en-us/learn/modules/manage-users-and-groups-in-aad/2-create-aad
+
+## Enterprise State Roaming
+Enterprise State Roaming (ESR) provides users with a unified experience across their Windows devices and reduces the time needed for configuring a new device.
+
+> ⚠️ NOTE: Enterprise State Roaming (ESR) can be ONLY enabled for users. If device accounts are in a group for which you enable ESR, device accounts are ignored. 
+
+> If User1 modifies the desktop background on Computer1, User1 will have the modified background when he is signed in to Computer2. ESR is enabled for Group1, which User1 is member of. Desktop background is one of the settings that is roamed by ESR. Because ESR is enabled for User1, the modified desktop background will be visible on all Windows 10 computers on which User1 signs in. That means that the modified desktop will be used also when User1 signs in to Computer3.
+
+> If User2 modifies the desktop background on Computer1, User2 will not have the modified background when he is signed in to Computer2. ESR is not enabled for User2 (or for Group2, which User2 is member of). This means that if User2 performs customization at one computer, those customizations will not roam and will not be used when User2 signs in to a different computer. 
+
+- Reference - https://docs.microsoft.com/en-us/azure//////active-directory/devices/enterprise-state-roaming-overview
+
