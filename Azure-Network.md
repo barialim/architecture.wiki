@@ -102,7 +102,7 @@ Load balancer distributes inbound flows that arrive at the load balancer's front
 - transport load balancer 
 - hardware load balancer
 
-Reference: 
+Reference: https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
  
 ### Type of Load Balancers
 ![Internal & Public Lbers](https://github.com/barialim/architecture/blob/master/azure-internal-public-lbers.png)
@@ -118,6 +118,8 @@ Directs traffic only to the resources that are inside an Azure Virtual Network o
 Internal load balancers are used to load balance traffic inside a virtual network. A load balancer frontend can be accessed from an on-premises network in a hybrid scenario.
 
 ![multi-tier app using both lbers](https://docs.microsoft.com/en-us/azure/load-balancer/media/load-balancer-overview/load-balancer.svg)
+
+Figure: Balancing multi-tier applications by using both public and internal Load Balancer
 
 ### Load Balancer methods 
 - **Global Availability**<br/>
