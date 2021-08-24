@@ -9,12 +9,13 @@ Is the APM service for web applications that enables you to do all the monitorin
 It also has a powerful analytic tool that helps you diagnose issues and gain an understanding of how people are using your web application.
 
 ### Other telemetry data you can pull out
+- Usage trends
 - host environment data
-- Incoming traffic data (response time, most popular web pages, failure rate, exceptions)
+- Incoming traffic data (AJAX call response time, most popular web pages, failure rate, exceptions)
 - Session information data 
 - Trace logs 
-
-> ✅ for example: apart from web APM, you can pull in your host environment data, pull out  
+- Server and browser exceptions data
+- Page load speed by browser 
 
 Reference:
 
