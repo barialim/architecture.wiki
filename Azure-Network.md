@@ -75,16 +75,49 @@ In Azure there are a lot of services for **speeding up** your applications, and 
 ### How CDNs uses reverse proxy 
 https://www.imperva.com/learn/performance/reverse-proxy/
 
-## Load Balancer
+## Azure Application Gateway 
+Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) load balancing and route traffic based on the incoming URL path. 
 
+![Azure application gateway](https://docs.microsoft.com/en-us/azure/application-gateway/media/application-gateway-url-route-overview/figure1-720.png)
+
+> ✅ For example: So if /images is in the incoming URL, you can route traffic to a specific set of servers (known as a pool) configured for images. If /video is in the URL, that traffic is routed to another pool that's optimized for videos.
+
+### Other names
+- application gateway 
+- URL-based gateway 
+
+- Reference: https://docs.microsoft.com/en-us/azure/application-gateway/overview
+
+## Azure Load Balancer
+Azure load balancer operates at the transport layer (OSI layer 4 - TCP and UDP) load balancing and route traffic based on source IP address and port, to a destination IP address and port.
+
+![Azure load balancer](https://docs.microsoft.com/en-us/azure/load-balancer/media/load-balancer-overview/load-balancer.svg)
+
+Load balancer distributes inbound flows that arrive at the load balancer's front end to backend pool instances. These flows are according to configured load-balancing rules and health probes. The backend pool instances can be Azure Virtual Machines or instances in a virtual machine scale set.
+
+> ✅ For example: 
+
+### Other names
+- network traffic load balancer 
+- transport load balancer 
+- 
+
+- Reference: 
+ 
 ### Type of Load Balancers
 ![Internal & Public Lbers](https://github.com/barialim/architecture/blob/master/azure-internal-public-lbers.png)
 
 #### Public 
 A public load balancer can provide outbound connections for virtual machines (VMs) inside your virtual network.
 
+It simply means, opening a public gateway via public IP address to your private IP address. 
+ 
 #### Internal 
 Directs traffic only to the resources that are inside an Azure Virtual Network or that uses a VPN to access Azure Virtual Network. 
+
+Internal load balancers are used to load balance traffic inside a virtual network. A load balancer frontend can be accessed from an on-premises network in a hybrid scenario.
+
+![multi-tier app using both lbers](https://docs.microsoft.com/en-us/azure/load-balancer/media/load-balancer-overview/load-balancer.svg)
 
 ### Load Balancer methods 
 - **Global Availability**<br/>
