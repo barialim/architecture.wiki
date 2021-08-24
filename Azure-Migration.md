@@ -126,6 +126,18 @@ It provides [highly available storage in Azure](https://cloud.netapp.com/blog/ho
 
 Using Cloud Volumes ONTAP, enterprises can leverage the [NetApp SnapMirror® data replication](https://cloud.netapp.com/blog/azure-storage-replication-snapmirror) tool and Cloud Sync service to migrate to Azure without disrupting operations, and while saving costs and effort of transferring massive amounts of data.
 
+## Move VM with custom Disk from VNet1 to VNet2
+Which two actions to perform when moving VM with Disk from VNet1 to VNet2: 
+
+1. Delete VM1 in VNet1 but retain the disk 
+2. Create a new VM1 in VNet2 
+
+We cannot just move a virtual machine between networks. What we need to do is identify the disk used by the VM, delete the VM itself while retaining the disk, and recreate the VM in the target virtual network and then attach the original disk to it.
+
+Reference:
+
+https://blogs.technet.microsoft.com/canitpro/2014/06/16/step-by-step-move-a-vm-to-a-different-vnet-on-azure/ https://4sysops.com/archives/move-an-azure-vm-to-another-virtual-network-vnet/#migrate-an-azure-vm-between-vnets
+
 ## Terminology
 
   * **Workload**: refers to a computer system's ability to handle and process work. Every time someone makes a search on Google, a workload is processed by data centers that find and present results.
