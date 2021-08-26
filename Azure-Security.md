@@ -250,7 +250,9 @@ In transit data is when it's moving from one system to another system.
 
 >`System = Application, browsers, web connections, or database`
 
-Is also known as, encryption in flight. 
+#### Other names data in Transit
+- Data in motion 
+- Data in flight
 
 For protecting data in transit, organizations often choose to encrypt sensitive data prior to moving and/or use encrypted connections (HTTPS, SSL/TLS, FTPS, etc.) to protect the contents of data in transit.
 
