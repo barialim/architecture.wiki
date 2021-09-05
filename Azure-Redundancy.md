@@ -1,41 +1,4 @@
 # Table of Content 
-- [Availability Set](#availability-set)
-- [Availability Zone](#availability-zone)
-
-## High Availability 
-High Availability (HA) describes systems that are dependable enough to operate continuously without failing. 
-
-### Why is HA important 
-To reduce interruptions and downtime, it is essential to be ready for unexpected events that can bring down servers. 
-
-At times, emergencies will bring down even the most robust, reliable software and systems. HA systems minimize the impact of these events, and can often recover automatically from component or even server failures.
-
-### How to achieve HA 
-A HA system should be able to quickly recover from any form of failure state to minimize interruption/outage for the end user. 
-
-### Best Practices for achieving HA 
-- Eliminate single point of failure ⭐ 
-- Ensure that all systems and data are backed up for simple recovery ⭐ 
-- Use load balancing to distribute application and network traffic across servers or other hardware. 
-- Continuously monitor the health of backend server
-- Distribute resources geographically in case of power outages or natural disasters. ⭐ 
-- Implement reliable crossover or failover In terms of storage, a redundant array of independent disks (RAID) or storage area network (SAN) are common approaches.
-- Set up a system that detects failures as soon as they occur.
-- Design system parts for high availability and test their functionality before implementation.
-
-### Difference between HA and Redundancy 
-**Redundancy is** a **hardware based approach**. On the other hand, implementing **HA** strategies nearly always **involves software**.⭐ 
-
-Redundancy alone cannot ensure HA. ⭐ A system also needs failure detectability mechanisms.
-
-## HA vs Fault Tolerance 
-**HA and Fault tolerance** both **refer to techniques** for delivering high levels of uptime (machine available & operational).⭐ 
-
-However, fault tolerant vs high availability strategies achieve that goal differently. ⭐ 
-
-## Fault Tolerance 
-  
-[more...](https://avinetworks.com/glossary/high-availability/)
 
 ## Basic Architecture of Azure
 
@@ -112,6 +75,41 @@ https://k21academy.com/microsoft-azure/az-104/az-104-region-availability-zone-av
 
 ## Availability options for Azure Virtual Machines
 https://docs.microsoft.com/en-us/azure/virtual-machines/availability
+
+## High Availability 
+High Availability (HA) describes systems that are dependable enough to operate continuously without failing. 
+
+### Why is HA important 
+To reduce interruptions and downtime, it is essential to be ready for unexpected events that can bring down servers. 
+
+At times, emergencies will bring down even the most robust, reliable software and systems. HA systems minimize the impact of these events, and can often recover automatically from component or even server failures.
+
+### How to achieve HA 
+A HA system should be able to quickly recover from any form of failure state to minimize interruption/outage for the end user. 
+
+### Best Practices for achieving HA 
+- Eliminate single point of failure ⭐ 
+- Ensure that all systems and data are backed up for simple recovery ⭐ 
+- Use load balancing to distribute application and network traffic across servers or other hardware. 
+- Continuously monitor the health of backend server
+- Distribute resources geographically in case of power outages or natural disasters. ⭐ 
+- Implement reliable crossover or failover In terms of storage, a redundant array of independent disks (RAID) or storage area network (SAN) are common approaches.
+- Set up a system that detects failures as soon as they occur.
+- Design system parts for high availability and test their functionality before implementation.
+
+### Difference between HA and Redundancy 
+**Redundancy is** a **hardware based approach**. On the other hand, implementing **HA** strategies nearly always **involves software**.⭐ 
+
+Redundancy alone cannot ensure HA. ⭐ A system also needs failure detectability mechanisms.
+
+## HA vs Fault Tolerance 
+**HA and Fault tolerance** both **refer to techniques** for delivering high levels of uptime (machine available & operational).⭐ 
+
+However, fault tolerant vs high availability strategies achieve that goal differently. ⭐ 
+
+## Fault Tolerance 
+  
+[more...](https://avinetworks.com/glossary/high-availability/)
 
 ## Terminology
 * ****
