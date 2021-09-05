@@ -1,6 +1,10 @@
 # Table of Content
 
-## Migrate an VM to another subnet
+## Migrate VM to Azure 
+On-premises VMs replicated to Azure must meet the Azure VM requirements summarized in this table. When Site Recovery runs a prerequisites check for replication, the check will fail if some of the requirements aren't met.
+
+ 
+## Migrate VM to another subnet
 Within a virtual network, it is trivially easy to move a Windows Server or Linux VM between subnets. Let us count the ways:
 
 - Azure portal
@@ -12,7 +16,7 @@ Within a virtual network, it is trivially easy to move a Windows Server or Linux
 
 > Reference: [R1](https://4sysops.com/archives/move-an-azure-vm-to-another-virtual-network-vnet/#migrate-an-azure-vm-to-another-subnet)
 
-## Migrate an VM between VNets
+## Migrate VM between VNets
 
 Suppose you had VNet1 is in RG1. VNet2 is in RG2. 
 
