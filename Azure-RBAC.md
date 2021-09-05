@@ -1,0 +1,13 @@
+# Table of Content
+
+## Overview 
+
+Azure role-based access control (Azure RBAC) helps you manage who has access to Azure resources, what they can do with those resources, and what areas they have access to.
+
+Azure RBAC is an authorization system built on Azure Resource Manager that provides fine-grained access management of Azure resources.
+
+### Azure built-in roles
+Azure RBAC has several Azure built-in roles that you can assign to users, groups, service principals (app/non-personal accounts), and managed identities.
+
+Role assignments are the way you control access to Azure resources. If the built-in roles don't meet the specific needs of your organization, you can create your own [Azure custom roles](https://docs.microsoft.com/en-us/azure/role-based-access-control/custom-roles). For information about how to assign roles, see Steps to assign an Azure role.
+
