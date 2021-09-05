@@ -25,7 +25,9 @@ Two Managed identity types:
 
 Managed Identity is tied to an Azure Resource and is Not User specific. 
 
-When Managed Identity service is created, its **Read-Only**. 
+Managed Identity is nothing but a wrapper on top of your service principals.
+
+When Managed Identity service is created, its **Read-Only**. It has Client_ID & Object_ID.
 
 See [Managed Identity](https://github.com/barialim/architecture/wiki/Azure-Security#using-azure-ad-managed-identity) for more info. 
 
