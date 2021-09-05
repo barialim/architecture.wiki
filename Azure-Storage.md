@@ -82,20 +82,6 @@ https://www.digitalocean.com/community/tutorials/understanding-database-sharding
 
 ## Database Partitioning 
 
-
-## Data Caching
-Caching is a mechanism to store frequently accessed data in a data store temporarily and retrieve this data for subsequent requests instead of extracting it from the original data source. ⭐ 
-
-This process improves the performance and availability of an application.
-
-Reading data from the database may be slower if it needs to execute complex queries. ⭐ 
-### Time to Live or TTL
-Time to live (TTL) is the time that an object is stored in a caching system before it’s deleted or refreshed.
-
-### Type of caching services
-- [Azure cache for Redis](https://github.com/barialim/architecture/wiki/Azure-cache-for-Redis)
-- [Azure Cosmos](https://github.com/barialim/architecture/wiki/Azure-Cosmos)
-
 ## Big Data Analytics Platform
 
 **Big data** is an extremely large volume of data and datasets that come in diverse forms and from multiple sources. 
@@ -118,18 +104,14 @@ On the other hand, you can have a distributed system that doesn’t involve much
 
 ### How big data analytics work
 
-### Databricks 
+## Storage Advanced Threat Protection (ATP)
+Advanced Threat Protection (ATP) for Azure Storage provides an additional layer of security intelligence that detects unusual and potentially harmful attempts to access or exploit storage accounts. This layer of protection allows you to protect and address concerns about potential threats to your storage accounts as they occur, without needing to be an expert in security.
 
-#### Databricks Use Case?
+❓ - Which two storage accounts should you identify?
 
-### Cloudera Data Platform
+🅰️ - Storage Threat Detection is available for the Blob Service.
 
-#### CDP Data Warehouse 
-
-#### CDP Data Hub
-
-- **Impala**:
-- **Perquet**: 
+> Reference: [R1](https://azure.microsoft.com/en-us/blog/advanced-threat-protection-for-azure-storage-now-in-public-preview/), [R2](https://azure.microsoft.com/en-us/updates/advanced-threat-protection-for-azure-storage-now-generally-available/)
 
 ## Terminology
 - **Geo-replication**: is a type of data storage replication where the same data is stored on a server in multiple distinct physical locations. 
