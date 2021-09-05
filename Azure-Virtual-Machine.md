@@ -14,7 +14,16 @@ See [migration options](https://docs.microsoft.com/en-us/azure/migrate/migrate-s
 - Agent-less 
 - Agent-based 
 
-See [VM requirements](https://docs.microsoft.com/en-us/azure/migrate/migrate-support-matrix-vmware-migration#vm-requirements-agentless) for migration using Azure Migrate.
+See [VM requirements](https://docs.microsoft.com/en-us/azure/migrate/migrate-support-matrix-vmware-migration#azure-vm-requirements) for migration using Azure Migrate.
+
+- BitLocker:               `Not supported`
+- Data disk count:         `<=64`
+- Data disk Size:          `<=32TB`
+- Disk Size:               `<=2TB OS disk for gen1 VM; <=4TB OS disk for gen2 VM`
+- Disk Limit:              `<=63 disk p/vm`
+- Disk Encryption:         `Not supported`
+- Shared disk cluster:     `Not supported`
+- NFS mount:               `Won't be replicated`
 
 ## Migrate VM to another subnet
 Within a virtual network, it is trivially easy to move a Windows Server or Linux VM between subnets. Let us count the ways:
