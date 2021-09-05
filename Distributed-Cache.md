@@ -1,10 +1,23 @@
-### What is distributed cache? 
+# Table of Content
+
+## Overview
+Caching is a mechanism to store frequently accessed data in a data store temporarily and retrieve this data for subsequent requests instead of extracting it from the original data source. ⭐ 
+
+This process improves the performance and availability of an application.
+
+Reading data from the database may be slower if it needs to execute complex queries. ⭐ 
+
+## What is distributed cache? 
 
 When caches stored in the local server, they are often stored in hardware such as RAM (Random-access memory) to take advantage of faster write/access time. It is entirely possible to store and retrieve disk data, which has a significantly slower response time compared to memory, but you may gain the benefit of having a lot more space than memory. Generally, caches are meant to be short-term memory storage meaning it strives to have a small and “limited” space which usually keeps track of most recently accessed items (LRU).
 
 When cache is called distributed cache, it means that each object is replicated among multiple independent machines/ cache nodes. 
+
+## Type of caching services
+- [Azure cache for Redis](https://github.com/barialim/architecture/wiki/Azure-cache-for-Redis)
+- [Azure Cosmos](https://github.com/barialim/architecture/wiki/Azure-Cosmos)
  
-### Caching Prerequisite 
+## Caching Prerequisite 
 Before even deciding on the caching layer, we need to ask ourselves the following question..
 
 - Which business use-cases in your system require **high throughput**, **fast response** or **low latency**? 
@@ -20,13 +33,13 @@ Before even deciding on the caching layer, we need to ask ourselves the followin
   * **Shared cache** - A shared cache is a cache which can be accessed by multiple cores. Since it is shared, each block in the cache is unique and therefore has a larger hit rate as there will be no duplicate blocks. However, data-access latency can increase as multiple cores try to access the same cache.
   * **Distributed cache** of **n** number of nodes - although deployed on a cluster of multiple nodes, offer a single logical view (and state) of the cache. In most cases, an object stored in a distributed cache cluster will reside on a single node in a distributed cache cluster. By means of a hashing algorithm, the cache engine can always determine on which node a particular key-value resides. Since there is always a single state of the cache cluster, it is never inconsistent.
 
-### Caching benefits 
+## Caching benefits 
 
 - **Decrease network costs**: content can be cached at various points in the network path between the content creator and content origin. When content is cached close to the consumer, request will not cause much additional activity beyond the cache. 
 - **Improve responsiveness**: - caching enables content to be retrieved faster because an entire network round trip is not necessary. Caches maintained close to the user, like the browser cache, can make this retrieval nearly instantaneous.
 - **Availability of content during network interruptions**: With certain policies, caching can be used to serve content to end users even when it may be unavailable for short periods of time from the origin servers.
 
-### Caching Strategy 
+## Caching Strategy 
 
 - **Cache-aside**: This is most commonly used caching strategy, where the cache sits on the side and the application directly talks to both the cache and the database.
 ![Cache-aside](https://github.com/barialim/architecture/blob/master/cache-aside.png)
@@ -44,7 +57,7 @@ Before even deciding on the caching layer, we need to ask ourselves the followin
 - **Write-Around**: Here, data is written directly to the database and only the data that is read makes it way into the cache.
 ![Write-around](https://github.com/barialim/architecture/blob/master/write-around)
 
-### Cache Eviction Policies 
+## Cache Eviction Policies 
 The idea here is, given a limit on the number of items to cache, how to choose the thing to evict that gives the best result.
 The following are a couple of practiced eviction policies. However, from my experience, it is best to come up with a strategy for your application.
 
@@ -55,3 +68,9 @@ The following are a couple of practiced eviction policies. However, from my expe
 - **Most Recently Used (MRU)**: This cache algorithm removes the most recently used items first. A MRU algorithm is good in situations in which the older an item is, the more likely it is to be accessed.
 
 - **Random Replacement (RR)**: Randomly selects a candidate item and discards it to make space when necessary (**Not very useful**)
+
+## Time to Live or TTL
+Time to live (TTL) is the time that an object is stored in a caching system before it’s deleted or refreshed.
+
+## Terminology
+- x
