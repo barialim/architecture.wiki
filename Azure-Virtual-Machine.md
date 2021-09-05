@@ -1,6 +1,19 @@
 # Table of Content
 
-## Moving VM from VNet1 to VNet
+## Migrate an VM to another subnet
+Within a virtual network, it is trivially easy to move a Windows Server or Linux VM between subnets. Let us count the ways:
+
+- Azure portal
+- Azure PowerShell
+- Azure CLI v2.0
+- Azure software development kits (SDKs)
+
+🅰️ - In the Azure portal, for example, browse to a virtual machine's virtual network interface card (vNIC) configuration blade. Once there, navigate to the IP configurations settings blade. The Subnet drop-down list box makes it easy to move between subnets within a single Vnet.
+
+> Reference: [R1](https://4sysops.com/archives/move-an-azure-vm-to-another-virtual-network-vnet/#migrate-an-azure-vm-to-another-subnet)
+
+REST API
+## Migrate an VM between VNets
 
 Suppose you had VNet1 is in RG1. VNet2 is in RG2. 
 
