@@ -1,9 +1,21 @@
 # Table of Content
 
-## Migrate VM to Azure 
-On-premises VMs replicated to Azure must meet the Azure VM requirements summarized in this table. When Site Recovery runs a prerequisites check for replication, the check will fail if some of the requirements aren't met.
+## Migrate VM to Azure using Azure Site Recovery
+On-premises VMs replicated to Azure must meet the Azure VM requirements summarized in [this table](https://docs.microsoft.com/en-us/azure/site-recovery/vmware-physical-azure-support-matrix#azure-vm-requirements). When Site Recovery runs a prerequisites check for replication, the check will fail if some of the requirements aren't met. 
 
- 
+See [VM requirements](https://docs.microsoft.com/en-us/azure/site-recovery/vmware-physical-azure-support-matrix#azure-vm-requirements) for migration using Azure Site Recovery.
+
+> NOTE: Microsoft recommend that you migrate machines to Azure using the Azure Migrate service. Azure Site Recovery is purpose built for Backup & Disaster Recovery. See Azure Migrate below.. ⭐ 
+
+## Migrate VM to Azure using Azure Migrate
+Azure Migrate is purpose-built for server migration. Azure Migrate provides a centralized hub for discovery, assessment and migration of on-premises machines to Azure.
+
+See [migration options](https://docs.microsoft.com/en-us/azure/migrate/migrate-support-matrix-vmware-migration#migration-options)
+- Agent-less 
+- Agent-based 
+
+See [VM requirements](https://docs.microsoft.com/en-us/azure/migrate/migrate-support-matrix-vmware-migration#vm-requirements-agentless) for migration using Azure Migrate.
+
 ## Migrate VM to another subnet
 Within a virtual network, it is trivially easy to move a Windows Server or Linux VM between subnets. Let us count the ways:
 
