@@ -124,6 +124,8 @@ Two Managed identity types:
 
 Managed Identity is tied to an Azure Resource and _**is Not User specific**_. 
 
+When Managed Identity service is created, its **Read-Only**. It has Client_ID & Object_ID.
+
 A common challenge for developers is the management of secrets and credentials to secure communication between different services. 
 
 Managed Identity can be used to perform secure authentication to any Cloud service while **maintaining NO Credentials** in your source code. 
