@@ -19,7 +19,7 @@ See [VM requirements](https://docs.microsoft.com/en-us/azure/migrate/migrate-sup
 - BitLocker:               `Not supported`
 - Data disk count:         `<=64`
 - Data disk Size:          `<=32TB`
-- Disk Size:               `<=2TB OS disk for gen1 VM; <=4TB OS disk for gen2 VM`
+- OS disk Size:            `<=2TB OS disk for gen1 VM; <=4TB OS disk for gen2 VM`
 - Disk Limit:              `<=63 disk p/vm`
 - Disk Encryption:         `Not supported`
 - Shared disk cluster:     `Not supported`
