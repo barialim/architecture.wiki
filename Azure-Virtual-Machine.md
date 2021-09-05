@@ -12,7 +12,6 @@ Within a virtual network, it is trivially easy to move a Windows Server or Linux
 
 > Reference: [R1](https://4sysops.com/archives/move-an-azure-vm-to-another-virtual-network-vnet/#migrate-an-azure-vm-to-another-subnet)
 
-REST API
 ## Migrate an VM between VNets
 
 Suppose you had VNet1 is in RG1. VNet2 is in RG2. 
