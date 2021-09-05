@@ -119,8 +119,8 @@ Managed Identity is nothing but a wrapper on top of your **service principals**.
 
 Two Managed identity types:
  
-- System-assigned 
-- User-assigned
+- System-assigned - It's tied to a Resource. So if resource goes away, this managed identity goes with it.
+- User-assigned - It's NOT tied to a Resource. It can be used by many resources.
 
 Managed Identity is tied to an Azure Resource and _**is Not User specific**_. 
 
