@@ -13,5 +13,19 @@ Role assignments are the way you control access to Azure resources. If the built
 
 For more info see [Link](https://docs.microsoft.com/en-us/azure/role-based-access-control/role-assignments-steps)
 
+## Managed Identity 
+Managed Identity is a Service Principal behind the scene. 
+
+Managed Identity is nothing but a **service principal**.
+
+Two Managed identity types:
+
+- System-assigned
+- User-assigned
+
+Managed Identity is tied to an Azure Resource and is Not User specific.
+
+See [Managed Identity](https://github.com/barialim/architecture/wiki/Azure-Security#using-azure-ad-managed-identity) for more info. 
+
 ## Terminology
 - x
