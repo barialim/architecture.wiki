@@ -20,10 +20,12 @@ Managed Identity is nothing but a **service principal**.
 
 Two Managed identity types:
 
-- System-assigned - It's tied to a Resource. So if resource goes away, this managed identity goes with it. 
-- User-assigned - It's NOT tied to a Resource. It can be used by many resources. 
+- System-assigned - It's tied to a Resource. So if resource goes away, this managed identity also goes with it. It's 1:1 relationship between 1 Managed Identity to 1 Resource.  
+- User-assigned - It's NOT tied to a Resource. It can be used by many resources. It's 1:* relationship between 1 Managed Identity to Many Resources.   
 
-Managed Identity is tied to an Azure Resource and is Not User specific.
+Managed Identity is tied to an Azure Resource and is Not User specific. 
+
+When Managed Identity is created, its **Read-Only**. 
 
 See [Managed Identity](https://github.com/barialim/architecture/wiki/Azure-Security#using-azure-ad-managed-identity) for more info. 
 
