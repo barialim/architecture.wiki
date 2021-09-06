@@ -1,13 +1,4 @@
 # Table of Content
-- [Azure Services to speed up your Application](#Azure-Services-to-speed-up-your-Application)
-  * [Options for Speeding your apps in Azure](#Options-for-Speeding-your-apps-in-Azure)
-- [Load Balancer](#Load-Balancer)
-  * [Load Balancer methods](#Load-Balancer-methods)
-  * [Load Balancer and Availability Zones](#Load-Balancer-and-Availability-Zones)
-- [Security](#security)
-  * [Azure Firewall vs NSG](#Azure-Firewall-vs-NSG)
-- [Traffic Manager](#Traffic-Manager)
-- [Terminology](#terminology)
 
 ## Azure Services to speed up your Application
 
@@ -25,6 +16,24 @@ In Azure there are a lot of services for **speeding up** your applications, and 
 ### How CDNs uses reverse proxy 
 https://www.imperva.com/learn/performance/reverse-proxy/
 
+## Traffic Management
+ 
+| Features | Load Balancer | Application Gateway | Traffic Manager | Front Door |
+| --- | --- | --- | --- | --- | 
+| Service | Network load Balancer | Web Traffic load balancer | DNS-based Traffic load balancer | Global application Delivery
+| OSI Layer |  4 (TCP/UDB) | 7 (HTTP/s) |  7 (DNS) | 7 (HTTP/s) |
+| Type | Internal/Public | Standard & WAF | - | Standard & Premium |
+| Routing | IP-based | Path-based | Performance, Weighted, Priority, Geographic | Latency, Priority, Weighted, Session |
+| Global/Regional Service | Global | Regional | Global | Global |
+| Recommended traffic | Non-HTTP(s) | HTTP(s) | Non-HTTP(s) | HTTP(s) |
+| SSL Offloading/Termination | - | Supported | - | Supported |
+| Web Application Firewall | - | Supported | - | Supported |
+| Sticky Session | Supported | Supported | - | Supported |
+| VNet Peering | Supported | Supported | - | - |
+| SKU | Basic & Standard | Standard & [WAF](#WAF-on-Application-Gateway) (v1&2) | - | Standard & Premium |  
+| Redundancy | Zone redundant & ZOnal | Zone redundant | Resilient to regional failure | Resilient to regional failures |
+| Endpoint Monitoring | Health probes | Health probes | HTTP/S GET requests | Health prob |
+
 ## Azure Application Gateway 
 Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) load balancing and route traffic based on the incoming URL path. 
 
@@ -36,9 +45,13 @@ Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) 
 - application gateway 
 - URL-based gateway 
 
-Reference: https://docs.microsoft.com/en-us/azure/application-gateway/overview
+### Main features
+- SSL offloading: Delegate certificate management to Azure 
+
+> Reference: [R1](https://docs.microsoft.com/en-us/azure/application-gateway/overview)
 
 ## Azure Load Balancer
+
 Azure load balancer operates at the transport layer (OSI layer 4 - TCP and UDP) load balancing and route traffic based on source IP address and port, to a destination IP address and port.
 
 ![Azure load balancer](https://avinetworks.com/wp-content/uploads/2018/08/hardware-load-balancer-diagram-2.png)
@@ -52,7 +65,10 @@ Load balancer distributes inbound flows that arrive at the load balancer's front
 - transport load balancer 
 - hardware load balancer
 
-Reference: https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+### Main features 
+- SSL offloading NOT supported
+
+> Reference: [R1](https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-overview)
  
 ### Type of Load Balancers
 ![Internal & Public Lbers](https://github.com/barialim/architecture/blob/master/azure-internal-public-lbers.png)
@@ -71,7 +87,7 @@ Internal load balancers are used to load balance traffic inside a virtual networ
 
 Figure: Balancing multi-tier applications by using both public and internal Load Balancer
 
-### Load Balancer methods 
+### Methods 
 - **Global Availability**<br/>
   Basically the way this method works is that it looks at the virtual servers in the pool.<br/> 
   Say there’s virtual server “**A**” and virtual server “**B**” (**“A” being the first option**).  If both of these options are passing healthchecks and are available, ALL traffic would go to “A” until the healthcheck fails to “A”.  If “A” fails, all traffic would go to “B” virtual server until “A” becomes available again.
@@ -88,9 +104,6 @@ Figure: Balancing multi-tier applications by using both public and internal Load
 ### Load Balancer and Availability Zones
 see here: https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-availability-zones#zonal
 
-## Security 
-https://docs.microsoft.com/en-us/azure/security/benchmarks/security-control-network-security
-
 ### Azure Firewall vs NSG
 https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
 https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security-firewall-vs-nsg.aspx
@@ -101,6 +114,20 @@ It's for external traffic from public internet.
 ### What type of traffic can be routed to TM 
 See: https://docs.microsoft.com/en-us/azure/traffic-manager/traffic-manager-faqs#what-types-of-traffic-can-be-routed-using-traffic-manager
 For internal cross-region traffic, see: [Azure Cross-region load balancer](https://docs.microsoft.com/en-us/azure/load-balancer/cross-region-overview)
+
+## Difference between Traffic Manager & Frontdoor
+When choosing a global load balancer between Traffic Manager and Azure Front Door for global routing, you should consider what’s similar and what’s different about the two services. Both services provide
+- Multi-geo redundancy: If one region goes down, traffic seamlessly routes to the closest region without any intervention from the application owner.
+- Closest region routing: Traffic is automatically routed to the closest region
+
+> Reference: [R1](https://medium.com/awesome-azure/azure-difference-between-traffic-manager-and-front-door-service-in-azure-4bd112ed812f)
+Endpoint Monitoring
+## WAF on Application Gateway 
+Azure Web Application Firewall (WAF) on Azure Application Gateway provides centralized protection of your web applications from common exploits and vulnerabilities. Web applications are increasingly targeted by malicious attacks that exploit commonly known vulnerabilities. SQL injection and cross-site scripting are among the most common attacks.
+
+![Azure WAF Diagram](https://docs.microsoft.com/en-us/azure/web-application-firewall/media/ag-overview/waf1.png)
+
+> Reference: [R1](https://docs.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview)
 
 ## Terminology 
 * **Bandwidth Throttling**: is when your internet provider deliberately slowing down your internet possibly after customer reaches its monthly data limit.  
