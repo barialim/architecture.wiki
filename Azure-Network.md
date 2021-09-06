@@ -104,10 +104,6 @@ Figure: Balancing multi-tier applications by using both public and internal Load
 ### Load Balancer and Availability Zones
 see here: https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-availability-zones#zonal
 
-### Azure Firewall vs NSG
-https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
-https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security-firewall-vs-nsg.aspx
-
 ## Traffic Manager
 It's for external traffic from public internet. 
 
@@ -122,12 +118,17 @@ When choosing a global load balancer between Traffic Manager and Azure Front Doo
 
 > Reference: [R1](https://medium.com/awesome-azure/azure-difference-between-traffic-manager-and-front-door-service-in-azure-4bd112ed812f)
 Endpoint Monitoring
+
 ## WAF on Application Gateway 
 Azure Web Application Firewall (WAF) on Azure Application Gateway provides centralized protection of your web applications from common exploits and vulnerabilities. Web applications are increasingly targeted by malicious attacks that exploit commonly known vulnerabilities. SQL injection and cross-site scripting are among the most common attacks.
 
 ![Azure WAF Diagram](https://docs.microsoft.com/en-us/azure/web-application-firewall/media/ag-overview/waf1.png)
 
 > Reference: [R1](https://docs.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview)
+
+## Azure Firewall vs NSG
+https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
+https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security-firewall-vs-nsg.aspx
 
 ## Terminology 
 * **Bandwidth Throttling**: is when your internet provider deliberately slowing down your internet possibly after customer reaches its monthly data limit.  
