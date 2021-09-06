@@ -14,7 +14,7 @@ In Azure there are a lot of services for **speeding up** your applications, and 
 - **Azure Front Door**: which you can put in **Front of your application**, and can guide your user to your applications; kind of similar to Azure TM but on a different level. Azure FD uses **HTTP(s) stack**, whereas, Azure TM uses **DNS** and other protocols aswell.
 
 ### How CDNs uses reverse proxy 
-https://www.imperva.com/learn/performance/reverse-proxy/
+> Reference: [R1](https://www.imperva.com/learn/performance/reverse-proxy/)
 
 ## Traffic Management
  
@@ -117,7 +117,6 @@ When choosing a global load balancer between Traffic Manager and Azure Front Doo
 - Closest region routing: Traffic is automatically routed to the closest region
 
 > Reference: [R1](https://medium.com/awesome-azure/azure-difference-between-traffic-manager-and-front-door-service-in-azure-4bd112ed812f)
-Endpoint Monitoring
 
 ## WAF on Application Gateway 
 Azure Web Application Firewall (WAF) on Azure Application Gateway provides centralized protection of your web applications from common exploits and vulnerabilities. Web applications are increasingly targeted by malicious attacks that exploit commonly known vulnerabilities. SQL injection and cross-site scripting are among the most common attacks.
