@@ -76,12 +76,10 @@ Load balancer distributes inbound flows that arrive at the load balancer's front
 #### Public 
 A public load balancer can provide outbound connections for virtual machines (VMs) inside your virtual network.
 
-It simply means, opening a public gateway via public IP address to your private IP address. 
+It simply means, opening a public gateway via public IP address to your private IP address.  Public Load Balancers are used to load balance internet traffic to your VMs.
  
 #### Internal 
-Directs traffic only to the resources that are inside an Azure Virtual Network or that uses a VPN to access Azure Virtual Network. 
-
-Internal load balancers are used to load balance traffic inside a virtual network. A load balancer frontend can be accessed from an on-premises network in a hybrid scenario.
+An internal (or private) load balancer is used where private IPs are needed at the frontend only. Internal load balancers are used to load balance traffic inside a virtual network. A load balancer frontend can be accessed from an on-premises network in a hybrid scenario.
 
 ![multi-tier app using both lbers](https://docs.microsoft.com/en-us/azure/load-balancer/media/load-balancer-overview/load-balancer.svg)
 
@@ -117,6 +115,16 @@ When choosing a global load balancer between Traffic Manager and Azure Front Doo
 - Closest region routing: Traffic is automatically routed to the closest region
 
 > Reference: [R1](https://medium.com/awesome-azure/azure-difference-between-traffic-manager-and-front-door-service-in-azure-4bd112ed812f)
+
+## Difference between Azure Load Balancer and Application Gateway
+Azure Load Balancer works with traffic at Layer 4.
+Application Gateway works with Layer 7 traffic, and specifically with HTTP/S (including WebSockets).
+
+Application Gateway is purpose built for URI-path-based routing or host header. It can be used to do TLS/SSL termination; saving some of processing load needed to encrypt and decrypt said traffic. However, sometimes unencrypted communication to the servers is not acceptable because of security requirements, compliance requirements, or application may only accept a secure connection. In these situations, Application Gateway also supports end-to-end TLS/SSL encryption.
+
+Application Load balancer is purpose built for distributing load (incoming network traffic) across a group of backend resources or servers. Azure Load Balancer distributes inbound flows that arrive at the load balancer’s front end to backend pool instances. These flows are according to configured load balancing rules and health probes. The backend pool instances can be Azure Virtual Machines or instances in a virtual machine scale set.
+
+> Reference: [R1](https://medium.com/awesome-azure/azure-difference-between-azure-load-balancer-and-application-gateway-9a6019c23840)
 
 ## WAF on Application Gateway 
 Azure Web Application Firewall (WAF) on Azure Application Gateway provides centralized protection of your web applications from common exploits and vulnerabilities. Web applications are increasingly targeted by malicious attacks that exploit commonly known vulnerabilities. SQL injection and cross-site scripting are among the most common attacks.
