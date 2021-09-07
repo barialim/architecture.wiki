@@ -57,7 +57,7 @@ Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) 
 
 Azure load balancer operates at the transport layer (OSI layer 4 - TCP and UDP) load balancing and route traffic based on source IP address and port, to a destination IP address and port.
 
-![Azure load balancer](https://avinetworks.com/wp-content/uploads/2018/08/hardware-load-balancer-diagram-2.png)
+![Azure load balancer](https://github.com/barialim/architecture/blob/master/azure-network-load-balancer.png)
 
 Load balancer distributes inbound flows that arrive at the load balancer's front end to backend pool instances. These flows are according to configured load-balancing rules and health probes. The backend pool instances can be Azure Virtual Machines or instances in a virtual machine scale set.
 
