@@ -46,7 +46,10 @@ Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) 
 - URL-based gateway 
 
 ### Main features
-- SSL offloading: Delegate certificate management to Azure 
+- It's URI-path-based (i.e. /image) routing traffic service 
+- It's routes traffic over HTTP/s protocol 
+- It include [WAF](#WAF-on-Application-Gateway) that protects your workload from common exploits like SQL injection attacks or cross-site scripting attacks, to name a few.
+- It support TLS termination/offloading between AGW & backend server to save some processing load needed to encrypt and decrypt traffic at AGW layer. 
 
 > Reference: [R1](https://docs.microsoft.com/en-us/azure/application-gateway/overview)
 
@@ -67,6 +70,10 @@ Load balancer distributes inbound flows that arrive at the load balancer's front
 
 ### Main features 
 - SSL offloading NOT supported
+- It's TCP/UDP load balancing & port forwarding engine.
+- Route traffic based on source IP address & port to destination IP address and port. 
+- It's high performance, low-latency L4 Load balancing service for (in/outbound) for all TCP & UDP protocols.
+- It's fast and built to handle millions of requests per second while ensuring your solution is highly available. It is zone-redundant, ensuring high availability across Availability Zones.
 
 > Reference: [R1](https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-overview)
  
