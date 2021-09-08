@@ -151,11 +151,14 @@ It uses [Microsoft Global Edge Network](https://docs.microsoft.com/en-us/azure/n
 - Content Delivery Network web acceleration Platform
 
 ## Main features 
+- Active probing; as soon as one of backend goes down, the failover is instantance 
 - It offers CPU-intensive TLS/SSL termination/offloading at the edge close to users to save some processing load needed to encrypt and decrypt traffic. 
 - Global HTTP load-balancing with instant failover 
 - It include [WAF](#WAF-on-Application-Gateway) that protects your workload from common exploits like SQL injection attacks or cross-site scripting attacks, to name a few.
 - Single platform for static and dynamic acceleration
 - Built-in intelligent security to protect your apps and content
+
+> Reference: [R1](https://youtu.be/HVYaRyoAWvg)
 
 ## Difference between Traffic Manager & Frontdoor
 When choosing a global load balancer between Traffic Manager and Azure Front Door for global routing, you should consider what’s similar and what’s different about the two services. Both services provide
