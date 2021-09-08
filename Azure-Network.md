@@ -33,6 +33,7 @@ In Azure there are a lot of services for **speeding up** your applications, and 
 | SKU | Basic & Standard | Standard & [WAF](#WAF-on-Application-Gateway) (v1&2) | - | Standard & Premium |  
 | Redundancy | Zone redundant & ZOnal | Zone redundant | Resilient to regional failure | Resilient to regional failures |
 | Endpoint Monitoring | Health probes | Health probes | HTTP/S GET requests | Health prob |
+| Pricing | Standard Load Balancer – charged based on the number of rules and processed data.  | Charged based on Application Gateway type, processed data, outbound data transfers, and SKU. | Charged per DNS queries, health checks, measurements, and processed data points. | Charged based on outbound/inbound data transfers, and incoming requests from client to Front Door POPs. |
 
 ## Azure Application Gateway 
 Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) load balancing and route traffic based on the incoming URL path. 
@@ -204,4 +205,4 @@ https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security
 * **Bandwidth Throttling**: is when your internet provider deliberately slowing down your internet possibly after customer reaches its monthly data limit.  
   * How to stop throttling: use VPN as it encrypt your online activities/traffic. This way your Internet Service Provider (ISP) will not be able to see your encrypted traffic, and it cannot be discriminated.
   * [API Gateway Throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html): Some API Gateways provide **throttling filters** to throttle request to your backend API to limit the number of request at a specific period of time to prevent your API from being overwhelmed by too many requests. 
- 
+* Point-of-Presence (POP): is like a hub that sits between Azure Front Door & your backend application pool to speed your request. See [R1](https://www.rahisystems.com/blog/pop-point-of-presence-micro-data-centers/)
