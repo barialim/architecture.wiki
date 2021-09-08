@@ -73,7 +73,7 @@ Load balancer distributes inbound flows that arrive at the load balancer's front
 
 ### Main features 
 - SSL offloading NOT supported
-- It's TCP/UDP load balancing & port forwarding engine.
+- It's Regional TCP/UDP load balancing & port forwarding engine.
 - Route traffic based on source IP address & port to destination IP address and port. 
 - It's high performance, low-latency L4 Load balancing service for (in/outbound) for all TCP & UDP protocols.
 - It's fast and built to handle millions of requests per second while ensuring your solution is highly available. It is zone-redundant, ensuring high availability across Availability Zones.
