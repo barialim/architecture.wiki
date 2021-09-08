@@ -18,7 +18,7 @@ In Azure there are a lot of services for **speeding up** your applications, and 
 
 ## Traffic Management
 
-| Features | [Load Balancer](#Azure-load-balancer) | [Application Gateway](#Azure-application-gateway) | [Traffic Manager](#Traffic-manager) | [Front Door](#Front-door) |
+| Features | [Load Balancer](#Azure-load-balancer) | [Application Gateway](#Azure-application-gateway) | [Traffic Manager](#Azure-Traffic-manager) | [Front Door](#Azure-Front-door) |
 | --- | --- | --- | --- | --- | 
 | Service | Network load Balancer | Web Traffic load balancer | DNS-based Traffic load balancer | Global application Delivery
 | OSI Layer |  4 (TCP/UDB) | 7 (HTTP/s) |  7 (DNS) | 7 (HTTP/s) |
