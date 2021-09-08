@@ -17,7 +17,7 @@ In Azure there are a lot of services for **speeding up** your applications, and 
 > Reference: [R1](https://www.imperva.com/learn/performance/reverse-proxy/)
 
 ## Traffic Management
- 
+
 | Features | Load Balancer | Application Gateway | Traffic Manager | Front Door |
 | --- | --- | --- | --- | --- | 
 | Service | Network load Balancer | Web Traffic load balancer | DNS-based Traffic load balancer | Global application Delivery
@@ -49,7 +49,7 @@ Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) 
 - It's URI-path-based (i.e. /image) routing traffic service 
 - It's routes traffic over HTTP/s protocol 
 - It include [WAF](#WAF-on-Application-Gateway) that protects your workload from common exploits like SQL injection attacks or cross-site scripting attacks, to name a few.
-- It support TLS termination/offloading between AGW & backend server to save some processing load needed to encrypt and decrypt traffic at AGW layer. 
+- It offers CPU-intensive TLS termination/offloading between AGW & backend server to the gateway to save some processing load needed to encrypt and decrypt traffic. 
 
 > Reference: [R1](https://docs.microsoft.com/en-us/azure/application-gateway/overview)
 
@@ -57,11 +57,13 @@ Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) 
 
 Azure load balancer operates at the transport layer (OSI layer 4 - TCP and UDP) load balancing and route traffic based on source IP address and port, to a destination IP address and port.
 
+> Google definition of Load balancer: "Load balancing is a practice of distributing traffic across more than one server to improve performance & availability". 
+
 ![Azure load balancer](https://github.com/barialim/architecture/blob/master/azure-network-load-balancer.png)
 
 Load balancer distributes inbound flows that arrive at the load balancer's front end to backend pool instances. These flows are according to configured load-balancing rules and health probes. The backend pool instances can be Azure Virtual Machines or instances in a virtual machine scale set.
 
-> ✅ For example: 
+> ✅ For example: it provide outbound connections for virtual machines inside your virtual network by translating their private IP addresses to public IP addresses.
 
 ### Other names
 - network traffic load balancer 
@@ -93,28 +95,67 @@ An internal (or private) load balancer is used where private IPs are needed at t
 Figure: Balancing multi-tier applications by using both public and internal Load Balancer
 
 ### Methods 
-- **Global Availability**<br/>
-  Basically the way this method works is that it looks at the virtual servers in the pool.<br/> 
-  Say there’s virtual server “**A**” and virtual server “**B**” (**“A” being the first option**).  If both of these options are passing healthchecks and are available, ALL traffic would go to “A” until the healthcheck fails to “A”.  If “A” fails, all traffic would go to “B” virtual server until “A” becomes available again.
 
-- **Round Robin**<br/>
-  Round Robin distributes requests by going down the list, top to bottom, of pool members, distributing connections evenly on **all members** (servers)
+#### Global Availability
 
-- **Topology**<br/>
-  The GTM distributes DNS requests using **proximity based load balancing**. This is determined by comparing location information in the DNS message to the topology records configured in a topology statement.
+Basically the way this method works is that it looks at the virtual servers in the pool. Say there’s virtual server “**A**” and virtual server “**B**” (**“A” being the first option**).  If both of these options are passing healthchecks and are available, ALL traffic would go to “A” until the healthcheck fails to “A”.  If “A” fails, all traffic would go to “B” virtual server until “A” becomes available again.
 
-- **Weight Round Robin**<br/>
-  Weight Round Robin "**also known as RATIO**". With this method you assign ratios to servers depending on their ability to perform.  You could have 2 servers that perform really well that may take on twice as many connections and 2 servers that don’t do well take on half as much.  This keeps servers that can’t handle the loads needed from getting overwhelmed.
+#### Round Robin
+
+Round Robin distributes requests by going down the list, top to bottom, of pool members, distributing connections evenly on **all members** (servers)
+
+#### Topology
+
+The GTM distributes DNS requests using **proximity based load balancing**. This is determined by comparing location information in the DNS message to the topology records configured in a topology statement.
+
+#### Weight Round Robin
+
+Weight Round Robin "**also known as RATIO**". With this method you assign ratios to servers depending on their ability to perform.  You could have 2 servers that perform really well that may take on twice as many connections and 2 servers that don’t do well take on half as much.  This keeps servers that can’t handle the loads needed from getting overwhelmed.
 
 ### Load Balancer and Availability Zones
-see here: https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-availability-zones#zonal
 
-## Traffic Manager
-It's for external traffic from public internet. 
+For info see [Link](https://docs.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-availability-zones#zonal)
+
+## Azure Traffic Manager
+
+Before I start explaining what is Azure Traffic Manager, you must understand what is Load balancing? 
+> Google definition of Load balancer: "Load balancing is a practice of distributing traffic across more than one server to improve performance & availability". 
+
+Azure Traffic Manager is a [DNS-based](#Terminology) (uses DNS to distribute traffic across several servers) traffic load balancer while still provide HA and responsiveness. Traffic manager is purpose built for distributing public/external facing traffic to your backend application instances/services (referred to as Endpoints in the context of TM) deployed globally. 
+
+Traffic Manager uses DNS to direct the client requests to the appropriate service endpoint (application instance) based on [traffic-routing methods](#methods) & health of the endpoints (Command `nslookup DNS name` to return whether service endpoint is healthy??).  
+
+### Other names
+- DNS-based load balancer
+- Global load balancer 
+- Endpoints-based load balancer
+- Internet-facing load balancer 
+
+### Main feature   
+- It's high performant with low-latency - users are directed to the **closest** endpoint in terms of the lowest network latency. 
+- It's for external traffic from public internet to your cross-region application backend pool.  
 
 ### What type of traffic can be routed to TM 
 See: https://docs.microsoft.com/en-us/azure/traffic-manager/traffic-manager-faqs#what-types-of-traffic-can-be-routed-using-traffic-manager
 For internal cross-region traffic, see: [Azure Cross-region load balancer](https://docs.microsoft.com/en-us/azure/load-balancer/cross-region-overview)
+
+> Reference: [R1](https://docs.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview), [Reference Multi-region Architecture](https://docs.microsoft.com/en-us/azure/architecture/high-availability/reference-architecture-traffic-manager-application-gateway)
+
+## Azure Front Door
+Azure Front Door is HTTP(s)-based HA and scalable secure cloud ADN/CDN web application acceleration service. It helps to accelerate web traffic by providing single entry point to your globally distributed backend application pool with near real-time failover. It also offers a Global HTTP load-balancing capabilities with instant failover. 
+
+It uses [Microsoft Global Edge Network](https://docs.microsoft.com/en-us/azure/networking/microsoft-global-network) (Azure private network connecting all DCs across the global) to ensure that traffic always remain inside the Microsoft Global Network. 
+
+## Other names 
+- Application Delivery Network web acceleration Platform 
+- Content Delivery Network web acceleration Platform
+
+## Main features 
+- It offers CPU-intensive TLS/SSL termination/offloading at the edge close to users to save some processing load needed to encrypt and decrypt traffic. 
+- Global HTTP load-balancing with instant failover 
+- It include [WAF](#WAF-on-Application-Gateway) that protects your workload from common exploits like SQL injection attacks or cross-site scripting attacks, to name a few.
+- Single platform for static and dynamic acceleration
+- Built-in intelligent security to protect your apps and content
 
 ## Difference between Traffic Manager & Frontdoor
 When choosing a global load balancer between Traffic Manager and Azure Front Door for global routing, you should consider what’s similar and what’s different about the two services. Both services provide
@@ -131,6 +172,13 @@ Application Gateway is purpose built for URI-path-based routing or host header. 
 
 Application Load balancer is purpose built for distributing load (incoming network traffic) across a group of backend resources or servers. Azure Load Balancer distributes inbound flows that arrive at the load balancer’s front end to backend pool instances. These flows are according to configured load balancing rules and health probes. The backend pool instances can be Azure Virtual Machines or instances in a virtual machine scale set.
 
+## Summary of Traffic Management 
+- Application Load balancer: Global TCP & UDP based network load balancer `Source IP & Port` ▶️  -> `Destination IP & Port`
+- Application Gateway: Regional HTTP(s)-based or URI-path-based web traffic load balancer `/image` ▶️  -> `/image`
+- Traffic Manager: Global DNS-based load balancer
+- Front Door : Global HTTPs-based application A/CDN (Application/Content Delivery Network) service that helps to accelerate web traffic by providing single entry point to your globally distributed backend application pool with near real-time failover.  
+
+
 > Reference: [R1](https://medium.com/awesome-azure/azure-difference-between-azure-load-balancer-and-application-gateway-9a6019c23840)
 
 ## WAF on Application Gateway 
@@ -145,6 +193,11 @@ https://darawtechie.com/2019/09/05/azure-firewall-vs-network-security-group-nsg/
 https://social.technet.microsoft.com/wiki/contents/articles/53658.azure-security-firewall-vs-nsg.aspx
 
 ## Terminology 
+* **DNS**: is often referred to as the Internet's phonebook bc it translates websites domains (like google.com) into a long numerical IP address.
+* *DNS Server**: stores and translate domain names (like google.com) into a numerical IP address.  
+* **IP Address**: is a numerical label server use to identify websites and any device connected to the Internet. See DNS resolution..
+* **DNS resolution**: is the process which domain names are translated to IP addresses. In DNS-resolution, an Internet user's browser contacts a DNS server to request the destination website's correct IP address. The act of requesting an IP address from a domain is called a DNS query.
+* **DNS-based load balancing**: It does this by providing different IP addresses in response to DNS queries. Load balancers can use various methods or rules for choosing which IP address to share in response to a DNS query. One of the most common DNS load balancing techniques is called round-robin DNS. For more info see [Link](https://www.cloudflare.com/learning/performance/what-is-dns-load-balancing/)
 * **Bandwidth Throttling**: is when your internet provider deliberately slowing down your internet possibly after customer reaches its monthly data limit.  
   * How to stop throttling: use VPN as it encrypt your online activities/traffic. This way your Internet Service Provider (ISP) will not be able to see your encrypted traffic, and it cannot be discriminated.
   * [API Gateway Throttling](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html): Some API Gateways provide **throttling filters** to throttle request to your backend API to limit the number of request at a specific period of time to prevent your API from being overwhelmed by too many requests. 
