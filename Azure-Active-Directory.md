@@ -35,6 +35,7 @@ The User Principal Name (UPN) suffix is part of the logon name in AD. When you c
 > For example: your local domain name is `contoso.local` and you want to create a new user. The user that you want to create is `Bariali Mahmood`. The standard in the organization for creating new users is **"first.lastnam"**. The logon name will be `bariali.mahmood@contoso.local`.
 
 ❓  What if you want it to be `bariali.mahmood@contoso.com`?
+
 🅰️ Let's understand before I tell you [how to add UPN suffix](https://www.alitajran.com/add-upn-suffix-in-active-directory/#h-add-upn-in-active-directory-with-gui) using GUI/Powershell...
 
 > Why do you need a UPN suffix?
@@ -44,3 +45,14 @@ The User Principal Name (UPN) suffix is part of the logon name in AD. When you c
 - New software that requires the users UPN to match the user’s email address
 
 > Reference: [R1](https://www.alitajran.com/add-upn-suffix-in-active-directory/)
+
+### Synchronize specific users with particular UPN suffix
+❓You manage an Active Directory domain named contoso.local.
+   
+  You install Azure AD Connect and connect to an Azure Active Directory (Azure AD) tenant named contoso.com without syncing any accounts.
+   
+  You need to ensure that only users who have a UPN suffix of `contoso.com` in the `contoso.local` domain sync to Azure AD.
+
+🅰️ Solution: Instead use [Synchronization Rules Editor](https://docs.microsoft.com/en-us/azure/active-directory/hybrid/how-to-connect-create-custom-sync-rule) in AD Connect to create a synchronization rule. Filtering what objects are synched to Azure AD is a common request as there're many instances where filtering by `OU` just doesn't cut it. One option is to filter users by their UPN suffix so that only users with the PUBLIC **FQDN** as their UPN suffix are synched to Azure AD `(e.g. bariali.mahmood@contoso.com would be synced while james.spark@contoso.local would not).
+
+> Reference: [R1](https://www.youtube.com/watch?v=zYy0KAZBLQ0), [R2](https://docs.microsoft.com/en-us/azure/active-directory/hybrid/how-to-connect-sync-configure-filtering#outbound-filtering)
