@@ -16,7 +16,7 @@ Microsoft Intune
 Microsoft Dynamics 365
 When a company or organization signs up to use one of these offerings, they are assigned a default directory, an instance of Azure AD. 
 
-- Reference - https://docs.microsoft.com/en-us/learn/modules/manage-users-and-groups-in-aad/2-create-aad
+> Reference: [R1](https://docs.microsoft.com/en-us/learn/modules/manage-users-and-groups-in-aad/2-create-aad)
 
 ## Enterprise State Roaming
 Enterprise State Roaming (ESR) provides users with a unified experience across their Windows devices and reduces the time needed for configuring a new device.
@@ -27,5 +27,20 @@ Enterprise State Roaming (ESR) provides users with a unified experience across t
 
 > If User2 modifies the desktop background on Computer1, User2 will not have the modified background when he is signed in to Computer2. ESR is not enabled for User2 (or for Group2, which User2 is member of). This means that if User2 performs customization at one computer, those customizations will not roam and will not be used when User2 signs in to a different computer. 
 
-- Reference - https://docs.microsoft.com/en-us/azure//////active-directory/devices/enterprise-state-roaming-overview
+> Reference: [R1](https://docs.microsoft.com/en-us/azure//////active-directory/devices/enterprise-state-roaming-overview)
 
+## User Principal Name (UPN) suffix
+The User Principal Name (UPN) suffix is part of the logon name in AD. When you create a new account, by default it will use the DNS name of your AD domain. 
+
+> For example: your local domain name is `contoso.local` and you want to create a new user. The user that you want to create is `Bariali Mahmood`. The standard in the organization for creating new users is **"first.lastnam"**. The logon name will be `bariali.mahmood@contoso.local`.
+
+❓  What if you want it to be `bariali.mahmood@contoso.com`?
+🅰️ Let's understand before I tell you [how to add UPN suffix](https://www.alitajran.com/add-upn-suffix-in-active-directory/#h-add-upn-in-active-directory-with-gui) using GUI/Powershell...
+
+> Why do you need a UPN suffix?
+
+- Implementing Office 365 in the organization
+- The internal domain is a `contoso.local` and you want users to log in with `contoso.com` domain
+- New software that requires the users UPN to match the user’s email address
+
+> Reference: [R1](https://www.alitajran.com/add-upn-suffix-in-active-directory/)
