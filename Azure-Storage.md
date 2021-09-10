@@ -113,6 +113,17 @@ Advanced Threat Protection (ATP) for Azure Storage provides an additional layer 
 
 > Reference: [R1](https://azure.microsoft.com/en-us/blog/advanced-threat-protection-for-azure-storage-now-in-public-preview/), [R2](https://azure.microsoft.com/en-us/updates/advanced-threat-protection-for-azure-storage-now-generally-available/)
 
+## Distributed Transaction 
+❓ - You have an app named App1 that uses data from two on-premises Microsoft SQL Server databases named DB1 and DB2.
+You plan to move DB1 and DB2 to Azure.
+
+You need to implement Azure services to host DB1 and DB2. The solution must support server-side transactions across DB1 and DB2.
+🅰️ - You deploy DB1 and DB2 to SQL Server on an Azure virtual machine.
+
+When both the database management system and client are under the same ownership (e.g. when SQL Server is deployed to a virtual machine), transactions are available and the lock duration can be controlled.
+
+> Reference: [R1](https://docs.particular.net/nservicebus/azure/understanding-transactionality-in-azure)
+
 ## Terminology
 - **Geo-replication**: is a type of data storage replication where the same data is stored on a server in multiple distinct physical locations. 
   ![geo-replication](https://github.com/barialim/architecture/blob/master/geo-replication.png) 
