@@ -44,7 +44,8 @@ Azure Application Gateway operate at the application layer (OSI layer 7 - HTTP) 
 
 ### Other names
 - application gateway 
-- URL-based gateway 
+- URL-based gateway
+- Regional gateway
 
 ### Main features
 - It's URI-path-based (i.e. /image) routing traffic service 
