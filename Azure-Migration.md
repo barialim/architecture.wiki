@@ -6,8 +6,8 @@
   * [Stage 3: Optimize](#stage-3--optimize)
   * [Stage 4: Secure and Manage](#stage-4--secure-and-manage)
 - [Azure Migration Strategy](#azure-migration-strategy)
-  * [Rehost (Lift and Shift)](#rehost--lift-and-shift-)
-  * [Refactor (Repackage)](#refactor--repackage-)
+  * [Rehost](#rehost)
+  * [Refactor](#refactor)
   * [Rearchitect](#rearchitect)
   * [Rebuild](#rebuild)
 - [Azure Data Migration Services](#azure-data-migration-services)
@@ -16,7 +16,6 @@
 - [Terminology](#terminology)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 ## Overview
 Azure Migration service is Azure's central hub for your Cloud migration projects. 
@@ -80,8 +79,8 @@ When planning your migration, **it is worth considering the pros and cons of the
 
 Depending on which of these models you pick will determine your entire Azure migration strategy.
 
-### Rehost (Lift and Shift)
-Moving applications from the on-premise environment to the cloud with **no changes to the underlying application**. Our [blog about lift and shift](https://cloud.netapp.com/blog/what-is-a-lift-and-shift-cloud-migration) provides more information on how it compares to other methods, as well as some of the tools that can be useful for rehosting.
+### Rehost
+Also referred to as Lift & Shift, which means, moving applications from the on-premise environment to the cloud with **no changes to the underlying application**. Our [blog about lift and shift](https://cloud.netapp.com/blog/what-is-a-lift-and-shift-cloud-migration) provides more information on how it compares to other methods, as well as some of the tools that can be useful for rehosting.
 
 - **Suitable for**: Legacy migrations, teams with limited cloud or Azure skills.<b />
 - **Pros**: Smaller risk of breaking the application, faster and easier migration.<b />
@@ -89,8 +88,8 @@ Moving applications from the on-premise environment to the cloud with **no chang
 
 ![rehost](https://github.com/barialim/architecture/blob/master/rehost-migration.png)
 
-### Refactor (Repackage)
-Moving an application to Azure with **some code changes but not a major overhaul of the application**. This allows you to leverage services like Azure SQL Database Managed Instances and Azure Container Service. You can also leverage Azure’s App Service, Azure Functions and Logic Apps to help re-architect, refactor and rebuild your apps in Azure.
+### Refactor
+Also referred to as Repackage, which means, moving an application to Azure with **some code changes but not a major overhaul of the application**. This allows you to leverage services like Azure SQL Database Managed Instances and Azure Container Service. You can also leverage Azure’s App Service, Azure Functions and Logic Apps to help re-architect, refactor and rebuild your apps in Azure.
 
 - **Suitable for**: Sensitive and business-critical applications where disruption of ongoing functionality is a concern, but there is a need to modernize or improve infrastructure.
 - **Pros**: Fast and relatively easy, but lets you improve your infrastructure, for example by adding DevOps automation tools or moving to container-based deployment.
@@ -144,5 +143,3 @@ https://blogs.technet.microsoft.com/canitpro/2014/06/16/step-by-step-move-a-vm-t
 
   * **Workload**: refers to a computer system's ability to handle and process work. Every time someone makes a search on Google, a workload is processed by data centers that find and present results.
   * **Cloud workload**: is a specific application, service, capability or a specific amount of work that can be run on a Cloud resource. Virtual machines, databases, containers, Hadoop nodes and applications are all considered Cloud workloads.
-
-
