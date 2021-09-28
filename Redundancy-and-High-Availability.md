@@ -132,7 +132,9 @@ How much time you’ve before the:
 Say your **RTO = 5 Hours**, and Disaster strikes. If the system is back up and running in **3 hours**, then you have met your RTO tick
 
 ## Tools for backup and replication 
-There're various tools or software around which can be used for copying/synchronizing files between from one machine to another. Here're some of this tools...
+There're various tools or software around which can be used for copying/synchronizing files between from one machine to another. 
+
+Here're some of this tools, of which Rsync is default synchronization method:
 
 ### Rsync
 Rsync is a cross-platform utility/library for efficiently transferring and synchronizing files between a computer and an external hard drive and across networked computers by comparing the modification times and sizes of files. 
@@ -140,11 +142,33 @@ Rsync is a cross-platform utility/library for efficiently transferring and synch
 - Rsync uses a delta-transfer algorithm which provides a very fast method for bringing remote files into sync. 
 - Rsync normally uses ssh or rsh for communication with remote systems.
 
-> Reference: [R1](https://github.com/bettermirror/rsync)
+Finally, we use cron to schedule our backups. Why? Because backups are SERIOUS BUSINESS.
+
+#### Use cases 
+- Automated backups to disks or remote servers.
+- Synchronization of files and remote directories.
+- Common transfer of files.
+
+#### Advantages
+- It is cross-platform, runs on any OS
+- It is faster than scp (Secure Copy) because rsync uses a upload protocol that allows only the difference between the files to be transferred just like SCM Git, the first time it transfers the whole file for the second time only the changes that may be there.
+- Transfer of files are done through an SSH channel, which means data is being encrypted while they are backed up using SSH, another of its benefits is that credentials can be protected in case we do not use public keys.
+- It is designed for remote backups.
+- It supports the copy of all the permission of the files for example, owner, soft groups and hard link.
+- It uses less bandwidth when using compression while sending files.
+
+#### Disadvantages 
+- It can consume more system resources and the transfer may not be as fast when transferring files
+- Editing files in the backup is possible.
+- User and group IDs may not match on the destination server.
+
+> Reference: [R1](https://github.com/bettermirror/rsync), [R2](https://thelinuxcode.com/rsync-use-backups/), [R3](https://www.lullabot.com/articles/simple-offsite-backups-with-rsync-ssh-and-sudo)
 
 ### Lsyncd
 
-
+#### Use cases 
+-  Lsyncd is designed to synchronize a slowly changing local directory tree to a remote mirror.
+-  Lsyncd is especially useful to sync data from a secure area to a not-so-secure area.
 
 ## Root Cause Analysis
 RCA is a process for identify "**root causes**" of problems or events such as application/data storage outage.
