@@ -1,24 +1,5 @@
 # Table of Content
 
-- [Overview](#overview)
-- [Redundancy and Fault Tolerance](#Redundancy-and-Fault-Tolerance)
-- [High Availability](#High-Availability)
-  * [What is Disaster Recovery](#What-is-Disaster-Recovery)
-  * [What is Recovery Time](#What-is-Recovery-Time)
-  * [Redundancy](#Redundancy)
-  * [Fault Tolerance](#Fault-Tolerance)
-- [Backups and Restore](#Backups-and-Restore)
-  * [Recovery Point Object RPO](#Recovery-Point-Object-RPO)
-  * [Recovery Time Object RTO](#Recovery-Time-Object-RTO)
-- [Root Cause Analysis](#Root-Cause-Analysis)
-  * [Primary Goals of RCA](#Primary-Goals-of-RCA)
-  * [Benefits](#benefits)
-  * [How do you get RCA to work effectively](#How-do-you-get-RCA-to-work-effectively)
-    * [Basic method to use](#Basic-method-to-use)
-    * [How to Run a 5 Whys Meeting](#How-to-Run-a-5-Whys-Meeting)
-- [Terminology](#Terminology)
-
-
 ![What is DR, FT and HA? ](https://github.com/barialim/architecture/blob/master/dr-ft-ha-res-1.0.png)
 
 ## Overview 
@@ -134,11 +115,14 @@ Say your **RTO = 5 Hours**, and Disaster strikes. If the system is back up and r
 ## Tools for backup and replication 
 There're various tools or software around which can be used for copying/synchronizing files between from one machine to another. 
 
+Some filesystems synch/backup tools: `Rsync, LsyncD, Synchronize, FreeFileSync, GoodSync, SyncBack, Unison, SyncToy, Toucon etc.`
+
 Here're some of this tools, of which Rsync is default synchronization method:
 
 ### Rsync
-Rsync is a cross-platform utility/library for efficiently transferring and synchronizing files between a computer and an external hard drive and across networked computers by comparing the modification times and sizes of files. 
+Rsync (Remote sync) is a cross-platform utility/library for efficiently transferring and synchronizing files between a computer and an external hard drive and across networked computers by comparing the modification times and sizes of files. 
 
+- Rsync is suited to **master-master** sync between two directories
 - Rsync uses a delta-transfer algorithm which provides a very fast method for bringing remote files into sync. 
 - Rsync normally uses ssh or rsh for communication with remote systems.
 
@@ -165,10 +149,34 @@ Finally, we use cron to schedule our backups. Why? Because backups are SERIOUS B
 > Reference: [R1](https://github.com/bettermirror/rsync), [R2](https://thelinuxcode.com/rsync-use-backups/), [R3](https://www.lullabot.com/articles/simple-offsite-backups-with-rsync-ssh-and-sudo)
 
 ### Lsyncd
+Lsyncd (Live Syncing Daemon) is a light-weight live mirror solution between two directories. It uses [rsync](#rsync) and ssh. 
+
+- Lsyncd is thus a light-weight live mirror solution that is comparatively easy to install not requiring new filesystems or block devices and does not hamper local filesystem performance.
+- Lsyncd 2.2.1 requires rsync >= 3.1 on all source and target machines.
 
 #### Use cases 
--  Lsyncd is designed to synchronize a slowly changing local directory tree to a remote mirror.
--  Lsyncd is especially useful to sync data from a secure area to a not-so-secure area.
+- Lsyncd is suited to **master-master** sync between two directories
+- Lsyncd helps sync files from a secure location, to a not-so-secure location.
+- Lsyncd is designed to synchronize a slowly changing local directory tree to a remote mirror.
+- Lsyncd is especially useful to sync data from a secure area to a not-so-secure area.
+- Lsyncd is ideal for automatic bidirectional file synchronization from one host to another. Given that drive A is the primary drive, and drive B is the secondary. 
+
+#### Advantages
+- Lsyncd monitors a local filesystem for changes and mirrors those changes to a filesystem on a remote server. The advantage of lsyncd over rsync is the former’s ability to detect filesystem changes without having to re-scan the entire source and target directory structures. This makes lsyncd faster and more efficient. And you can still use rsync with lsyncd to handle the actual data transfer.
+- It is quite robust solution against network disturbances, but also not completely crash-proof
+- On the one side lsyncd generates much less load (IO and CPU) on the system and on the other hand the possible update intervals are significantly shorter.
+
+#### Disadvantages
+- 
+
+#### Points to consider prior to setup
+- Make sure that your file system structure and your project structure remains concise for every instance/snapshot/release of your project. If you change something on one side, it will affect the other, as a consequence.
+- Apart from access to the folders of your project, your system account will need to be a **sudoer — sudo**: superuser do, or saying pleeeaseee in linux lingo :) You will also need access to a folder that resides outside of the project that will be synced. The latter is needed to make lsyncd behave as close to 2-way sync as possible and avoid an endless sync loop.
+- Both servers should be accessible via ssh, meaning that service sshd should be running.
+
+`⚠️ NOTE: Please remember that lsyncd is not primarily designed for a 2-way sync and this is as close as it can get to being one.`
+
+> Reference: [R1](https://github.com/axkibe/lsyncd), [R2](https://medium.com/@jpandithas/implementing-a-two-way-sync-with-lsyncd-a82026725e66), [R3](https://www.saashub.com/compare-rsync-vs-lsyncd)
 
 ## Root Cause Analysis
 RCA is a process for identify "**root causes**" of problems or events such as application/data storage outage.
