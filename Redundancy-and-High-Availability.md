@@ -149,14 +149,16 @@ Finally, we use cron to schedule our backups. Why? Because backups are SERIOUS B
 > Reference: [R1](https://github.com/bettermirror/rsync), [R2](https://thelinuxcode.com/rsync-use-backups/), [R3](https://www.lullabot.com/articles/simple-offsite-backups-with-rsync-ssh-and-sudo)
 
 ### Lsyncd
-Lsyncd (Live Syncing Daemon) is a light-weight live mirror solution between two directories. It uses [rsync](#rsync) and ssh. 
+Lsyncd (Live Syncing Daemon) is a synchronization server based primarily on Rsync. It is a server daemon that runs on the “master” server, and it can sync / mirror any file or directory changes within seconds into your “slaves” servers, you can have as many slave servers as you want. Lsyncd is constantly watching a local directory and monitoring file system changes using inotify / fsevents.
 
-- Lsyncd is thus a light-weight live mirror solution that is comparatively easy to install not requiring new filesystems or block devices and does not hamper local filesystem performance.
+By default lsyncd uses [rsync](#rsync) to send the data over the slave machines, however there are other ways to do it. It does not require you to build new filesystems or blockdevices, and does not harm your server I/O performance.
+
 - Lsyncd 2.2.1 requires rsync >= 3.1 on all source and target machines.
 
 #### Use cases 
 - Lsyncd is suited to **master-master** sync between two directories
 - Lsyncd helps sync files from a secure location, to a not-so-secure location.
+- **Lsyncd also allow monitoring the files in a directory**
 - Lsyncd is designed to synchronize a slowly changing local directory tree to a remote mirror.
 - Lsyncd is especially useful to sync data from a secure area to a not-so-secure area.
 - Lsyncd is ideal for automatic bidirectional file synchronization from one host to another. Given that drive A is the primary drive, and drive B is the secondary. 
