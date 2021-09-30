@@ -149,7 +149,7 @@ Finally, we use cron to schedule our backups. Why? Because backups are SERIOUS B
 > Reference: [R1](https://github.com/bettermirror/rsync), [R2](https://thelinuxcode.com/rsync-use-backups/), [R3](https://www.lullabot.com/articles/simple-offsite-backups-with-rsync-ssh-and-sudo)
 
 ### Lsyncd
-Lsyncd (Live Syncing Daemon) is a synchronization server based primarily on Rsync. It is a server daemon that runs on the “master” server, and it can sync / mirror any file or directory changes within seconds into your “slaves” servers, you can have as many slave servers as you want. Lsyncd is constantly watching a local directory and monitoring file system changes using inotify / fsevents.
+Lsyncd (Live Syncing Daemon) is a synchronization server based primarily on Rsync. It is a server daemon that runs on the “master” server, and it can sync / mirror any file or directory changes within seconds into your “slaves” servers, you can have as many slave servers as you want. Lsyncd is constantly watches a local directory trees event monitor interface (inotify or fsevents). It aggregates and combines events for a few seconds and then spawns one (or more) process(es) to synchronize the changes.
 
 By default lsyncd uses [rsync](#rsync) to send the data over the slave machines, however there are other ways to do it. It does not require you to build new filesystems or blockdevices, and does not harm your server I/O performance.
 
