@@ -122,7 +122,7 @@ Here're some of this tools, of which Rsync is default synchronization method:
 ### Rsync
 Rsync (Remote sync) is a cross-platform utility/library for efficiently transferring and synchronizing files between a computer and an external hard drive and across networked computers by comparing the modification times and sizes of files. 
 
-- Rsync is suited to **master-master** files synchronization 
+- Rsync is suited to **master-master** files synchronization which replicates a directory (one or more) on a single server to other servers.
 - Rsync uses a delta-transfer algorithm which provides a very fast method for bringing remote files into sync. 
 - Rsync normally uses ssh or rsh for communication with remote systems.
 
