@@ -113,7 +113,7 @@ How much time you’ve before the:
 Say your **RTO = 5 Hours**, and Disaster strikes. If the system is back up and running in **3 hours**, then you have met your RTO tick
 
 ## Tools for backup and replication 
-There're various tools or software around which can be used for copying/synchronizing files between from one machine to another. 
+There're various tools or software around which can be used for copying/synchronizing files between from one machine to another in order to enable high availability and redundancy.
 
 Some filesystems synch/backup tools: `Rsync, LsyncD, Synchronize, FreeFileSync, GoodSync, SyncBack, Unison, SyncToy, Toucon etc.`
 
