@@ -206,7 +206,7 @@ Lets now assume our Primary site is fixed.
 
 This demonstrate going from normal status to disaster, and from disaster to recovery.  
 
-> Reference: [R1](https://www.youtube.com/watch?v=4qLAWeKtSkU), [R2](https://www.youtube.com/watch?v=ORtb_ZuWjY0)
+> Reference: [R1](https://www.youtube.com/watch?v=4qLAWeKtSkU), [R2](https://www.youtube.com/watch?v=ORtb_ZuWjY0), [R3](https://www.youtube.com/watch?v=VKUUOPsFs_0)
 
 #### Points to consider prior to setup
 - Make sure that your file system structure and your project structure remains concise for every instance/snapshot/release of your project. If you change something on one side, it will affect the other, as a consequence.
