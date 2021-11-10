@@ -171,6 +171,36 @@ By default lsyncd uses [rsync](#rsync) to send the data over the slave machines,
 #### Disadvantages
 - 
 
+### Snapmirror 
+
+#### Feature and DR Scenario  
+- Snapmirror is configured as RW on source and R-O on destination   
+- Snapmirror is not a backup solution, instead, it's a disaster recovery solution. __see Scenario for more info.__
+- Snapmirror synchronous relationship is very expensive in terms of performance. 
+
+#### Scenario 
+> NetApp1 is our Primary site, used for business critical application
+> NetApp2 is our DR site, in different physical location, its not actively used in serving the data, but its kept online as upto date as possible incase of disaster. 
+
+- Snapmirror is not a backup solution, instead, it's a disaster recovery solution. 
+  - why & how?
+    1. removing a file from `/source` means removing file in `/destination` that's bc according to your schedule all info from `/source` was replicated to `/destination`. The old files you had in /destination will be replaced/removed  
+    2. another reason being is that once we loose the `/source` access for example we've a disaster in our Primary Prod site (e.g. we had lack of power supply, or other issue), in this situation, we'll not be able to access our `/source`. Having said that, we'll have our snapmirror /destination which is R-O, but we can still access our share on /destination. You can then `break` snapmirror relationship between /destination and /source, which makes the destination `writable`. This would then allow us to point our business critical application to point to using /destination volume as RW until we bring up the Primary Prod site, and that essential part of our DR and Business Continuity Plan is now complete. So at this point we've completely recovered from disaster, even though our Primary Prod site is still down.
+
+Lets now assume our Primary site is fixed. 
+1. you would online the volume on Primary site  
+2. in order to switch over our business critical application back over to Primary share or `/source`, bc our maybe our Primary site is faster or more reliable, the following things to do:
+  1. move all the changes over from DR share (which is our source now) to Primary share (which is destination now), this will be done from Primary site 
+  2. run `snapmirror resync -S secondary primary` from Primary site to replicate all info from DR site. One think to note, is that this will overwrite data on Primary site from beginning to when disaster occurred. Do backup this data somewhere else.  
+  3. now you'll have to `stop` the application, `un-mount` from secondary site
+  4. go ahead and `update` the relationship on Primary site from Secondary site 
+  5. now that Primary site is update, you'll break the snapmirror on primary, which makes Primary `writable`
+  6. recreate snapmirror relationship from secondary site using `snapmirror resync destination` to activate secondary as DR site 
+
+This demonstrate going from normal status to disaster, and from disaster to recovery.  
+
+> Reference: [R1](https://www.youtube.com/watch?v=4qLAWeKtSkU), [R2](https://www.youtube.com/watch?v=ORtb_ZuWjY0)
+
 #### Points to consider prior to setup
 - Make sure that your file system structure and your project structure remains concise for every instance/snapshot/release of your project. If you change something on one side, it will affect the other, as a consequence.
 - Apart from access to the folders of your project, your system account will need to be a **sudoer — sudo**: superuser do, or saying pleeeaseee in linux lingo :) You will also need access to a folder that resides outside of the project that will be synced. The latter is needed to make lsyncd behave as close to 2-way sync as possible and avoid an endless sync loop.
