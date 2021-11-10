@@ -172,8 +172,15 @@ By default lsyncd uses [rsync](#rsync) to send the data over the slave machines,
 - 
 
 ### Snapmirror 
+Disaster Recovery is driven by **Recovery Point Objective (RPO)** where you maintain a secondary copy to which you can failover to continue business operations. Failover is the process of transferring mission critical workload from the production data center to the disaster recovery data center. This process can be manual or scripted. 
 
-#### Feature and DR Scenario  
+Snapmirror is an easy to use cost effective replication solution for High data availability of you mission critical application. You can replicate data over `LAN` or `WAN` to on-premise or directly to the Cloud, or even Archive your Tape. 
+
+#### Benefits 
+- reduce bandwidth utilization and storage footprint by using built-in storage efficiencies like d-duplication, compression and compaction to accelarate data transfer, and reduce network bandwidth utilization upto `70%`. 
+- reduce management overhead through simplified data protection with easy setup and configuration. 
+
+#### Feature  
 - Snapmirror is configured as RW on source and R-O on destination   
 - Snapmirror is not a backup solution, instead, it's a disaster recovery solution. __see Scenario for more info.__
 - Snapmirror synchronous relationship is very expensive in terms of performance. 
