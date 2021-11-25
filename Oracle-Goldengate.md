@@ -11,3 +11,13 @@ Oracle GoldenGate meets almost any data movement requirements you might have. So
 See [here]() for more info.
 
 https://docs.oracle.com/goldengate/c1230/gg-winux/GGCON/introduction-oracle-goldengate.htm#GGCON-GUID-EF513E68-4237-4CB3-98B3-2E203A68CBD4
+
+## Data Guard
+Oracle Data Guard is a central component of an integrated Oracle Database High Availability (HA) solution set that helps to ensure business continuity by minimizing the various kinds of planned and unplanned downtime that can affect their businesses.
+
+Oracle Data Guard is a management, monitoring, and automation software infrastructure that works with a production database and one or more standby databases to protect your data against failures, errors, and corruptions that might otherwise destroy your database.
+
+It automates the process of maintaining a copy of an Oracle production database (called a standby database) that can be used if the production database is taken offline for routine maintenance or becomes damaged.
+
+## Architecture
+![oracle-dg-hld](https://github.com/barialim/architecture/blob/master/oracle-data-guard-hld.png)
