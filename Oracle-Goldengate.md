@@ -31,13 +31,13 @@ A standby database is a transactionally **consistent copy** of the primary datab
 
 A standby database can be either a physical standby database or a logical standby database:
 
-- Physical standby database
+- **Physical standby database**
   
   Provides a physically identical copy of the primary database, with on disk database structures that are identical to the primary database on a block-for-block basis. The database schema, including indexes, are the same. A physical standby database is kept synchronized with the primary database, through Log Apply service called **Redo Apply**, which recovers the redo data received from the primary database and applies the redo to the physical standby database.
   
   A physical standby database can be used for business purposes other than disaster recovery on a limited basis.
 
-- Logical standby database
+- **Logical standby database**
   
   Contains the same logical information as the production database, although the physical organization and structure of the data can be different. The logical standby database is kept synchronized with the primary database through Log Apply service called **SQL Apply**, which transforms the data in the redo received from the primary database into SQL statements and then executing the SQL statements on the standby database.
 
