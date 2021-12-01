@@ -17,6 +17,10 @@
 
 ## Databases 
 ### Azure database for PostgreSQL
+Azure PostgreSQL is available in three deployment modes: 
+- Single Server
+- Flexible Server
+- Hyperscale (Citus)
 
 ### Direct connection to DB vs pulling data through REST API
 
