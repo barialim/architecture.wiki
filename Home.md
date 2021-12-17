@@ -1,1 +1,1 @@
-Welcome my architecture wiki!
+Welcome to my architecture wiki!
